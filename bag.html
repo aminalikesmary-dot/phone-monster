@@ -15,7 +15,7 @@
 
 body {
     margin: 0;
-    background: #bfc3ad;
+    background: #3D2C31;
     font-family: Georgia, serif;
     overflow-x: hidden;
 }
@@ -26,69 +26,273 @@ button {
     -webkit-tap-highlight-color: transparent;
 }
 
-/* OPENING ANIMATION */
+/* =================================
+   FABRIC BACKGROUND
+================================= */
 
 #contents {
     min-height: 100vh;
     padding: 30px 20px 40px;
-    background: radial-gradient(
-        ellipse at center,
-        #d5d9c3 0%,
-        #bfc3ad 60%,
-        #929783 100%
+
+    background:
+        radial-gradient(
+            ellipse at 48% 35%,
+            #59434A 0%,
+            #3D2C31 60%,
+            #24191D 100%
+        );
+
+    overflow: hidden;
+}
+
+/* SUBTLE FABRIC TEXTURE */
+
+#contents::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+
+    background:
+        repeating-linear-gradient(
+            45deg,
+            transparent 0px,
+            transparent 2px,
+            rgba(255,255,255,0.018) 3px,
+            transparent 4px
+        );
+
+    z-index: 0;
+}
+
+/* =================================
+   BAG OPENING AND CLOSING
+================================= */
+
+#bag-transition {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+#leather-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 115%;
+
+    object-fit: cover;
+    object-position: center bottom;
+
+    transform: translateY(0);
+
+    filter: drop-shadow(
+        0 18px 25px rgba(0,0,0,0.65)
     );
-    animation: reveal 1.8s ease both;
+
+    will-change: transform;
 }
 
-@keyframes reveal {
+#darkness {
+    position: absolute;
+    inset: 0;
+    background: #160F12;
+    opacity: 1;
+}
+
+/* OPENING */
+
+body.opening #leather-flap {
+    animation:
+        flap-open 1.25s
+        cubic-bezier(.22,.61,.36,1)
+        forwards;
+}
+
+body.opening #darkness {
+    animation:
+        darkness-open 1.1s
+        ease-out forwards;
+}
+
+body.opening .surface {
+    animation:
+        pov-open 1.3s
+        cubic-bezier(.22,.61,.36,1)
+        both;
+}
+
+body.opening .return-area {
+    animation: link-appear 1.5s ease both;
+}
+
+@keyframes flap-open {
     from {
-        filter: brightness(0);
+        transform: translateY(0);
     }
+
     to {
-        filter: brightness(1);
+        transform: translateY(-125%);
     }
 }
 
-/* MAIN SURFACE */
+@keyframes darkness-open {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes pov-open {
+    from {
+        transform: scale(1.22) translateY(20px);
+        filter: blur(5px) brightness(.55);
+        opacity: .45;
+    }
+
+    to {
+        transform: scale(1) translateY(0);
+        filter: blur(0) brightness(1);
+        opacity: 1;
+    }
+}
+
+@keyframes link-appear {
+    0%, 55% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+/* CLOSING */
+
+body.closing #leather-flap {
+    animation:
+        flap-close 1.15s
+        cubic-bezier(.55,.05,.68,.53)
+        both;
+}
+
+body.closing #darkness {
+    animation:
+        darkness-close 1.15s
+        ease-in both;
+}
+
+body.closing .surface {
+    animation:
+        pov-close 1.15s
+        ease-in both;
+}
+
+body.closing .return-area {
+    opacity: 0;
+    transition: opacity .25s;
+}
+
+@keyframes flap-close {
+    from {
+        transform: translateY(-125%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes darkness-close {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes pov-close {
+    from {
+        transform: scale(1);
+        filter: blur(0) brightness(1);
+        opacity: 1;
+    }
+
+    to {
+        transform: scale(1.22) translateY(20px);
+        filter: blur(5px) brightness(.4);
+        opacity: .3;
+    }
+}
+
+/* =================================
+   MAIN SURFACE
+================================= */
 
 .surface {
     position: relative;
     width: min(950px, 100%);
-    aspect-ratio: 950 / 950;
+    aspect-ratio: 950 / 1080;
     margin: 30px auto 0;
+    transform-origin: center 35%;
 }
 
-/* INDIVIDUAL OBJECTS */
+/* =================================
+   INDIVIDUAL OBJECTS
+================================= */
 
 .object {
     position: absolute;
     display: block;
+
     padding: 0;
     border: none;
     background: transparent;
+
     transform: rotate(var(--rotation, 0deg));
-    transition: transform 0.3s ease,
-                filter 0.3s ease;
-    filter: drop-shadow(4px 7px 4px #0003);
+
+    transition:
+        transform .3s ease,
+        filter .3s ease;
+
+    filter: drop-shadow(
+        4px 7px 4px rgba(0,0,0,.35)
+    );
 }
 
 .object img {
     display: block;
     width: 100%;
     height: auto;
+
     user-select: none;
     -webkit-user-drag: none;
 }
 
 .object:hover,
 .object:focus-visible {
-    transform: rotate(0deg) scale(1.06);
-    filter: drop-shadow(7px 12px 7px #0005);
+    transform:
+        rotate(var(--rotation, 0deg))
+        scale(1.06);
+
+    filter: drop-shadow(
+        7px 12px 7px rgba(0,0,0,.45)
+    );
+
     z-index: 30;
 }
 
 .object:focus-visible {
-    outline: 2px dashed #50583e;
+    outline: 2px dashed #D9C5CB;
     outline-offset: 5px;
 }
 
@@ -97,7 +301,7 @@ button {
 .book1 {
     width: 27%;
     left: 5%;
-    top: 5%;
+    top: 4%;
     --rotation: -13deg;
     z-index: 2;
 }
@@ -105,12 +309,12 @@ button {
 .book2 {
     width: 27%;
     left: 66%;
-    top: 6%;
+    top: 5%;
     --rotation: 12deg;
     z-index: 2;
 }
 
-/* LOCKSCREEN PHONE */
+/* PHONE */
 
 .phone {
     width: 15%;
@@ -124,28 +328,28 @@ button {
 
 .note {
     width: 27%;
-    left: 36%;
-    top: 34%;
+    left: 35%;
+    top: 33%;
     --rotation: -7deg;
     z-index: 4;
 }
 
-/* PINK NOTE */
+/* PERSONAL NOTE */
 
 .note6 {
     width: 17%;
     left: 43%;
-    top: 68%;
+    top: 73%;
     --rotation: 8deg;
     z-index: 3;
 }
 
-/* OVERLAPPING NOTES */
+/* NOTE PILE */
 
 .note-pile {
     width: 26%;
     left: 4%;
-    top: 35%;
+    top: 34%;
     --rotation: -5deg;
     z-index: 4;
 }
@@ -160,15 +364,18 @@ button {
 .note-pile .paper-front {
     position: relative;
     transform: rotate(-8deg);
-    filter: drop-shadow(2px 4px 3px #0003);
+
+    filter: drop-shadow(
+        2px 4px 3px #0003
+    );
 }
 
-/* TICKET PILE */
+/* TICKETS */
 
 .ticket-pile {
     width: 27%;
     left: 5%;
-    top: 68%;
+    top: 73%;
     --rotation: -6deg;
     z-index: 6;
 }
@@ -197,29 +404,132 @@ button {
 .ticket-pile .ticket-front {
     position: relative;
     top: 0;
-    transform: translate(8%, 40%) rotate(7deg);
-    filter: drop-shadow(2px 3px 2px #0003);
+    transform:
+        translate(8%, 40%)
+        rotate(7deg);
+
+    filter: drop-shadow(
+        2px 3px 2px #0003
+    );
 }
 
 /* MAKEUP */
 
 .lipgloss {
-    width: 10%;
-    left: 82%;
-    top: 44%;
+    width: 9%;
+    left: 89%;
+    top: 35%;
     --rotation: 25deg;
+    z-index: 6;
+}
+
+.lipgloss2 {
+    width: 10%;
+    left: 85%;
+    top: 57%;
+    --rotation: -23deg;
     z-index: 6;
 }
 
 .eyeshadow {
     width: 22%;
     left: 71%;
-    top: 67%;
+    top: 74%;
     --rotation: -12deg;
     z-index: 5;
 }
 
-/* SCATTERED COINS */
+/* GUM */
+
+.gum1 {
+    width: 13%;
+    left: 7%;
+    top: 61%;
+    --rotation: 16deg;
+    z-index: 7;
+}
+
+.gum2 {
+    width: 9%;
+    left: 23%;
+    top: 65%;
+    --rotation: -19deg;
+    z-index: 7;
+}
+
+/* =================================
+   MP3 PLAYER
+================================= */
+
+.mp3 {
+    width: 24%;
+    left: 64%;
+    top: 33%;
+    --rotation: 0deg;
+    z-index: 8;
+}
+
+.mp3-device {
+    position: relative;
+    display: block;
+    width: 100%;
+}
+
+.mp3 .mp3-base {
+    position: relative;
+    width: 100%;
+}
+
+.mp3 .mp3-display {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    opacity: 0;
+    transition: opacity .65s ease;
+
+    pointer-events: none;
+}
+
+.mp3.awake .mp3-display {
+    opacity: 1;
+    transition: opacity .18s ease;
+}
+
+.mp3 .mp3-stickers {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 5;
+    pointer-events: none;
+}
+
+/* DYNAMIC SCREEN ELEMENTS */
+
+.mp3-readout {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 4;
+    pointer-events: none;
+}
+
+.mp3-readout text {
+    font-family: Arial, sans-serif;
+    font-weight: normal;
+}
+
+/* =================================
+   COINS
+================================= */
 
 .coin {
     perspective: 600px;
@@ -230,22 +540,22 @@ button {
 
 .coin1 {
     width: 5%;
-    left: 68%;
-    top: 43%;
+    left: 65%;
+    top: 62%;
     --rotation: -17deg;
 }
 
 .coin2 {
     width: 5%;
     left: 74%;
-    top: 51%;
+    top: 66%;
     --rotation: 24deg;
 }
 
 .coin3 {
     width: 6.2%;
-    left: 66%;
-    top: 56%;
+    left: 58%;
+    top: 67%;
     --rotation: -9deg;
 }
 
@@ -254,20 +564,28 @@ button {
     display: block;
     width: 100%;
     height: 100%;
+
     transform-style: preserve-3d;
-    transition: transform 0.45s ease;
+    transition: transform .45s ease;
 }
 
 .coin .coin-front,
 .coin .coin-back {
     position: absolute;
     inset: 0;
+
     width: 100%;
     height: 100%;
+
     object-fit: contain;
+
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
-    filter: drop-shadow(2px 3px 2px #0004);
+
+    filter: drop-shadow(
+        2px 3px 2px #0004
+    );
+
     pointer-events: none;
 }
 
@@ -281,15 +599,21 @@ button {
 
 .coin:hover,
 .coin:focus-visible {
-    transform: rotate(var(--rotation)) scale(1.08);
+    transform:
+        rotate(var(--rotation))
+        scale(1.08);
+
     filter: none;
 }
 
-/* RETURN TO AO3 */
+/* =================================
+   RETURN LINK
+================================= */
 
 .return-area {
     position: relative;
     z-index: 40;
+
     padding: 45px 0 25px;
     text-align: center;
 }
@@ -297,28 +621,36 @@ button {
 .return {
     display: inline-block;
     padding: 15px 20px;
-    color: #454b38;
+
+    color: #D9C5CB;
+
     font-size: 17px;
     font-style: italic;
+
     text-decoration: underline;
     text-underline-offset: 4px;
 }
 
 .return:hover {
-    color: #151810;
+    color: #FFFFFF;
 }
 
-/* OBJECT VIEWER */
+/* =================================
+   OBJECT VIEWER
+================================= */
 
 #viewer {
     position: fixed;
     inset: 0;
     z-index: 100;
+
     display: none;
     align-items: center;
     justify-content: center;
-    background: rgba(15, 16, 13, 0.9);
+
+    background: rgba(18,10,14,.92);
     backdrop-filter: blur(5px);
+
     padding: 50px 55px 80px;
 }
 
@@ -328,36 +660,42 @@ button {
 
 #large-image {
     display: block;
+
     max-width: 100%;
     max-height: 78vh;
+
     object-fit: contain;
-    filter: drop-shadow(5px 10px 15px #0006);
+
+    filter: drop-shadow(
+        5px 10px 15px #0006
+    );
 }
 
 #large-image.picked-up {
-    animation: pick-up 0.3s ease both;
+    animation: pick-up .3s ease both;
 }
 
 @keyframes pick-up {
     from {
         opacity: 0;
-        transform: scale(0.8) rotate(-5deg);
+        transform: scale(.8) rotate(-5deg);
     }
+
     to {
         opacity: 1;
         transform: scale(1) rotate(0);
     }
 }
 
-/* VIEWER CONTROLS */
-
 .viewer-button {
     position: absolute;
+
     border: none;
     background: transparent;
-    color: #e9e6d8;
+
+    color: #E9DCE1;
     padding: 12px;
-    opacity: 0.75;
+    opacity: .75;
 }
 
 .viewer-button:hover {
@@ -389,10 +727,13 @@ button {
     bottom: 65px;
     left: 0;
     width: 100%;
+
     text-align: center;
-    color: #ddd9ca;
+    color: #DDD0D5;
+
     font-size: 13px;
     letter-spacing: 3px;
+
     pointer-events: none;
 }
 
@@ -400,6 +741,7 @@ button {
     bottom: 15px;
     left: 50%;
     transform: translateX(-50%);
+
     font-size: 15px;
     font-style: italic;
     white-space: nowrap;
@@ -409,7 +751,9 @@ button {
     display: none !important;
 }
 
-/* MOBILE LAYOUT */
+/* =================================
+   MOBILE LAYOUT
+================================= */
 
 @media (max-width: 600px) {
 
@@ -418,7 +762,7 @@ button {
     }
 
     .surface {
-        aspect-ratio: 400 / 850;
+        aspect-ratio: 400 / 960;
         margin-top: 25px;
     }
 
@@ -443,57 +787,79 @@ button {
     .note-pile {
         width: 38%;
         left: 3%;
-        top: 32%;
+        top: 31%;
     }
 
     .note {
         width: 42%;
         left: 43%;
-        top: 38%;
+        top: 37%;
+    }
+
+    .mp3 {
+        width: 32%;
+        left: 4%;
+        top: 51%;
+    }
+
+    .gum1 {
+        width: 17%;
+        left: 6%;
+        top: 69%;
+    }
+
+    .gum2 {
+        width: 12%;
+        left: 25%;
+        top: 72%;
     }
 
     .note6 {
         width: 28%;
-        left: 38%;
-        top: 65%;
+        left: 39%;
+        top: 69%;
     }
 
     .ticket-pile {
         width: 40%;
         left: 4%;
-        top: 78%;
+        top: 83%;
     }
 
     .lipgloss {
-        width: 14%;
-        left: 83%;
-        top: 57%;
+        width: 12%;
+        left: 86%;
+        top: 54%;
+    }
+
+    .lipgloss2 {
+        width: 13%;
+        left: 82%;
+        top: 68%;
     }
 
     .eyeshadow {
         width: 31%;
         left: 65%;
-        top: 79%;
+        top: 84%;
     }
-
-    /* MOBILE COINS */
 
     .coin1 {
         width: 8%;
-        left: 12%;
-        top: 61%;
+        left: 43%;
+        top: 57%;
     }
 
     .coin2 {
         width: 8%;
-        left: 23%;
-        top: 66%;
+        left: 58%;
+        top: 60%;
     }
 
     .coin3 {
         width: 10%;
-        left: 8%;
-        top: 70%;
+        left: 48%;
+        top: 64%;
     }
 
     .return-area {
@@ -523,6 +889,10 @@ button {
         animation: none !important;
         transition: none !important;
     }
+
+    #bag-transition {
+        display: none;
+    }
 }
 
 </style>
@@ -530,42 +900,59 @@ button {
 
 <body>
 
+<!-- BAG FLAP TRANSITION -->
+
+<div id="bag-transition">
+
+    <img
+        id="leather-flap"
+        src="https://i.postimg.cc/ZYcrfmbF/bag-20261228010150.png"
+        alt="">
+
+    <div id="darkness"></div>
+
+</div>
+
+
 <main id="contents">
 
     <div class="surface">
 
-        <!-- BOOK 1 -->
+        <!-- FIRST BOOK -->
 
         <button class="object book1"
                 onclick="inspect('book1', this)"
                 aria-label="Examine first book">
 
-            <img src="https://i.postimg.cc/43r8NPCZ/image.png"
-                 alt="First book">
+            <img
+                src="https://i.postimg.cc/43r8NPCZ/image.png"
+                alt="First book">
 
         </button>
 
 
-        <!-- BOOK 2 -->
+        <!-- SECOND BOOK -->
 
         <button class="object book2"
                 onclick="inspect('book2', this)"
                 aria-label="Examine second book">
 
-            <img src="https://i.postimg.cc/MTV9cBx7/image.png"
-                 alt="Second book">
+            <img
+                src="https://i.postimg.cc/MTV9cBx7/image.png"
+                alt="Second book">
 
         </button>
 
 
-        <!-- ICOFFIN WITH LOCKSCREEN -->
+        <!-- ICOFFIN -->
 
         <a class="object phone"
            href="index.html"
            aria-label="Open the iCoffin">
 
-            <img src="https://i.postimg.cc/pXHKV7pg/image.png"
-                 alt="iCoffin">
+            <img
+                src="https://i.postimg.cc/pXHKV7pg/image.png"
+                alt="iCoffin">
 
         </a>
 
@@ -574,31 +961,33 @@ button {
 
         <button class="object note"
                 onclick="inspect('note', this)"
-                aria-label="Read the astrology note">
+                aria-label="Read cosmic predictions">
 
-            <img src="https://i.postimg.cc/BbCNpGjX/image.png"
-                 alt="Cosmic predictions">
+            <img
+                src="https://i.postimg.cc/BbCNpGjX/image.png"
+                alt="Cosmic predictions">
 
         </button>
 
 
-        <!-- PINK NOTE -->
+        <!-- PERSONAL NOTE -->
 
         <button class="object note6"
                 onclick="inspect('note6', this)"
-                aria-label="Read the personal note">
+                aria-label="Read personal note">
 
-            <img src="https://i.postimg.cc/hP2R4k29/image.png"
-                 alt="Personal note">
+            <img
+                src="https://i.postimg.cc/hP2R4k29/image.png"
+                alt="Personal note">
 
         </button>
 
 
-        <!-- PILE OF TWO NOTES -->
+        <!-- NOTE PILE -->
 
         <button class="object note-pile"
                 onclick="inspect('notes', this)"
-                aria-label="Look through the papers">
+                aria-label="Look through the notes">
 
             <img class="paper-back"
                  src="https://i.postimg.cc/QdVGFfzP/image.png"
@@ -606,16 +995,16 @@ button {
 
             <img class="paper-front"
                  src="https://i.postimg.cc/L8sRz9Jh/image.png"
-                 alt="Pile of notes">
+                 alt="Notes">
 
         </button>
 
 
-        <!-- PILE OF FOUR TICKETS -->
+        <!-- TICKET PILE -->
 
         <button class="object ticket-pile"
                 onclick="inspect('tickets', this)"
-                aria-label="Look through the concert tickets">
+                aria-label="Look through the tickets">
 
             <img class="ticket-back1"
                  src="https://i.postimg.cc/MKddjq2Z/image.png"
@@ -631,12 +1020,177 @@ button {
 
             <img class="ticket-front"
                  src="https://i.postimg.cc/X7JDLpgj/image.png"
-                 alt="Stack of concert tickets">
+                 alt="Concert tickets">
 
         </button>
 
 
-        <!-- FIRST ONE-CENT COIN -->
+        <!-- MP3 PLAYER -->
+
+        <button class="object mp3"
+                id="mp3"
+                onclick="wakeMP3()"
+                aria-label="Wake the MP3 player">
+
+            <span class="mp3-device">
+
+                <!-- BASE DEVICE -->
+
+                <img
+                    class="mp3-base"
+                    src="https://i.postimg.cc/SKyTvd08/Sans-titre-413-20261228005138.png"
+                    alt="MP3 player with earphones">
+
+
+                <!-- ILLUMINATED SCREEN -->
+
+                <span class="mp3-display">
+
+                    <img
+                        src="https://i.postimg.cc/xC8s0dTh/Sans-titre-413-20261228005146.png"
+                        alt="Now playing Oakwound">
+
+                    <!-- LIVE PLAYBACK INFORMATION -->
+
+                    <svg
+                        class="mp3-readout"
+                        viewBox="0 0 768 768"
+                        xmlns="http://www.w3.org/2000/svg">
+
+                        <!-- ROTATED PROGRESS BAR -->
+
+                        <g transform="translate(181 279) rotate(-13)">
+
+                            <rect
+                                x="0"
+                                y="-12"
+                                width="216"
+                                height="29"
+                                rx="2"
+                                fill="#FFFFFF"/>
+
+                            <!-- ELAPSED TIME -->
+
+                            <text
+                                id="mp3-time"
+                                x="0"
+                                y="7"
+                                font-size="10"
+                                fill="#505050">
+
+                                0:21
+
+                            </text>
+
+                            <!-- PROGRESS TRACK -->
+
+                            <rect
+                                x="35"
+                                y="-1"
+                                width="143"
+                                height="7"
+                                rx="2"
+                                fill="#D8DDE0"/>
+
+                            <!-- MOVING PROGRESS -->
+
+                            <rect
+                                id="mp3-progress"
+                                x="35"
+                                y="-1"
+                                width="23.46"
+                                height="7"
+                                rx="2"
+                                fill="#77A5C5"/>
+
+                            <!-- TOTAL SONG DURATION -->
+
+                            <text
+                                x="186"
+                                y="7"
+                                font-size="10"
+                                fill="#505050">
+
+                                2:08
+
+                            </text>
+
+                        </g>
+
+                        <!-- LOW BATTERY -->
+
+                        <g transform="translate(310 96) rotate(-13)">
+
+                            <rect
+                                x="0"
+                                y="0"
+                                width="20"
+                                height="9"
+                                rx="1"
+                                fill="none"
+                                stroke="#555"
+                                stroke-width="1.3"/>
+
+                            <rect
+                                x="20"
+                                y="2.5"
+                                width="3"
+                                height="4"
+                                fill="#555"/>
+
+                            <rect
+                                x="2"
+                                y="2"
+                                width="3"
+                                height="5"
+                                fill="#D83232"/>
+
+                        </g>
+
+                    </svg>
+
+                </span>
+
+
+                <!-- STICKERS ABOVE EVERYTHING -->
+
+                <img
+                    class="mp3-stickers"
+                    src="https://i.postimg.cc/fy0B9gdK/Sans-titre-413-20261228005151.png"
+                    alt="">
+
+            </span>
+
+        </button>
+
+
+        <!-- GUM 1 -->
+
+        <button class="object gum1"
+                onclick="inspect('gum1', this)"
+                aria-label="Examine chewing gum">
+
+            <img
+                src="https://i.postimg.cc/8kJS4pmc/Sans-titre-413-20261228005346.png"
+                alt="Chewing gum">
+
+        </button>
+
+
+        <!-- GUM 2 -->
+
+        <button class="object gum2"
+                onclick="inspect('gum2', this)"
+                aria-label="Examine another piece of gum">
+
+            <img
+                src="https://i.postimg.cc/vH5dR0KS/Sans-titre-413-20261228005349.png"
+                alt="Gum">
+
+        </button>
+
+
+        <!-- COIN 1 -->
 
         <button class="object coin coin1"
                 onclick="flipCoin(this)"
@@ -658,7 +1212,7 @@ button {
         </button>
 
 
-        <!-- SECOND ONE-CENT COIN -->
+        <!-- COIN 2 -->
 
         <button class="object coin coin2 flipped"
                 onclick="flipCoin(this)"
@@ -680,7 +1234,7 @@ button {
         </button>
 
 
-        <!-- FIVE-CENT COIN -->
+        <!-- COIN 3 -->
 
         <button class="object coin coin3"
                 onclick="flipCoin(this)"
@@ -702,14 +1256,28 @@ button {
         </button>
 
 
-        <!-- LIP GLOSS -->
+        <!-- LIP GLOSS 1 -->
 
         <button class="object lipgloss"
                 onclick="inspect('lipgloss', this)"
                 aria-label="Examine lip gloss">
 
-            <img src="https://i.postimg.cc/jSS38CQK/image.png"
-                 alt="Lip gloss">
+            <img
+                src="https://i.postimg.cc/jSS38CQK/image.png"
+                alt="Lip gloss">
+
+        </button>
+
+
+        <!-- LIP GLOSS 2 -->
+
+        <button class="object lipgloss2"
+                onclick="inspect('lipgloss2', this)"
+                aria-label="Examine second lip gloss">
+
+            <img
+                src="https://i.postimg.cc/TP38Df3J/lipgloss-(1).png"
+                alt="Second lip gloss">
 
         </button>
 
@@ -720,8 +1288,9 @@ button {
                 onclick="inspect('eyeshadow', this)"
                 aria-label="Examine eyeshadow">
 
-            <img src="https://i.postimg.cc/8zXKxDt5/image.png"
-                 alt="Eyeshadow">
+            <img
+                src="https://i.postimg.cc/8zXKxDt5/image.png"
+                alt="Eyeshadow">
 
         </button>
 
@@ -733,6 +1302,7 @@ button {
     <div class="return-area">
 
         <a class="return"
+           id="return"
            href="https://archiveofourown.org/works/82782691/chapters/264472331">
 
             Put everything back &rarr;
@@ -744,7 +1314,7 @@ button {
 </main>
 
 
-<!-- ENLARGED OBJECT VIEWER -->
+<!-- OBJECT VIEWER -->
 
 <div id="viewer"
      role="dialog"
@@ -761,7 +1331,6 @@ button {
 
     </button>
 
-
     <button class="viewer-button"
             id="previous"
             aria-label="Previous item"
@@ -771,11 +1340,9 @@ button {
 
     </button>
 
-
     <img id="large-image"
          alt=""
          onclick="event.stopPropagation()">
-
 
     <button class="viewer-button"
             id="next"
@@ -786,9 +1353,7 @@ button {
 
     </button>
 
-
     <div id="counter"></div>
-
 
     <button class="viewer-button"
             id="put-back"
@@ -803,7 +1368,248 @@ button {
 
 <script>
 
-/* IMAGE COLLECTIONS */
+/* =================================
+   SOUND EFFECTS
+
+   Add sound URLs here later.
+================================= */
+
+const openingSoundURL = "";
+const closingSoundURL = "";
+
+function playSound(url) {
+
+    if (!url) return;
+
+    const sound = new Audio(url);
+
+    sound.volume = .45;
+
+    sound.play().catch(function() {
+        // Browser may block automatic audio.
+    });
+
+}
+
+
+/* =================================
+   BAG OPENING
+================================= */
+
+const transition =
+    document.getElementById("bag-transition");
+
+const flap =
+    document.getElementById("leather-flap");
+
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+let bagClosing = false;
+let bagOpened = false;
+
+function openBag() {
+
+    if (bagOpened) return;
+
+    bagOpened = true;
+
+    if (reducedMotion) {
+
+        transition.hidden = true;
+        return;
+
+    }
+
+    document.body.classList.add("opening");
+
+    playSound(openingSoundURL);
+
+    setTimeout(function() {
+
+        transition.hidden = true;
+
+        document.body.classList.remove(
+            "opening"
+        );
+
+    }, 1350);
+
+}
+
+if (flap.complete) {
+
+    requestAnimationFrame(function() {
+
+        requestAnimationFrame(openBag);
+
+    });
+
+} else {
+
+    flap.addEventListener(
+        "load", openBag, { once: true }
+    );
+
+    flap.addEventListener(
+        "error", openBag, { once: true }
+    );
+
+}
+
+/* Fallback if the flap loads slowly */
+
+setTimeout(openBag, 2500);
+
+
+/* =================================
+   BAG CLOSING
+================================= */
+
+document.getElementById("return")
+    .addEventListener("click", function(event) {
+
+        event.preventDefault();
+
+        if (bagClosing) return;
+
+        bagClosing = true;
+
+        const destination = this.href;
+
+        if (reducedMotion) {
+
+            window.location.href = destination;
+            return;
+
+        }
+
+        transition.hidden = false;
+
+        document.body.classList.remove(
+            "opening"
+        );
+
+        document.body.classList.add(
+            "closing"
+        );
+
+        playSound(closingSoundURL);
+
+        setTimeout(function() {
+
+            window.location.href = destination;
+
+        }, 1200);
+
+    });
+
+
+/* =================================
+   MP3 PLAYER
+================================= */
+
+const mp3 =
+    document.getElementById("mp3");
+
+const mp3Time =
+    document.getElementById("mp3-time");
+
+const mp3Progress =
+    document.getElementById("mp3-progress");
+
+/* Song duration: 2 minutes 8 seconds */
+
+const songDuration = 128;
+
+/* Song initially playing at 0:21 */
+
+const initialSongTime = 21;
+
+let songStarted = null;
+let screenTimeout = null;
+let playbackInterval = null;
+
+
+function formatTime(seconds) {
+
+    const minutes =
+        Math.floor(seconds / 60);
+
+    const remaining =
+        Math.floor(seconds % 60);
+
+    return minutes + ":" +
+        String(remaining).padStart(2, "0");
+
+}
+
+
+function updateMP3() {
+
+    if (songStarted === null) return;
+
+    const elapsed =
+        (Date.now() - songStarted) / 1000;
+
+    const currentTime = Math.min(
+        songDuration,
+        initialSongTime + elapsed
+    );
+
+    mp3Time.textContent =
+        formatTime(currentTime);
+
+    const progressWidth =
+        (currentTime / songDuration) * 143;
+
+    mp3Progress.setAttribute(
+        "width",
+        progressWidth
+    );
+
+}
+
+
+function wakeMP3() {
+
+    if (bagClosing) return;
+
+    if (songStarted === null) {
+
+        songStarted = Date.now();
+
+    }
+
+    clearTimeout(screenTimeout);
+    clearInterval(playbackInterval);
+
+    updateMP3();
+
+    mp3.classList.add("awake");
+
+    playbackInterval = setInterval(
+        updateMP3,
+        100
+    );
+
+    /* Screen stays awake for 6 seconds */
+
+    screenTimeout = setTimeout(function() {
+
+        mp3.classList.remove("awake");
+
+        clearInterval(playbackInterval);
+
+    }, 6000);
+
+}
+
+
+/* =================================
+   IMAGE COLLECTIONS
+================================= */
 
 const collections = {
 
@@ -872,63 +1678,113 @@ const collections = {
         }
     ],
 
+    lipgloss2: [
+        {
+            src: "https://i.postimg.cc/TP38Df3J/lipgloss-(1).png",
+            alt: "Second lip gloss"
+        }
+    ],
+
     eyeshadow: [
         {
             src: "https://i.postimg.cc/8zXKxDt5/image.png",
             alt: "Eyeshadow"
+        }
+    ],
+
+    gum1: [
+        {
+            src: "https://i.postimg.cc/8kJS4pmc/Sans-titre-413-20261228005346.png",
+            alt: "Chewing gum"
+        }
+    ],
+
+    gum2: [
+        {
+            src: "https://i.postimg.cc/vH5dR0KS/Sans-titre-413-20261228005349.png",
+            alt: "Gum"
         }
     ]
 
 };
 
 
-/* FLIP COINS */
+/* =================================
+   FLIP COINS
+================================= */
 
 function flipCoin(coin) {
 
-    const flipped = coin.classList.toggle("flipped");
+    if (bagClosing) return;
 
-    coin.setAttribute("aria-pressed", String(flipped));
+    const flipped =
+        coin.classList.toggle("flipped");
+
+    coin.setAttribute(
+        "aria-pressed",
+        String(flipped)
+    );
 
 }
 
 
-/* VIEWER STATE */
+/* =================================
+   VIEWER STATE
+================================= */
 
 let currentCollection = [];
 let currentIndex = 0;
 let previousObject = null;
 
-const viewer = document.getElementById("viewer");
-const largeImage = document.getElementById("large-image");
-const contents = document.getElementById("contents");
+const viewer =
+    document.getElementById("viewer");
 
-const previousButton = document.getElementById("previous");
-const nextButton = document.getElementById("next");
-const counter = document.getElementById("counter");
+const largeImage =
+    document.getElementById("large-image");
+
+const contents =
+    document.getElementById("contents");
+
+const previousButton =
+    document.getElementById("previous");
+
+const nextButton =
+    document.getElementById("next");
+
+const counter =
+    document.getElementById("counter");
 
 
-/* KEEP RETURN LINK BELOW ALL OBJECTS */
+/* KEEP RETURN LINK BELOW OBJECTS */
 
 function adjustSurface() {
 
-    const surface = document.querySelector(".surface");
-    const objects = surface.querySelectorAll(".object img");
+    const surface =
+        document.querySelector(".surface");
 
-    const surfaceTop = surface.getBoundingClientRect().top;
+    const objects =
+        surface.querySelectorAll(".object img");
+
+    const surfaceTop =
+        surface.getBoundingClientRect().top;
 
     let lowestPoint = 0;
 
     objects.forEach(function(image) {
 
         const bottom =
-            image.getBoundingClientRect().bottom - surfaceTop;
+            image.getBoundingClientRect().bottom
+            - surfaceTop;
 
-        lowestPoint = Math.max(lowestPoint, bottom);
+        lowestPoint = Math.max(
+            lowestPoint,
+            bottom
+        );
 
     });
 
-    const returnArea = document.querySelector(".return-area");
+    const returnArea =
+        document.querySelector(".return-area");
 
     const overflow = Math.max(
         0,
@@ -940,19 +1796,31 @@ function adjustSurface() {
 
 }
 
-window.addEventListener("load", adjustSurface);
-window.addEventListener("resize", adjustSurface);
+window.addEventListener(
+    "load", adjustSurface
+);
 
-document.querySelectorAll(".object img").forEach(function(image) {
+window.addEventListener(
+    "resize", adjustSurface
+);
 
-    image.addEventListener("load", adjustSurface);
+setTimeout(adjustSurface, 1500);
 
-});
+document.querySelectorAll(".object img")
+    .forEach(function(image) {
+
+        image.addEventListener(
+            "load", adjustSurface
+        );
+
+    });
 
 
 /* PICK UP OBJECT */
 
 function inspect(name, object) {
+
+    if (bagClosing) return;
 
     currentCollection = collections[name];
     currentIndex = 0;
@@ -961,20 +1829,24 @@ function inspect(name, object) {
     viewer.classList.add("active");
 
     contents.inert = true;
+
     document.body.style.overflow = "hidden";
 
     showItem();
 
-    document.getElementById("close-viewer").focus();
+    document.getElementById(
+        "close-viewer"
+    ).focus();
 
 }
 
 
-/* DISPLAY CURRENT IMAGE */
+/* DISPLAY IMAGE */
 
 function showItem() {
 
-    const item = currentCollection[currentIndex];
+    const item =
+        currentCollection[currentIndex];
 
     largeImage.classList.remove("picked-up");
 
@@ -985,19 +1857,21 @@ function showItem() {
 
     largeImage.classList.add("picked-up");
 
-    const multiple = currentCollection.length > 1;
+    const multiple =
+        currentCollection.length > 1;
 
     previousButton.hidden = !multiple;
     nextButton.hidden = !multiple;
     counter.hidden = !multiple;
 
     counter.textContent =
-        (currentIndex + 1) + " / " + currentCollection.length;
+        (currentIndex + 1) + " / " +
+        currentCollection.length;
 
 }
 
 
-/* BROWSE THROUGH A PILE */
+/* BROWSE THROUGH PILE */
 
 function changeItem(direction) {
 
@@ -1018,15 +1892,20 @@ function changeItem(direction) {
 
 function closeViewer() {
 
-    if (!viewer.classList.contains("active")) return;
+    if (!viewer.classList.contains("active")) {
+        return;
+    }
 
     viewer.classList.remove("active");
 
     contents.inert = false;
+
     document.body.style.overflow = "";
 
     if (previousObject) {
+
         previousObject.focus();
+
     }
 
 }
@@ -1034,60 +1913,92 @@ function closeViewer() {
 
 /* KEYBOARD CONTROLS */
 
-document.addEventListener("keydown", function(event) {
+document.addEventListener(
+    "keydown",
+    function(event) {
 
-    if (!viewer.classList.contains("active")) return;
+        if (!viewer.classList.contains("active")) {
+            return;
+        }
 
-    if (event.key === "Escape") {
-        closeViewer();
+        if (event.key === "Escape") {
+
+            closeViewer();
+
+        }
+
+        if (event.key === "ArrowLeft") {
+
+            changeItem(-1);
+
+        }
+
+        if (event.key === "ArrowRight") {
+
+            changeItem(1);
+
+        }
+
     }
-
-    if (event.key === "ArrowLeft") {
-        changeItem(-1);
-    }
-
-    if (event.key === "ArrowRight") {
-        changeItem(1);
-    }
-
-});
+);
 
 
-/* MOBILE SWIPE CONTROLS */
+/* MOBILE SWIPE */
 
 let touchStartX = 0;
 let touchStartY = 0;
 
-largeImage.addEventListener("touchstart", function(event) {
+largeImage.addEventListener(
+    "touchstart",
+    function(event) {
 
-    touchStartX = event.changedTouches[0].screenX;
-    touchStartY = event.changedTouches[0].screenY;
+        touchStartX =
+            event.changedTouches[0].screenX;
 
-}, { passive: true });
+        touchStartY =
+            event.changedTouches[0].screenY;
 
+    },
+    { passive: true }
+);
 
-largeImage.addEventListener("touchend", function(event) {
+largeImage.addEventListener(
+    "touchend",
+    function(event) {
 
-    const endX = event.changedTouches[0].screenX;
-    const endY = event.changedTouches[0].screenY;
+        const endX =
+            event.changedTouches[0].screenX;
 
-    const differenceX = touchStartX - endX;
-    const differenceY = touchStartY - endY;
+        const endY =
+            event.changedTouches[0].screenY;
 
-    if (
-        Math.abs(differenceX) > 50 &&
-        Math.abs(differenceX) > Math.abs(differenceY)
-    ) {
+        const differenceX =
+            touchStartX - endX;
 
-        if (differenceX > 0) {
-            changeItem(1);
-        } else {
-            changeItem(-1);
+        const differenceY =
+            touchStartY - endY;
+
+        if (
+            Math.abs(differenceX) > 50 &&
+            Math.abs(differenceX) >
+            Math.abs(differenceY)
+        ) {
+
+            if (differenceX > 0) {
+
+                changeItem(1);
+
+            } else {
+
+                changeItem(-1);
+
+            }
+
         }
 
-    }
-
-}, { passive: true });
+    },
+    { passive: true }
+);
 
 </script>
 
