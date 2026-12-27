@@ -1,0 +1,509 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Inside the bag</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #292a24;
+    font-family: Georgia, serif;
+    color: #e4e3d7;
+    overflow-x: hidden;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+/* CLOSED BAG */
+
+#entrance {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #292a24;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.8s, visibility 0.8s;
+}
+
+#entrance.opened {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.bag-button {
+    border: none;
+    background: transparent;
+    width: min(480px, 85vw);
+    padding: 0;
+}
+
+.bag-button img {
+    width: 100%;
+    filter: drop-shadow(5px 15px 20px #0007);
+    transition: transform 0.3s;
+}
+
+.bag-button:hover img {
+    transform: rotate(-3deg) scale(1.04);
+}
+
+.hint {
+    font-size: 14px;
+    font-style: italic;
+    opacity: 0.6;
+}
+
+/* BAG CONTENTS */
+
+#contents {
+    min-height: 100vh;
+    padding: 20px;
+    background: radial-gradient(
+        ellipse at center,
+        #d5d9c3 0%,
+        #b1b49e 65%,
+        #777b69 100%
+    );
+    opacity: 0;
+    transition: opacity 1.2s;
+}
+
+#contents.visible {
+    opacity: 1;
+}
+
+.surface {
+    position: relative;
+    width: min(950px, 100%);
+    aspect-ratio: 950 / 720;
+    margin: 15px auto;
+}
+
+/* INDIVIDUAL OBJECTS */
+
+.object {
+    position: absolute;
+    border: none;
+    background: transparent;
+    padding: 0;
+    transform: rotate(var(--rotation));
+    transition: transform 0.25s, filter 0.25s;
+    filter: drop-shadow(4px 7px 4px #0004);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.object img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.object:hover,
+.object:focus-visible {
+    transform: rotate(0deg) scale(1.07);
+    filter: drop-shadow(7px 12px 7px #0005);
+    z-index: 20;
+}
+
+.book1 {
+    width: 30%;
+    left: 5%;
+    top: 7%;
+    --rotation: -13deg;
+    z-index: 2;
+}
+
+.book2 {
+    width: 28%;
+    left: 64%;
+    top: 9%;
+    --rotation: 12deg;
+    z-index: 2;
+}
+
+.note {
+    width: 32%;
+    left: 34%;
+    top: 36%;
+    --rotation: -6deg;
+    z-index: 4;
+}
+
+.ticket1 {
+    width: 26%;
+    left: 8%;
+    top: 65%;
+    --rotation: -12deg;
+    z-index: 5;
+}
+
+.ticket2 {
+    width: 26%;
+    left: 13%;
+    top: 73%;
+    --rotation: 7deg;
+    z-index: 6;
+}
+
+.lipgloss {
+    width: 10%;
+    left: 83%;
+    top: 54%;
+    --rotation: 24deg;
+    z-index: 5;
+}
+
+.eyeshadow {
+    width: 23%;
+    left: 62%;
+    top: 69%;
+    --rotation: -10deg;
+    z-index: 5;
+}
+
+.phone {
+    width: 17%;
+    left: 40%;
+    top: 1%;
+    --rotation: 8deg;
+    z-index: 3;
+}
+
+/* IMAGE VIEWER */
+
+#viewer {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 16, 13, 0.88);
+    backdrop-filter: blur(5px);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 20px;
+}
+
+#viewer.active {
+    display: flex;
+}
+
+#large-image {
+    max-width: 90vw;
+    max-height: 85vh;
+    object-fit: contain;
+    filter: drop-shadow(5px 10px 15px #0006);
+    animation: pick-up 0.3s ease;
+}
+
+@keyframes pick-up {
+    from {
+        transform: scale(0.7) rotate(-5deg);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+#close-viewer {
+    position: absolute;
+    top: 15px;
+    right: 22px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 35px;
+}
+
+/* RETURN LINK */
+
+.return {
+    display: block;
+    width: fit-content;
+    margin: 30px auto;
+    color: #454b38;
+    font-style: italic;
+    font-size: 15px;
+    text-decoration: underline;
+}
+
+.return:hover {
+    color: #151810;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    #contents {
+        padding: 8px;
+    }
+
+    .surface {
+        aspect-ratio: 400 / 600;
+        margin-top: 25px;
+    }
+
+    .book1 {
+        width: 38%;
+        left: 2%;
+        top: 4%;
+    }
+
+    .book2 {
+        width: 37%;
+        left: 60%;
+        top: 14%;
+    }
+
+    .phone {
+        width: 23%;
+        left: 39%;
+        top: 1%;
+    }
+
+    .note {
+        width: 45%;
+        left: 27%;
+        top: 39%;
+    }
+
+    .ticket1 {
+        width: 43%;
+        left: 3%;
+        top: 70%;
+    }
+
+    .ticket2 {
+        width: 43%;
+        left: 8%;
+        top: 78%;
+    }
+
+    .eyeshadow {
+        width: 31%;
+        left: 62%;
+        top: 76%;
+    }
+
+    .lipgloss {
+        width: 13%;
+        left: 80%;
+        top: 48%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- CLOSED BAG -->
+
+<div id="entrance">
+
+    <button class="bag-button" onclick="openBag()"
+        aria-label="Open the school bag">
+
+        <img
+            src="https://i.postimg.cc/Df1N09wm/image.png"
+            alt="School bag">
+
+    </button>
+
+    <p class="hint">Open the bag...</p>
+
+</div>
+
+
+<!-- INSIDE THE BAG -->
+
+<main id="contents" inert>
+
+    <div class="surface">
+
+        <!-- BOOK 1 -->
+
+        <button class="object book1" onclick="inspect(this)">
+            <img
+                src="https://i.postimg.cc/43r8NPCZ/image.png"
+                alt="Book one">
+        </button>
+
+
+        <!-- BOOK 2 -->
+
+        <button class="object book2" onclick="inspect(this)">
+            <img
+                src="https://i.postimg.cc/MTV9cBx7/image.png"
+                alt="Book two">
+        </button>
+
+
+        <!-- NOTE -->
+
+        <button class="object note" onclick="inspect(this)">
+            <img
+                src="https://i.postimg.cc/BbCNpGjX/image.png"
+                alt="Personal note">
+        </button>
+
+
+        <!-- TICKETS -->
+
+        <button class="object ticket1" onclick="inspect(this)">
+            <img
+                src="https://i.postimg.cc/MKddjq2Z/image.png"
+                alt="Concert ticket one">
+        </button>
+
+        <button class="object ticket2" onclick="inspect(this)">
+            <img
+                src="https://i.postimg.cc/85QHVCWh/Sans-titre-405-20261227165027.png"
+                alt="Concert ticket two">
+        </button>
+
+
+        <!-- LIP GLOSS -->
+
+        <button class="object lipgloss" onclick="inspect(this)">
+            <img
+                src="https://i.postimg.cc/jSS38CQK/image.png"
+                alt="Lip gloss">
+        </button>
+
+
+        <!-- EYESHADOW -->
+
+        <button class="object eyeshadow" onclick="inspect(this)">
+            <img
+                src="https://i.postimg.cc/8zXKxDt5/image.png"
+                alt="Eyeshadow">
+        </button>
+
+
+        <!-- ICOFFIN -->
+
+        <a class="object phone" href="index.html">
+            <img
+                src="https://i.postimg.cc/3Jv6726S/Sans-titre-133-20260413101923.png"
+                alt="Open the iCoffin">
+        </a>
+
+    </div>
+
+    <a class="return"
+        href="https://archiveofourown.org/works/82782691/chapters/264472331">
+        Close the bag &rarr;
+    </a>
+
+</main>
+
+
+<!-- ENLARGED OBJECT -->
+
+<div id="viewer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Examine object"
+    onclick="closeViewer()">
+
+    <button id="close-viewer"
+        aria-label="Put object back"
+        onclick="closeViewer()">
+        &times;
+    </button>
+
+    <img id="large-image"
+        alt=""
+        onclick="event.stopPropagation()">
+
+</div>
+
+
+<script>
+
+let previousObject = null;
+
+function openBag() {
+
+    document.getElementById("entrance")
+        .classList.add("opened");
+
+    const contents = document.getElementById("contents");
+
+    contents.inert = false;
+    contents.classList.add("visible");
+
+}
+
+function inspect(object) {
+
+    const image = object.querySelector("img");
+    const largeImage = document.getElementById("large-image");
+
+    previousObject = object;
+
+    largeImage.src = image.src;
+    largeImage.alt = image.alt;
+
+    document.getElementById("viewer")
+        .classList.add("active");
+
+    document.getElementById("contents").inert = true;
+    document.body.style.overflow = "hidden";
+
+    document.getElementById("close-viewer").focus();
+
+}
+
+function closeViewer() {
+
+    document.getElementById("viewer")
+        .classList.remove("active");
+
+    document.getElementById("contents").inert = false;
+    document.body.style.overflow = "";
+
+    if (previousObject) {
+        previousObject.focus();
+    }
+
+}
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeViewer();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
