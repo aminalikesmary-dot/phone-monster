@@ -7,6 +7,105 @@
 
 <title>Venus's belongings</title>
 
+    
+/* REFINED BAG LAYOUT */
+
+.surface {
+    width: min(950px, 100%);
+    aspect-ratio: 950 / 850;
+    margin: 35px auto 0;
+}
+
+/* Smaller pink note */
+
+.note6 {
+    width: 19%;
+    left: 42%;
+    top: 70%;
+    --rotation: 8deg;
+}
+
+/* Lockscreen phone */
+
+.phone {
+    width: 15%;
+    left: 43%;
+    top: 3%;
+    --rotation: 9deg;
+}
+
+/* Move books slightly down */
+
+.book1 {
+    top: 6%;
+}
+
+.book2 {
+    top: 7%;
+}
+
+/* Move tickets slightly higher */
+
+.ticket-pile {
+    width: 27%;
+    top: 69%;
+}
+
+/* Adjust makeup */
+
+.eyeshadow {
+    width: 22%;
+    left: 71%;
+    top: 68%;
+}
+
+/* Keep return link below belongings */
+
+.return {
+    position: relative;
+    z-index: 40;
+    margin: 45px auto 25px;
+    padding: 15px 20px;
+}
+
+/* MOBILE ADJUSTMENTS */
+
+@media (max-width: 600px) {
+
+    .surface {
+        aspect-ratio: 400 / 900;
+        margin-top: 25px;
+    }
+
+    .phone {
+        width: 23%;
+        left: 40%;
+        top: 2%;
+    }
+
+    .note6 {
+        width: 29%;
+        left: 38%;
+        top: 67%;
+    }
+
+    .ticket-pile {
+        width: 42%;
+        left: 3%;
+        top: 79%;
+    }
+
+    .eyeshadow {
+        width: 32%;
+        left: 65%;
+        top: 80%;
+    }
+
+    .return {
+        margin-top: 55px;
+    }
+}
+
 <style>
 
 * {
@@ -470,7 +569,7 @@ button {
            href="index.html"
            aria-label="Open the iCoffin">
 
-            <img src="https://i.postimg.cc/3Jv6726S/Sans-titre-133-20260413101923.png"
+           <img src="https://i.postimg.cc/pXHKV7pg/image.png"
                  alt="iCoffin">
 
         </a>
