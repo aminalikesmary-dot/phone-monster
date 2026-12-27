@@ -2,268 +2,273 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>iCoffin</title>
 
 <style>
 
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  background: #d5d9c3;
-  color: white;
-  font-family: Arial, sans-serif;
+    margin: 0;
+    background: #d5d9c3;
+    color: white;
+    font-family: Arial, sans-serif;
 }
 
 main {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 32px;
-  padding: 20px 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    padding: 20px 0;
 }
 
-/* PHONE EXTERIOR */
+/* PHONE */
 
 .coffin-phone {
-  position: relative;
-  width: 320px;
-  height: 640px;
-  flex: none;
+    position: relative;
+    width: 320px;
+    height: 640px;
+    flex: none;
 }
 
 .coffin-phone-outer,
 .coffin-phone-inner,
 .coffin-phone-ui {
-  position: absolute;
-  inset: 0;
-  width: 320px;
-  height: 640px;
+    position: absolute;
+    inset: 0;
+    width: 320px;
+    height: 640px;
 }
 
 .coffin-phone-outer {
-  background: url('https://i.postimg.cc/3Jv6726S/Sans-titre-133-20260413101923.png') no-repeat center top;
-  background-size: 320px 640px;
-  z-index: 1;
+    background: url('https://i.postimg.cc/3Jv6726S/Sans-titre-133-20260413101923.png')
+        no-repeat center top;
+    background-size: 320px 640px;
+    z-index: 1;
 }
 
 .coffin-phone-inner {
-  background: url('https://i.postimg.cc/JhPYKxDF/Sans-titre-133-20260413101956.png') no-repeat center top;
-  background-size: 320px 640px;
-  z-index: 2;
+    background: url('https://i.postimg.cc/JhPYKxDF/Sans-titre-133-20260413101956.png')
+        no-repeat center top;
+    background-size: 320px 640px;
+    z-index: 2;
 }
 
 .coffin-phone-ui {
-  z-index: 3;
+    z-index: 3;
 }
 
 /* STATUS BAR */
 
 .phone-statusbar {
-  position: absolute;
-  top: 45px;
-  left: 90px;
-  width: 144px;
-  height: 12px;
-  color: #f3f3f3;
-  font: bold 9px/12px Arial;
-  text-shadow: 0 0 2px black;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+    position: absolute;
+    top: 45px;
+    left: 90px;
+    width: 144px;
+    height: 12px;
+    color: #f3f3f3;
+    font: bold 9px/12px Arial;
+    text-shadow: 0 0 2px black;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .battery {
-  position: relative;
-  width: 16px;
-  height: 7px;
-  border: 1px solid #f3f3f3;
+    position: relative;
+    width: 16px;
+    height: 7px;
+    border: 1px solid #f3f3f3;
 }
 
 .battery:after {
-  content: '';
-  position: absolute;
-  right: -3px;
-  top: 2px;
-  width: 2px;
-  height: 2px;
-  background: white;
+    content: '';
+    position: absolute;
+    right: -3px;
+    top: 2px;
+    width: 2px;
+    height: 2px;
+    background: white;
 }
 
 .battery-fill {
-  display: block;
-  width: 10px;
-  height: 3px;
-  margin: 1px;
-  background: white;
+    display: block;
+    width: 10px;
+    height: 3px;
+    margin: 1px;
+    background: white;
 }
 
 /* PHONE SCREEN */
 
 .phone-screen {
-  position: absolute;
-  top: 132px;
-  left: 64px;
-  width: 216px;
-  height: 390px;
-  overflow: hidden;
+    position: absolute;
+    top: 132px;
+    left: 64px;
+    width: 216px;
+    height: 390px;
+    overflow: hidden;
 }
 
 .icon-grid {
-  position: relative;
-  width: 216px;
-  height: 320px;
+    position: relative;
+    width: 216px;
+    height: 320px;
 }
-
-/* APP ICONS */
 
 .app-icon,
 .home-button {
-  position: absolute;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
+    position: absolute;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
 }
 
 .app-icon,
 .app-icon img {
-  width: 62px;
-  height: 62px;
-  display: block;
+    width: 62px;
+    height: 62px;
+    display: block;
 }
 
 .app-icon:nth-child(odd) {
-  left: 20px;
+    left: 20px;
 }
 
 .app-icon:nth-child(even) {
-  left: 118px;
+    left: 118px;
 }
 
 .app-icon:nth-child(-n+2) {
-  top: 8px;
+    top: 8px;
 }
 
 .app-icon:nth-child(n+3):nth-child(-n+4) {
-  top: 88px;
+    top: 88px;
 }
 
 .app-icon:nth-child(n+5):nth-child(-n+6) {
-  top: 168px;
+    top: 168px;
 }
 
 .app-icon:nth-child(n+7) {
-  top: 248px;
+    top: 248px;
 }
 
-/* HOME BUTTON */
-
 .home-button {
-  left: 53%;
-  margin-left: -30px;
-  bottom: 35px;
-  width: 60px;
-  height: 60px;
+    left: 53%;
+    margin-left: -30px;
+    bottom: 35px;
+    width: 60px;
+    height: 60px;
 }
 
 .home-button img {
-  width: 100%;
-  height: 100%;
-  display: block;
+    width: 100%;
+    height: 100%;
+    display: block;
 }
 
-/* OPEN APPLICATION */
+/* APP CONTENT */
 
 .app-viewport {
-  position: absolute;
-  top: 0;
-  left: 20px;
-  width: 156px;
-  height: 350px;
-  overflow: auto;
-  background: white;
-  color: black;
-  padding: 10px;
-  font-size: 12px;
-  border-radius: 6px;
+    position: absolute;
+    top: 0;
+    left: 20px;
+    width: 156px;
+    height: 350px;
+    overflow: auto;
+    background: white;
+    color: black;
+    padding: 10px;
+    font-size: 12px;
+    border-radius: 6px;
 }
 
-/* SCRAP PAPER */
+/* SPECTRA'S PAPER */
 
 .notebook {
-  width: min(380px, calc(100vw - 32px));
-  padding: 0;
-  background: transparent;
-  color: #333;
+    width: min(380px, calc(100vw - 32px));
+    padding: 0;
+    background: transparent;
+    color: #333;
+}
+
+/* Fixed space prevents the page from jumping */
+
+.paper-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .scrap-note {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin: 0 auto 20px;
-  transform: rotate(-4deg);
-  filter: drop-shadow(3px 6px 5px rgba(0,0,0,0.15));
-  animation: paper-arrival 0.8s ease-out both;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: rotate(-4deg);
+    filter: drop-shadow(
+        3px 6px 5px rgba(0,0,0,0.15)
+    );
 }
 
-@keyframes paper-arrival {
-  from {
-    opacity: 0;
-    transform: translate(60px, -30px) rotate(9deg);
-  }
-
-  to {
-    opacity: 1;
-    transform: translate(0, 0) rotate(-4deg);
-  }
-}
-
-/* RETURN TO STORY */
+/* RETURN LINK */
 
 .return {
-  display: block;
-  margin-top: 20px;
-  padding: 10px;
-  background: transparent;
-  color: #50583e;
-  text-align: center;
-  font-family: Georgia, serif;
-  font-style: italic;
-  font-size: 16px;
-  text-decoration: underline;
-  animation: return-appear 1s ease both;
+    display: block;
+    margin-top: 20px;
+    padding: 10px;
+    background: transparent;
+    color: #50583e;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 16px;
+    text-decoration: underline;
+    animation: return-appear 1s ease both;
 }
 
 .return:hover {
-  color: #252b1a;
+    color: #252b1a;
+}
+
+.return.closing {
+    opacity: 0;
+    pointer-events: none;
+    animation: none;
+    transition: opacity 0.2s;
 }
 
 @keyframes return-appear {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
 }
 
 [hidden] {
-  display: none !important;
+    display: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scrap-note,
-  .return {
-    animation: none;
-  }
+
+    .return {
+        animation: none;
+    }
 }
 
 </style>
@@ -273,143 +278,385 @@ main {
 
 <main>
 
-  <!-- PHONE -->
+    <!-- ICOFFIN -->
 
-  <div class="coffin-phone">
+    <div class="coffin-phone">
 
-    <div class="coffin-phone-outer"></div>
-    <div class="coffin-phone-inner"></div>
+        <div class="coffin-phone-outer"></div>
 
-    <div class="coffin-phone-ui">
+        <div class="coffin-phone-inner"></div>
 
-      <div class="phone-statusbar">
-        <span>3G</span>
-        <span>13:58</span>
+        <div class="coffin-phone-ui">
 
-        <span class="battery">
-          <span class="battery-fill"></span>
-        </span>
-      </div>
+            <div class="phone-statusbar">
 
-      <div class="phone-screen">
+                <span>3G</span>
 
-        <div class="icon-grid" id="icons"></div>
+                <span>13:58</span>
 
-        <div class="app-viewport" id="viewport" hidden>
-          <h2 id="app-title"></h2>
-          <p>App content coming soon.</p>
+                <span class="battery">
+                    <span class="battery-fill"></span>
+                </span>
+
+            </div>
+
+
+            <div class="phone-screen">
+
+                <div class="icon-grid" id="icons"></div>
+
+                <div class="app-viewport"
+                     id="viewport"
+                     hidden>
+
+                    <h2 id="app-title"></h2>
+
+                    <p>App content coming soon.</p>
+
+                </div>
+
+            </div>
+
+
+            <button class="home-button"
+                    id="home"
+                    aria-label="Home">
+
+                <img
+                    src="https://i.postimg.cc/1t2rmfqc/Sans-titre-143-20260411131952.png"
+                    alt="Home">
+
+            </button>
+
         </div>
 
-      </div>
-
-      <button class="home-button" id="home" aria-label="Home">
-        <img
-          src="https://i.postimg.cc/1t2rmfqc/Sans-titre-143-20260411131952.png"
-          alt="Home"
-        >
-      </button>
-
     </div>
-  </div>
 
-  <!-- SPECTRA'S NOTE -->
 
-  <aside class="notebook">
+    <!-- SPECTRA'S ANIMATED NOTE -->
 
-    <img
-      class="scrap-note"
-      src="https://i.postimg.cc/qqdgwwj2/Sans-titre-404-20261227134652.png"
-      alt="A handwritten note from Spectra"
-    >
+    <aside class="notebook">
 
-    <a
-      class="return"
-      id="return"
-      href="bag.html"
-      hidden
-    >
-      Put the phone away →
-    </a>
+        <div class="paper-stage">
 
-  </aside>
+            <img
+                class="scrap-note"
+                id="paper"
+                src="https://i.postimg.cc/tCPdb6pR/Sans-titre-413-20261227234145.png"
+                alt="A crumpled note from Spectra">
+
+        </div>
+
+
+        <a class="return"
+           id="return"
+           href="bag.html"
+           hidden>
+
+            Put the phone away &rarr;
+
+        </a>
+
+    </aside>
 
 </main>
 
+
 <script>
 
-const apps = [
+/* ===================================
+   PAPER ANIMATION FRAMES
+=================================== */
 
-  ['Messages', 'Hsf9Dcgs/Sans-titre-143-20260411131801.png'],
+const paperFrames = [
 
-  ['Social media', 'wBkXmwRf/Sans-titre-143-20260411131811.png'],
+    // Paper 1: completely crumpled
 
-  ['Contacts', 'mkKCsqKg/Sans-titre-143-20260411131815.png'],
+    "https://i.postimg.cc/tCPdb6pR/Sans-titre-413-20261227234145.png",
 
-  ['Clock', 'FsJ0ZrJc/Sans-titre-143-20260411131819.png'],
+    // Paper 2: bigger ball
 
-  ['Browser', '52BvhsgX/Sans-titre-143-20260411131823.png'],
+    "https://i.postimg.cc/DfRQR6VY/Sans-titre-413-20261227234141.png",
 
-  ['Mail', 'qRR3C4TK/Sans-titre-143-20260411131902.png'],
+    // Paper 3: beginning to unfold
 
-  ['Gallery', 'PfCSgkwh/Sans-titre-143-20260411131916.png'],
+    "https://i.postimg.cc/8s8Cws0Y/Sans-titre-413-20261227234136.png",
 
-  ['Notes', 'rFWQpCgK/Sans-titre-143-20260411131925.png']
+    // Paper 4: opening further
+
+    "https://i.postimg.cc/sXX1gkWm/Sans-titre-413-20261227234120.png",
+
+    // Paper 5: almost unfolded
+
+    "https://i.postimg.cc/7Z35sMDt/Sans-titre-413-20261227234115.png",
+
+    // Paper 6: original Spectra note
+
+    "https://i.postimg.cc/qqdgwwj2/Sans-titre-404-20261227134652.png"
 
 ];
 
-/* TRACK VISITED APPS */
+
+const paper = document.getElementById("paper");
+
+const returnLink = document.getElementById("return");
+
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+let openingFinished = false;
+
+let closing = false;
+
+
+/* PRELOAD EVERY FRAME */
+
+const preload = Promise.all(
+
+    paperFrames.map(function(src) {
+
+        return new Promise(function(resolve) {
+
+            const image = new Image();
+
+            image.onload = function() {
+                resolve(true);
+            };
+
+            image.onerror = function() {
+                resolve(false);
+            };
+
+            image.src = src;
+
+        });
+
+    })
+
+);
+
+
+/* ANIMATION TIMING */
+
+function wait(milliseconds) {
+
+    return new Promise(function(resolve) {
+
+        setTimeout(resolve, milliseconds);
+
+    });
+
+}
+
+
+/* OPENING ANIMATION */
+
+async function unfoldPaper() {
+
+    const loaded = await preload;
+
+    if (reducedMotion || loaded.includes(false)) {
+
+        paper.src = paperFrames[5];
+
+    } else {
+
+        // Brief pause before the paper opens
+
+        await wait(250);
+
+        // Play frames in order
+
+        for (let i = 0; i < paperFrames.length; i++) {
+
+            paper.src = paperFrames[i];
+
+            await wait(160);
+
+        }
+
+    }
+
+    paper.alt = "A handwritten note from Spectra";
+
+    openingFinished = true;
+
+    updateReturnLink();
+
+}
+
+
+/* CLOSING ANIMATION */
+
+async function crumplePaper(event) {
+
+    event.preventDefault();
+
+    if (closing) return;
+
+    closing = true;
+
+    returnLink.classList.add("closing");
+
+    const loaded = await preload;
+
+    if (!reducedMotion && !loaded.includes(false)) {
+
+        // Play the exact frames backwards
+
+        for (let i = paperFrames.length - 1; i >= 0; i--) {
+
+            paper.src = paperFrames[i];
+
+            await wait(160);
+
+        }
+
+        // Hold the paper ball briefly
+
+        await wait(200);
+
+    }
+
+    // Return to the school bag
+
+    window.location.href = "bag.html";
+
+}
+
+
+returnLink.addEventListener("click", crumplePaper);
+
+
+/* ===================================
+   PHONE APPLICATIONS
+=================================== */
+
+const apps = [
+
+    [
+        "Messages",
+        "Hsf9Dcgs/Sans-titre-143-20260411131801.png"
+    ],
+
+    [
+        "Social media",
+        "wBkXmwRf/Sans-titre-143-20260411131811.png"
+    ],
+
+    [
+        "Contacts",
+        "mkKCsqKg/Sans-titre-143-20260411131815.png"
+    ],
+
+    [
+        "Clock",
+        "FsJ0ZrJc/Sans-titre-143-20260411131819.png"
+    ],
+
+    [
+        "Browser",
+        "52BvhsgX/Sans-titre-143-20260411131823.png"
+    ],
+
+    [
+        "Mail",
+        "qRR3C4TK/Sans-titre-143-20260411131902.png"
+    ],
+
+    [
+        "Gallery",
+        "PfCSgkwh/Sans-titre-143-20260411131916.png"
+    ],
+
+    [
+        "Notes",
+        "rFWQpCgK/Sans-titre-143-20260411131925.png"
+    ]
+
+];
+
 
 const seen = new Set();
 
-const icons = document.getElementById('icons');
+const icons = document.getElementById("icons");
 
-const viewport = document.getElementById('viewport');
+const viewport = document.getElementById("viewport");
 
-const returnLink = document.getElementById('return');
 
-/* CREATE APP BUTTONS */
+/* SHOW RETURN AFTER THREE APPS */
 
-apps.forEach(([name, path]) => {
+function updateReturnLink() {
 
-  const b = document.createElement('button');
+    returnLink.hidden =
 
-  b.className = 'app-icon';
-  b.setAttribute('aria-label', name);
-  b.title = name;
+        seen.size < 3 || !openingFinished;
 
-  const img = document.createElement('img');
+}
 
-  img.src = 'https://i.postimg.cc/' + path;
-  img.alt = name;
 
-  b.append(img);
-  icons.append(b);
+/* CREATE APP ICONS */
 
-  b.onclick = () => {
+apps.forEach(function([name, path]) {
 
-    icons.hidden = true;
-    viewport.hidden = false;
+    const button = document.createElement("button");
 
-    document.getElementById('app-title').textContent = name;
+    button.className = "app-icon";
 
-    seen.add(name);
+    button.setAttribute("aria-label", name);
 
-    /* Reveal return link after 3 different apps */
+    button.title = name;
 
-    returnLink.hidden = seen.size < 3;
 
-  };
+    const image = document.createElement("img");
+
+    image.src = "https://i.postimg.cc/" + path;
+
+    image.alt = name;
+
+
+    button.append(image);
+
+    icons.append(button);
+
+
+    button.onclick = function() {
+
+        if (closing) return;
+
+        icons.hidden = true;
+
+        viewport.hidden = false;
+
+        document.getElementById("app-title")
+            .textContent = name;
+
+        seen.add(name);
+
+        updateReturnLink();
+
+    };
 
 });
 
-/* RETURN TO PHONE HOME SCREEN */
 
-document.getElementById('home').onclick = () => {
+/* HOME BUTTON */
 
-  viewport.hidden = true;
-  icons.hidden = false;
+document.getElementById("home").onclick = function() {
+
+    if (closing) return;
+
+    viewport.hidden = true;
+
+    icons.hidden = false;
 
 };
+
+
+/* START PAPER ANIMATION */
+
+unfoldPaper();
 
 </script>
 
