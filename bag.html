@@ -7,105 +7,6 @@
 
 <title>Venus's belongings</title>
 
-    
-/* REFINED BAG LAYOUT */
-
-.surface {
-    width: min(950px, 100%);
-    aspect-ratio: 950 / 850;
-    margin: 35px auto 0;
-}
-
-/* Smaller pink note */
-
-.note6 {
-    width: 19%;
-    left: 42%;
-    top: 70%;
-    --rotation: 8deg;
-}
-
-/* Lockscreen phone */
-
-.phone {
-    width: 15%;
-    left: 43%;
-    top: 3%;
-    --rotation: 9deg;
-}
-
-/* Move books slightly down */
-
-.book1 {
-    top: 6%;
-}
-
-.book2 {
-    top: 7%;
-}
-
-/* Move tickets slightly higher */
-
-.ticket-pile {
-    width: 27%;
-    top: 69%;
-}
-
-/* Adjust makeup */
-
-.eyeshadow {
-    width: 22%;
-    left: 71%;
-    top: 68%;
-}
-
-/* Keep return link below belongings */
-
-.return {
-    position: relative;
-    z-index: 40;
-    margin: 45px auto 25px;
-    padding: 15px 20px;
-}
-
-/* MOBILE ADJUSTMENTS */
-
-@media (max-width: 600px) {
-
-    .surface {
-        aspect-ratio: 400 / 900;
-        margin-top: 25px;
-    }
-
-    .phone {
-        width: 23%;
-        left: 40%;
-        top: 2%;
-    }
-
-    .note6 {
-        width: 29%;
-        left: 38%;
-        top: 67%;
-    }
-
-    .ticket-pile {
-        width: 42%;
-        left: 3%;
-        top: 79%;
-    }
-
-    .eyeshadow {
-        width: 32%;
-        left: 65%;
-        top: 80%;
-    }
-
-    .return {
-        margin-top: 55px;
-    }
-}
-
 <style>
 
 * {
@@ -114,7 +15,7 @@
 
 body {
     margin: 0;
-    background: #171914;
+    background: #bfc3ad;
     font-family: Georgia, serif;
     overflow-x: hidden;
 }
@@ -125,11 +26,11 @@ button {
     -webkit-tap-highlight-color: transparent;
 }
 
-/* OPENING TRANSITION */
+/* OPENING ANIMATION */
 
 #contents {
     min-height: 100vh;
-    padding: 20px;
+    padding: 30px 20px 40px;
     background: radial-gradient(
         ellipse at center,
         #d5d9c3 0%,
@@ -141,11 +42,9 @@ button {
 
 @keyframes reveal {
     from {
-        opacity: 0;
-        filter: brightness(0.15);
+        filter: brightness(0);
     }
     to {
-        opacity: 1;
         filter: brightness(1);
     }
 }
@@ -154,12 +53,12 @@ button {
 
 .surface {
     position: relative;
-    width: min(1000px, 100%);
-    aspect-ratio: 1000 / 780;
-    margin: 20px auto;
+    width: min(950px, 100%);
+    aspect-ratio: 950 / 950;
+    margin: 30px auto 0;
 }
 
-/* INDIVIDUAL BELONGINGS */
+/* INDIVIDUAL OBJECTS */
 
 .object {
     position: absolute;
@@ -196,7 +95,7 @@ button {
 /* BOOKS */
 
 .book1 {
-    width: 29%;
+    width: 27%;
     left: 5%;
     top: 5%;
     --rotation: -13deg;
@@ -204,47 +103,49 @@ button {
 }
 
 .book2 {
-    width: 28%;
+    width: 27%;
     left: 66%;
-    top: 8%;
+    top: 6%;
     --rotation: 12deg;
     z-index: 2;
 }
 
-/* PHONE */
+/* LOCKSCREEN PHONE */
 
 .phone {
-    width: 17%;
-    left: 42%;
-    top: 1%;
+    width: 15%;
+    left: 43%;
+    top: 2%;
     --rotation: 9deg;
     z-index: 5;
 }
 
-/* INDIVIDUAL NOTES */
+/* ASTROLOGY NOTE */
 
 .note {
-    width: 31%;
-    left: 33%;
-    top: 39%;
+    width: 27%;
+    left: 36%;
+    top: 34%;
     --rotation: -7deg;
     z-index: 4;
 }
 
+/* SMALLER PINK NOTE */
+
 .note6 {
-    width: 26%;
-    left: 38%;
-    top: 73%;
+    width: 17%;
+    left: 43%;
+    top: 68%;
     --rotation: 8deg;
     z-index: 3;
 }
 
-/* NOTE PILE */
+/* OVERLAPPING NOTES */
 
 .note-pile {
-    width: 27%;
-    left: 3%;
-    top: 40%;
+    width: 26%;
+    left: 4%;
+    top: 35%;
     --rotation: -5deg;
     z-index: 4;
 }
@@ -265,9 +166,9 @@ button {
 /* TICKET PILE */
 
 .ticket-pile {
-    width: 28%;
+    width: 27%;
     left: 5%;
-    top: 73%;
+    top: 68%;
     --rotation: -6deg;
     z-index: 6;
 }
@@ -305,30 +206,36 @@ button {
 .lipgloss {
     width: 10%;
     left: 82%;
-    top: 48%;
+    top: 44%;
     --rotation: 25deg;
     z-index: 6;
 }
 
 .eyeshadow {
-    width: 24%;
-    left: 70%;
-    top: 72%;
+    width: 22%;
+    left: 71%;
+    top: 67%;
     --rotation: -12deg;
     z-index: 5;
 }
 
 /* RETURN TO AO3 */
 
+.return-area {
+    position: relative;
+    z-index: 40;
+    padding: 45px 0 25px;
+    text-align: center;
+}
+
 .return {
-    display: block;
-    width: fit-content;
-    margin: 45px auto 20px;
-    padding: 10px;
+    display: inline-block;
+    padding: 15px 20px;
     color: #454b38;
-    font-size: 16px;
+    font-size: 17px;
     font-style: italic;
     text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
 .return:hover {
@@ -376,7 +283,7 @@ button {
     }
 }
 
-/* VIEWER BUTTONS */
+/* VIEWER CONTROLS */
 
 .viewer-button {
     position: absolute;
@@ -441,66 +348,70 @@ button {
 @media (max-width: 600px) {
 
     #contents {
-        padding: 10px;
+        padding: 15px 10px 30px;
     }
 
     .surface {
         aspect-ratio: 400 / 850;
-        margin-top: 20px;
+        margin-top: 25px;
     }
 
     .book1 {
-        width: 38%;
-        left: 2%;
+        width: 37%;
+        left: 3%;
         top: 3%;
     }
 
     .book2 {
-        width: 37%;
+        width: 35%;
         left: 60%;
-        top: 17%;
+        top: 16%;
     }
 
     .phone {
-        width: 24%;
+        width: 23%;
         left: 40%;
-        top: 0;
+        top: 2%;
     }
 
     .note-pile {
-        width: 39%;
-        left: 2%;
-        top: 34%;
+        width: 38%;
+        left: 3%;
+        top: 32%;
     }
 
     .note {
-        width: 44%;
+        width: 42%;
         left: 43%;
-        top: 40%;
+        top: 38%;
     }
 
     .note6 {
-        width: 38%;
-        left: 32%;
-        top: 66%;
+        width: 28%;
+        left: 38%;
+        top: 65%;
     }
 
     .ticket-pile {
-        width: 44%;
-        left: 3%;
-        top: 81%;
+        width: 40%;
+        left: 4%;
+        top: 78%;
     }
 
     .lipgloss {
         width: 14%;
         left: 83%;
-        top: 60%;
+        top: 57%;
     }
 
     .eyeshadow {
-        width: 35%;
-        left: 62%;
-        top: 84%;
+        width: 31%;
+        left: 65%;
+        top: 79%;
+    }
+
+    .return-area {
+        padding-top: 65px;
     }
 
     #viewer {
@@ -516,11 +427,9 @@ button {
         right: 0;
         font-size: 25px;
     }
-
-    .return {
-        margin-top: 65px;
-    }
 }
+
+/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -563,43 +472,43 @@ button {
         </button>
 
 
-        <!-- ICOFFIN -->
+        <!-- ICOFFIN WITH LOCKSCREEN -->
 
         <a class="object phone"
            href="index.html"
            aria-label="Open the iCoffin">
 
-           <img src="https://i.postimg.cc/pXHKV7pg/image.png"
+            <img src="https://i.postimg.cc/pXHKV7pg/image.png"
                  alt="iCoffin">
 
         </a>
 
 
-        <!-- ORIGINAL NOTE -->
+        <!-- ASTROLOGY NOTE -->
 
         <button class="object note"
                 onclick="inspect('note', this)"
-                aria-label="Read the note">
+                aria-label="Read the astrology note">
 
             <img src="https://i.postimg.cc/BbCNpGjX/image.png"
+                 alt="Cosmic predictions">
+
+        </button>
+
+
+        <!-- PINK NOTE -->
+
+        <button class="object note6"
+                onclick="inspect('note6', this)"
+                aria-label="Read the personal note">
+
+            <img src="https://i.postimg.cc/hP2R4k29/image.png"
                  alt="Personal note">
 
         </button>
 
 
-        <!-- SEPARATE NOTE 6 -->
-
-        <button class="object note6"
-                onclick="inspect('note6', this)"
-                aria-label="Read another note">
-
-            <img src="https://i.postimg.cc/hP2R4k29/image.png"
-                 alt="Another personal note">
-
-        </button>
-
-
-        <!-- NOTE PILE: NOTES 4 AND 5 -->
+        <!-- PILE OF TWO NOTES -->
 
         <button class="object note-pile"
                 onclick="inspect('notes', this)"
@@ -616,7 +525,7 @@ button {
         </button>
 
 
-        <!-- FOUR CONCERT TICKETS -->
+        <!-- PILE OF FOUR TICKETS -->
 
         <button class="object ticket-pile"
                 onclick="inspect('tickets', this)"
@@ -667,14 +576,18 @@ button {
     </div>
 
 
-    <!-- RETURN TO FANFICTION -->
+    <!-- RETURN TO AO3 -->
 
-    <a class="return"
-       href="https://archiveofourown.org/works/82782691/chapters/264472331">
+    <div class="return-area">
 
-        Close the bag &rarr;
+        <a class="return"
+           href="https://archiveofourown.org/works/82782691/chapters/264472331">
 
-    </a>
+            Put everything back &rarr;
+
+        </a>
+
+    </div>
 
 </main>
 
@@ -738,7 +651,7 @@ button {
 
 <script>
 
-/* ALL IMAGE COLLECTIONS */
+/* IMAGE COLLECTIONS */
 
 const collections = {
 
@@ -759,7 +672,7 @@ const collections = {
     note: [
         {
             src: "https://i.postimg.cc/BbCNpGjX/image.png",
-            alt: "Personal note"
+            alt: "Cosmic predictions"
         }
     ],
 
@@ -830,6 +743,48 @@ const contents = document.getElementById("contents");
 const previousButton = document.getElementById("previous");
 const nextButton = document.getElementById("next");
 const counter = document.getElementById("counter");
+
+
+/* KEEP RETURN LINK BELOW ALL OBJECTS */
+
+function adjustSurface() {
+
+    const surface = document.querySelector(".surface");
+    const objects = surface.querySelectorAll(".object img");
+
+    surface.style.minHeight = "";
+
+    const surfaceTop = surface.getBoundingClientRect().top;
+
+    let lowestPoint = 0;
+
+    objects.forEach(function(image) {
+
+        const bottom =
+            image.getBoundingClientRect().bottom - surfaceTop;
+
+        lowestPoint = Math.max(lowestPoint, bottom);
+
+    });
+
+    const returnArea = document.querySelector(".return-area");
+
+    const overflow = Math.max(
+        0,
+        lowestPoint - surface.offsetHeight
+    );
+
+    returnArea.style.paddingTop =
+        (overflow + 60) + "px";
+
+}
+
+window.addEventListener("load", adjustSurface);
+window.addEventListener("resize", adjustSurface);
+
+document.querySelectorAll(".object img").forEach(function(image) {
+    image.addEventListener("load", adjustSurface);
+});
 
 
 /* PICK UP OBJECT */
