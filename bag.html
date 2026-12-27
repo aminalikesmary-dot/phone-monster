@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Inside the bag</title>
+<title>Venus's belongings</title>
 
 <style>
 
@@ -15,61 +15,18 @@
 
 body {
     margin: 0;
-    background: #292a24;
+    background: #171914;
     font-family: Georgia, serif;
-    color: #e4e3d7;
     overflow-x: hidden;
 }
 
 button {
     font: inherit;
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
 }
 
-/* CLOSED BAG */
-
-#entrance {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    background: #292a24;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    transition: opacity 0.8s, visibility 0.8s;
-}
-
-#entrance.opened {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
-
-.bag-button {
-    border: none;
-    background: transparent;
-    width: min(480px, 85vw);
-    padding: 0;
-}
-
-.bag-button img {
-    width: 100%;
-    filter: drop-shadow(5px 15px 20px #0007);
-    transition: transform 0.3s;
-}
-
-.bag-button:hover img {
-    transform: rotate(-3deg) scale(1.04);
-}
-
-.hint {
-    font-size: 14px;
-    font-style: italic;
-    opacity: 0.6;
-}
-
-/* BAG CONTENTS */
+/* OPENING TRANSITION */
 
 #contents {
     min-height: 100vh;
@@ -77,170 +34,201 @@ button {
     background: radial-gradient(
         ellipse at center,
         #d5d9c3 0%,
-        #b1b49e 65%,
-        #777b69 100%
+        #bfc3ad 60%,
+        #929783 100%
     );
-    opacity: 0;
-    transition: opacity 1.2s;
+    animation: reveal 1.8s ease both;
 }
 
-#contents.visible {
-    opacity: 1;
+@keyframes reveal {
+    from {
+        opacity: 0;
+        filter: brightness(0.15);
+    }
+    to {
+        opacity: 1;
+        filter: brightness(1);
+    }
 }
+
+/* MAIN SURFACE */
 
 .surface {
     position: relative;
-    width: min(950px, 100%);
-    aspect-ratio: 950 / 720;
-    margin: 15px auto;
+    width: min(1000px, 100%);
+    aspect-ratio: 1000 / 780;
+    margin: 20px auto;
 }
 
-/* INDIVIDUAL OBJECTS */
+/* INDIVIDUAL BELONGINGS */
 
 .object {
     position: absolute;
+    display: block;
+    padding: 0;
     border: none;
     background: transparent;
-    padding: 0;
-    transform: rotate(var(--rotation));
-    transition: transform 0.25s, filter 0.25s;
-    filter: drop-shadow(4px 7px 4px #0004);
-    -webkit-tap-highlight-color: transparent;
+    transform: rotate(var(--rotation, 0deg));
+    transition: transform 0.3s ease,
+                filter 0.3s ease;
+    filter: drop-shadow(4px 7px 4px #0003);
 }
 
 .object img {
     display: block;
     width: 100%;
     height: auto;
+    user-select: none;
+    -webkit-user-drag: none;
 }
 
 .object:hover,
 .object:focus-visible {
-    transform: rotate(0deg) scale(1.07);
+    transform: rotate(0deg) scale(1.06);
     filter: drop-shadow(7px 12px 7px #0005);
-    z-index: 20;
+    z-index: 30;
 }
 
+.object:focus-visible {
+    outline: 2px dashed #50583e;
+    outline-offset: 5px;
+}
+
+/* BOOKS */
+
 .book1 {
-    width: 30%;
+    width: 29%;
     left: 5%;
-    top: 7%;
+    top: 5%;
     --rotation: -13deg;
     z-index: 2;
 }
 
 .book2 {
     width: 28%;
-    left: 64%;
-    top: 9%;
+    left: 66%;
+    top: 8%;
     --rotation: 12deg;
     z-index: 2;
 }
 
-.note {
-    width: 32%;
-    left: 34%;
-    top: 36%;
-    --rotation: -6deg;
-    z-index: 4;
-}
-
-.ticket1 {
-    width: 26%;
-    left: 8%;
-    top: 65%;
-    --rotation: -12deg;
-    z-index: 5;
-}
-
-.ticket2 {
-    width: 26%;
-    left: 13%;
-    top: 73%;
-    --rotation: 7deg;
-    z-index: 6;
-}
-
-.lipgloss {
-    width: 10%;
-    left: 83%;
-    top: 54%;
-    --rotation: 24deg;
-    z-index: 5;
-}
-
-.eyeshadow {
-    width: 23%;
-    left: 62%;
-    top: 69%;
-    --rotation: -10deg;
-    z-index: 5;
-}
+/* PHONE */
 
 .phone {
     width: 17%;
-    left: 40%;
+    left: 42%;
     top: 1%;
+    --rotation: 9deg;
+    z-index: 5;
+}
+
+/* INDIVIDUAL NOTES */
+
+.note {
+    width: 31%;
+    left: 33%;
+    top: 39%;
+    --rotation: -7deg;
+    z-index: 4;
+}
+
+.note6 {
+    width: 26%;
+    left: 38%;
+    top: 73%;
     --rotation: 8deg;
     z-index: 3;
 }
 
-/* IMAGE VIEWER */
+/* NOTE PILE */
 
-#viewer {
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 16, 13, 0.88);
-    backdrop-filter: blur(5px);
-    z-index: 200;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 45px 20px;
+.note-pile {
+    width: 27%;
+    left: 3%;
+    top: 40%;
+    --rotation: -5deg;
+    z-index: 4;
 }
 
-#viewer.active {
-    display: flex;
-}
-
-#large-image {
-    max-width: 90vw;
-    max-height: 85vh;
-    object-fit: contain;
-    filter: drop-shadow(5px 10px 15px #0006);
-    animation: pick-up 0.3s ease;
-}
-
-@keyframes pick-up {
-    from {
-        transform: scale(0.7) rotate(-5deg);
-        opacity: 0;
-    }
-    to {
-        transform: scale(1) rotate(0deg);
-        opacity: 1;
-    }
-}
-
-#close-viewer {
+.note-pile .paper-back {
     position: absolute;
-    top: 15px;
-    right: 22px;
-    background: transparent;
-    border: none;
-    color: white;
-    font-size: 35px;
+    top: 8%;
+    left: 12%;
+    transform: rotate(15deg);
 }
 
-/* RETURN LINK */
+.note-pile .paper-front {
+    position: relative;
+    transform: rotate(-8deg);
+    filter: drop-shadow(2px 4px 3px #0003);
+}
+
+/* TICKET PILE */
+
+.ticket-pile {
+    width: 28%;
+    left: 5%;
+    top: 73%;
+    --rotation: -6deg;
+    z-index: 6;
+}
+
+.ticket-pile .ticket-back1 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: rotate(-15deg);
+}
+
+.ticket-pile .ticket-back2 {
+    position: absolute;
+    top: 12%;
+    left: 9%;
+    transform: rotate(13deg);
+}
+
+.ticket-pile .ticket-back3 {
+    position: absolute;
+    top: 25%;
+    left: -5%;
+    transform: rotate(-8deg);
+}
+
+.ticket-pile .ticket-front {
+    position: relative;
+    top: 0;
+    transform: translate(8%, 40%) rotate(7deg);
+    filter: drop-shadow(2px 3px 2px #0003);
+}
+
+/* MAKEUP */
+
+.lipgloss {
+    width: 10%;
+    left: 82%;
+    top: 48%;
+    --rotation: 25deg;
+    z-index: 6;
+}
+
+.eyeshadow {
+    width: 24%;
+    left: 70%;
+    top: 72%;
+    --rotation: -12deg;
+    z-index: 5;
+}
+
+/* RETURN TO AO3 */
 
 .return {
     display: block;
     width: fit-content;
-    margin: 30px auto;
+    margin: 45px auto 20px;
+    padding: 10px;
     color: #454b38;
+    font-size: 16px;
     font-style: italic;
-    font-size: 15px;
     text-decoration: underline;
 }
 
@@ -248,69 +236,195 @@ button {
     color: #151810;
 }
 
-/* MOBILE */
+/* OBJECT VIEWER */
+
+#viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 16, 13, 0.9);
+    backdrop-filter: blur(5px);
+    padding: 50px 55px 80px;
+}
+
+#viewer.active {
+    display: flex;
+}
+
+#large-image {
+    display: block;
+    max-width: 100%;
+    max-height: 78vh;
+    object-fit: contain;
+    filter: drop-shadow(5px 10px 15px #0006);
+}
+
+#large-image.picked-up {
+    animation: pick-up 0.3s ease both;
+}
+
+@keyframes pick-up {
+    from {
+        opacity: 0;
+        transform: scale(0.8) rotate(-5deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+/* VIEWER BUTTONS */
+
+.viewer-button {
+    position: absolute;
+    border: none;
+    background: transparent;
+    color: #e9e6d8;
+    padding: 12px;
+    opacity: 0.75;
+}
+
+.viewer-button:hover {
+    opacity: 1;
+}
+
+#close-viewer {
+    top: 10px;
+    right: 15px;
+    font-size: 36px;
+}
+
+#previous {
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 32px;
+}
+
+#next {
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 32px;
+}
+
+#counter {
+    position: absolute;
+    bottom: 65px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #ddd9ca;
+    font-size: 13px;
+    letter-spacing: 3px;
+    pointer-events: none;
+}
+
+#put-back {
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 15px;
+    font-style: italic;
+    white-space: nowrap;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* MOBILE LAYOUT */
 
 @media (max-width: 600px) {
 
     #contents {
-        padding: 8px;
+        padding: 10px;
     }
 
     .surface {
-        aspect-ratio: 400 / 600;
-        margin-top: 25px;
+        aspect-ratio: 400 / 850;
+        margin-top: 20px;
     }
 
     .book1 {
         width: 38%;
         left: 2%;
-        top: 4%;
+        top: 3%;
     }
 
     .book2 {
         width: 37%;
         left: 60%;
-        top: 14%;
+        top: 17%;
     }
 
     .phone {
-        width: 23%;
-        left: 39%;
-        top: 1%;
+        width: 24%;
+        left: 40%;
+        top: 0;
+    }
+
+    .note-pile {
+        width: 39%;
+        left: 2%;
+        top: 34%;
     }
 
     .note {
-        width: 45%;
-        left: 27%;
-        top: 39%;
+        width: 44%;
+        left: 43%;
+        top: 40%;
     }
 
-    .ticket1 {
-        width: 43%;
+    .note6 {
+        width: 38%;
+        left: 32%;
+        top: 66%;
+    }
+
+    .ticket-pile {
+        width: 44%;
         left: 3%;
-        top: 70%;
-    }
-
-    .ticket2 {
-        width: 43%;
-        left: 8%;
-        top: 78%;
-    }
-
-    .eyeshadow {
-        width: 31%;
-        left: 62%;
-        top: 76%;
+        top: 81%;
     }
 
     .lipgloss {
-        width: 13%;
-        left: 80%;
-        top: 48%;
+        width: 14%;
+        left: 83%;
+        top: 60%;
+    }
+
+    .eyeshadow {
+        width: 35%;
+        left: 62%;
+        top: 84%;
+    }
+
+    #viewer {
+        padding: 50px 35px 80px;
+    }
+
+    #previous {
+        left: 0;
+        font-size: 25px;
+    }
+
+    #next {
+        right: 0;
+        font-size: 25px;
+    }
+
+    .return {
+        margin-top: 65px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     *, *::before, *::after {
         animation: none !important;
         transition: none !important;
@@ -322,171 +436,376 @@ button {
 
 <body>
 
-<!-- CLOSED BAG -->
-
-<div id="entrance">
-
-    <button class="bag-button" onclick="openBag()"
-        aria-label="Open the school bag">
-
-        <img
-            src="https://i.postimg.cc/Df1N09wm/image.png"
-            alt="School bag">
-
-    </button>
-
-    <p class="hint">Open the bag...</p>
-
-</div>
-
-
-<!-- INSIDE THE BAG -->
-
-<main id="contents" inert>
+<main id="contents">
 
     <div class="surface">
 
         <!-- BOOK 1 -->
 
-        <button class="object book1" onclick="inspect(this)">
-            <img
-                src="https://i.postimg.cc/43r8NPCZ/image.png"
-                alt="Book one">
+        <button class="object book1"
+                onclick="inspect('book1', this)"
+                aria-label="Examine first book">
+
+            <img src="https://i.postimg.cc/43r8NPCZ/image.png"
+                 alt="First book">
+
         </button>
 
 
         <!-- BOOK 2 -->
 
-        <button class="object book2" onclick="inspect(this)">
-            <img
-                src="https://i.postimg.cc/MTV9cBx7/image.png"
-                alt="Book two">
-        </button>
+        <button class="object book2"
+                onclick="inspect('book2', this)"
+                aria-label="Examine second book">
 
+            <img src="https://i.postimg.cc/MTV9cBx7/image.png"
+                 alt="Second book">
 
-        <!-- NOTE -->
-
-        <button class="object note" onclick="inspect(this)">
-            <img
-                src="https://i.postimg.cc/BbCNpGjX/image.png"
-                alt="Personal note">
-        </button>
-
-
-        <!-- TICKETS -->
-
-        <button class="object ticket1" onclick="inspect(this)">
-            <img
-                src="https://i.postimg.cc/MKddjq2Z/image.png"
-                alt="Concert ticket one">
-        </button>
-
-        <button class="object ticket2" onclick="inspect(this)">
-            <img
-                src="https://i.postimg.cc/85QHVCWh/Sans-titre-405-20261227165027.png"
-                alt="Concert ticket two">
-        </button>
-
-
-        <!-- LIP GLOSS -->
-
-        <button class="object lipgloss" onclick="inspect(this)">
-            <img
-                src="https://i.postimg.cc/jSS38CQK/image.png"
-                alt="Lip gloss">
-        </button>
-
-
-        <!-- EYESHADOW -->
-
-        <button class="object eyeshadow" onclick="inspect(this)">
-            <img
-                src="https://i.postimg.cc/8zXKxDt5/image.png"
-                alt="Eyeshadow">
         </button>
 
 
         <!-- ICOFFIN -->
 
-        <a class="object phone" href="index.html">
-            <img
-                src="https://i.postimg.cc/3Jv6726S/Sans-titre-133-20260413101923.png"
-                alt="Open the iCoffin">
+        <a class="object phone"
+           href="index.html"
+           aria-label="Open the iCoffin">
+
+            <img src="https://i.postimg.cc/3Jv6726S/Sans-titre-133-20260413101923.png"
+                 alt="iCoffin">
+
         </a>
+
+
+        <!-- ORIGINAL NOTE -->
+
+        <button class="object note"
+                onclick="inspect('note', this)"
+                aria-label="Read the note">
+
+            <img src="https://i.postimg.cc/BbCNpGjX/image.png"
+                 alt="Personal note">
+
+        </button>
+
+
+        <!-- SEPARATE NOTE 6 -->
+
+        <button class="object note6"
+                onclick="inspect('note6', this)"
+                aria-label="Read another note">
+
+            <img src="https://i.postimg.cc/hP2R4k29/image.png"
+                 alt="Another personal note">
+
+        </button>
+
+
+        <!-- NOTE PILE: NOTES 4 AND 5 -->
+
+        <button class="object note-pile"
+                onclick="inspect('notes', this)"
+                aria-label="Look through the papers">
+
+            <img class="paper-back"
+                 src="https://i.postimg.cc/QdVGFfzP/image.png"
+                 alt="">
+
+            <img class="paper-front"
+                 src="https://i.postimg.cc/L8sRz9Jh/image.png"
+                 alt="Pile of notes">
+
+        </button>
+
+
+        <!-- FOUR CONCERT TICKETS -->
+
+        <button class="object ticket-pile"
+                onclick="inspect('tickets', this)"
+                aria-label="Look through the concert tickets">
+
+            <img class="ticket-back1"
+                 src="https://i.postimg.cc/MKddjq2Z/image.png"
+                 alt="">
+
+            <img class="ticket-back2"
+                 src="https://i.postimg.cc/85QHVCWh/Sans-titre-405-20261227165027.png"
+                 alt="">
+
+            <img class="ticket-back3"
+                 src="https://i.postimg.cc/2yCgrGvb/image.png"
+                 alt="">
+
+            <img class="ticket-front"
+                 src="https://i.postimg.cc/X7JDLpgj/image.png"
+                 alt="Stack of concert tickets">
+
+        </button>
+
+
+        <!-- LIP GLOSS -->
+
+        <button class="object lipgloss"
+                onclick="inspect('lipgloss', this)"
+                aria-label="Examine lip gloss">
+
+            <img src="https://i.postimg.cc/jSS38CQK/image.png"
+                 alt="Lip gloss">
+
+        </button>
+
+
+        <!-- EYESHADOW -->
+
+        <button class="object eyeshadow"
+                onclick="inspect('eyeshadow', this)"
+                aria-label="Examine eyeshadow">
+
+            <img src="https://i.postimg.cc/8zXKxDt5/image.png"
+                 alt="Eyeshadow">
+
+        </button>
 
     </div>
 
+
+    <!-- RETURN TO FANFICTION -->
+
     <a class="return"
-        href="https://archiveofourown.org/works/82782691/chapters/264472331">
+       href="https://archiveofourown.org/works/82782691/chapters/264472331">
+
         Close the bag &rarr;
+
     </a>
 
 </main>
 
 
-<!-- ENLARGED OBJECT -->
+<!-- ENLARGED OBJECT VIEWER -->
 
 <div id="viewer"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Examine object"
-    onclick="closeViewer()">
+     role="dialog"
+     aria-modal="true"
+     aria-label="Examine belongings"
+     onclick="closeViewer()">
 
-    <button id="close-viewer"
-        aria-label="Put object back"
-        onclick="closeViewer()">
+    <button class="viewer-button"
+            id="close-viewer"
+            aria-label="Close"
+            onclick="event.stopPropagation(); closeViewer()">
+
         &times;
+
     </button>
 
+
+    <button class="viewer-button"
+            id="previous"
+            aria-label="Previous item"
+            onclick="event.stopPropagation(); changeItem(-1)">
+
+        &#10094;
+
+    </button>
+
+
     <img id="large-image"
-        alt=""
-        onclick="event.stopPropagation()">
+         alt=""
+         onclick="event.stopPropagation()">
+
+
+    <button class="viewer-button"
+            id="next"
+            aria-label="Next item"
+            onclick="event.stopPropagation(); changeItem(1)">
+
+        &#10095;
+
+    </button>
+
+
+    <div id="counter"></div>
+
+
+    <button class="viewer-button"
+            id="put-back"
+            onclick="event.stopPropagation(); closeViewer()">
+
+        Put back
+
+    </button>
 
 </div>
 
 
 <script>
 
+/* ALL IMAGE COLLECTIONS */
+
+const collections = {
+
+    book1: [
+        {
+            src: "https://i.postimg.cc/43r8NPCZ/image.png",
+            alt: "First book"
+        }
+    ],
+
+    book2: [
+        {
+            src: "https://i.postimg.cc/MTV9cBx7/image.png",
+            alt: "Second book"
+        }
+    ],
+
+    note: [
+        {
+            src: "https://i.postimg.cc/BbCNpGjX/image.png",
+            alt: "Personal note"
+        }
+    ],
+
+    note6: [
+        {
+            src: "https://i.postimg.cc/hP2R4k29/image.png",
+            alt: "Personal note"
+        }
+    ],
+
+    notes: [
+        {
+            src: "https://i.postimg.cc/L8sRz9Jh/image.png",
+            alt: "First paper"
+        },
+        {
+            src: "https://i.postimg.cc/QdVGFfzP/image.png",
+            alt: "Second paper"
+        }
+    ],
+
+    tickets: [
+        {
+            src: "https://i.postimg.cc/X7JDLpgj/image.png",
+            alt: "Concert ticket four"
+        },
+        {
+            src: "https://i.postimg.cc/2yCgrGvb/image.png",
+            alt: "Concert ticket three"
+        },
+        {
+            src: "https://i.postimg.cc/85QHVCWh/Sans-titre-405-20261227165027.png",
+            alt: "Concert ticket two"
+        },
+        {
+            src: "https://i.postimg.cc/MKddjq2Z/image.png",
+            alt: "Concert ticket one"
+        }
+    ],
+
+    lipgloss: [
+        {
+            src: "https://i.postimg.cc/jSS38CQK/image.png",
+            alt: "Lip gloss"
+        }
+    ],
+
+    eyeshadow: [
+        {
+            src: "https://i.postimg.cc/8zXKxDt5/image.png",
+            alt: "Eyeshadow"
+        }
+    ]
+
+};
+
+
+/* VIEWER STATE */
+
+let currentCollection = [];
+let currentIndex = 0;
 let previousObject = null;
 
-function openBag() {
+const viewer = document.getElementById("viewer");
+const largeImage = document.getElementById("large-image");
+const contents = document.getElementById("contents");
 
-    document.getElementById("entrance")
-        .classList.add("opened");
+const previousButton = document.getElementById("previous");
+const nextButton = document.getElementById("next");
+const counter = document.getElementById("counter");
 
-    const contents = document.getElementById("contents");
 
-    contents.inert = false;
-    contents.classList.add("visible");
+/* PICK UP OBJECT */
 
-}
+function inspect(name, object) {
 
-function inspect(object) {
-
-    const image = object.querySelector("img");
-    const largeImage = document.getElementById("large-image");
-
+    currentCollection = collections[name];
+    currentIndex = 0;
     previousObject = object;
 
-    largeImage.src = image.src;
-    largeImage.alt = image.alt;
+    viewer.classList.add("active");
 
-    document.getElementById("viewer")
-        .classList.add("active");
-
-    document.getElementById("contents").inert = true;
+    contents.inert = true;
     document.body.style.overflow = "hidden";
+
+    showItem();
 
     document.getElementById("close-viewer").focus();
 
 }
 
+
+/* DISPLAY CURRENT IMAGE */
+
+function showItem() {
+
+    const item = currentCollection[currentIndex];
+
+    largeImage.classList.remove("picked-up");
+
+    largeImage.src = item.src;
+    largeImage.alt = item.alt;
+
+    void largeImage.offsetWidth;
+
+    largeImage.classList.add("picked-up");
+
+    const multiple = currentCollection.length > 1;
+
+    previousButton.hidden = !multiple;
+    nextButton.hidden = !multiple;
+    counter.hidden = !multiple;
+
+    counter.textContent =
+        (currentIndex + 1) + " / " + currentCollection.length;
+
+}
+
+
+/* BROWSE THROUGH A PILE */
+
+function changeItem(direction) {
+
+    if (currentCollection.length < 2) return;
+
+    currentIndex = (
+        currentIndex +
+        direction +
+        currentCollection.length
+    ) % currentCollection.length;
+
+    showItem();
+
+}
+
+
+/* PUT OBJECT BACK */
+
 function closeViewer() {
 
-    document.getElementById("viewer")
-        .classList.remove("active");
+    if (!viewer.classList.contains("active")) return;
 
-    document.getElementById("contents").inert = false;
+    viewer.classList.remove("active");
+
+    contents.inert = false;
     document.body.style.overflow = "";
 
     if (previousObject) {
@@ -495,13 +814,63 @@ function closeViewer() {
 
 }
 
+
+/* KEYBOARD CONTROLS */
+
 document.addEventListener("keydown", function(event) {
+
+    if (!viewer.classList.contains("active")) return;
 
     if (event.key === "Escape") {
         closeViewer();
     }
 
+    if (event.key === "ArrowLeft") {
+        changeItem(-1);
+    }
+
+    if (event.key === "ArrowRight") {
+        changeItem(1);
+    }
+
 });
+
+
+/* MOBILE SWIPE CONTROLS */
+
+let touchStartX = 0;
+let touchStartY = 0;
+
+largeImage.addEventListener("touchstart", function(event) {
+
+    touchStartX = event.changedTouches[0].screenX;
+    touchStartY = event.changedTouches[0].screenY;
+
+}, { passive: true });
+
+
+largeImage.addEventListener("touchend", function(event) {
+
+    const endX = event.changedTouches[0].screenX;
+    const endY = event.changedTouches[0].screenY;
+
+    const differenceX = touchStartX - endX;
+    const differenceY = touchStartY - endY;
+
+    if (
+        Math.abs(differenceX) > 50 &&
+        Math.abs(differenceX) > Math.abs(differenceY)
+    ) {
+
+        if (differenceX > 0) {
+            changeItem(1);
+        } else {
+            changeItem(-1);
+        }
+
+    }
+
+}, { passive: true });
 
 </script>
 
