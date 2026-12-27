@@ -130,7 +130,7 @@ button {
     z-index: 4;
 }
 
-/* SMALLER PINK NOTE */
+/* PINK NOTE */
 
 .note6 {
     width: 17%;
@@ -217,6 +217,72 @@ button {
     top: 67%;
     --rotation: -12deg;
     z-index: 5;
+}
+
+/* SCATTERED COINS */
+
+.coin {
+    perspective: 600px;
+    aspect-ratio: 1 / 1;
+    z-index: 8;
+    filter: none;
+}
+
+.coin1 {
+    width: 5%;
+    left: 68%;
+    top: 43%;
+    --rotation: -17deg;
+}
+
+.coin2 {
+    width: 5%;
+    left: 74%;
+    top: 51%;
+    --rotation: 24deg;
+}
+
+.coin3 {
+    width: 6.2%;
+    left: 66%;
+    top: 56%;
+    --rotation: -9deg;
+}
+
+.coin-inner {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.45s ease;
+}
+
+.coin .coin-front,
+.coin .coin-back {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    filter: drop-shadow(2px 3px 2px #0004);
+    pointer-events: none;
+}
+
+.coin-back {
+    transform: rotateY(180deg);
+}
+
+.coin.flipped .coin-inner {
+    transform: rotateY(180deg);
+}
+
+.coin:hover,
+.coin:focus-visible {
+    transform: rotate(var(--rotation)) scale(1.08);
+    filter: none;
 }
 
 /* RETURN TO AO3 */
@@ -410,6 +476,26 @@ button {
         top: 79%;
     }
 
+    /* MOBILE COINS */
+
+    .coin1 {
+        width: 8%;
+        left: 12%;
+        top: 61%;
+    }
+
+    .coin2 {
+        width: 8%;
+        left: 23%;
+        top: 66%;
+    }
+
+    .coin3 {
+        width: 10%;
+        left: 8%;
+        top: 70%;
+    }
+
     .return-area {
         padding-top: 65px;
     }
@@ -546,6 +632,72 @@ button {
             <img class="ticket-front"
                  src="https://i.postimg.cc/X7JDLpgj/image.png"
                  alt="Stack of concert tickets">
+
+        </button>
+
+
+        <!-- FIRST ONE-CENT COIN -->
+
+        <button class="object coin coin1"
+                onclick="flipCoin(this)"
+                aria-label="Turn over one-cent coin"
+                aria-pressed="false">
+
+            <span class="coin-inner">
+
+                <img class="coin-front"
+                     src="https://i.postimg.cc/PfKs4CBG/Sans-titre-406-20261227180051.png"
+                     alt="">
+
+                <img class="coin-back"
+                     src="https://i.postimg.cc/13kLtwNB/Sans-titre-406-20261227180057.png"
+                     alt="">
+
+            </span>
+
+        </button>
+
+
+        <!-- SECOND ONE-CENT COIN -->
+
+        <button class="object coin coin2 flipped"
+                onclick="flipCoin(this)"
+                aria-label="Turn over another one-cent coin"
+                aria-pressed="true">
+
+            <span class="coin-inner">
+
+                <img class="coin-front"
+                     src="https://i.postimg.cc/PfKs4CBG/Sans-titre-406-20261227180051.png"
+                     alt="">
+
+                <img class="coin-back"
+                     src="https://i.postimg.cc/13kLtwNB/Sans-titre-406-20261227180057.png"
+                     alt="">
+
+            </span>
+
+        </button>
+
+
+        <!-- FIVE-CENT COIN -->
+
+        <button class="object coin coin3"
+                onclick="flipCoin(this)"
+                aria-label="Turn over five-cent coin"
+                aria-pressed="false">
+
+            <span class="coin-inner">
+
+                <img class="coin-front"
+                     src="https://i.postimg.cc/t4sj79vy/Sans-titre-406-20261227183054.png"
+                     alt="">
+
+                <img class="coin-back"
+                     src="https://i.postimg.cc/hj1FNvvp/Sans-titre-406-20261227183050.png"
+                     alt="">
+
+            </span>
 
         </button>
 
@@ -730,6 +882,17 @@ const collections = {
 };
 
 
+/* FLIP COINS */
+
+function flipCoin(coin) {
+
+    const flipped = coin.classList.toggle("flipped");
+
+    coin.setAttribute("aria-pressed", String(flipped));
+
+}
+
+
 /* VIEWER STATE */
 
 let currentCollection = [];
@@ -751,8 +914,6 @@ function adjustSurface() {
 
     const surface = document.querySelector(".surface");
     const objects = surface.querySelectorAll(".object img");
-
-    surface.style.minHeight = "";
 
     const surfaceTop = surface.getBoundingClientRect().top;
 
@@ -783,7 +944,9 @@ window.addEventListener("load", adjustSurface);
 window.addEventListener("resize", adjustSurface);
 
 document.querySelectorAll(".object img").forEach(function(image) {
+
     image.addEventListener("load", adjustSurface);
+
 });
 
 
