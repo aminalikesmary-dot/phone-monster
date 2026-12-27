@@ -1,0 +1,2046 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Venus's belongings</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #3D2C31;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* =================================
+   FABRIC BACKGROUND
+================================= */
+
+#contents {
+    min-height: 100vh;
+    padding: 30px 20px 40px;
+
+    background:
+        radial-gradient(
+            ellipse at 48% 35%,
+            #59434A 0%,
+            #3D2C31 60%,
+            #24191D 100%
+        );
+
+    overflow: hidden;
+}
+
+/* SUBTLE FABRIC TEXTURE */
+
+#contents::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+
+    background:
+        repeating-linear-gradient(
+            45deg,
+            transparent 0px,
+            transparent 2px,
+            rgba(255,255,255,0.018) 3px,
+            transparent 4px
+        );
+
+    z-index: 0;
+}
+
+/* =================================
+   BAG OPENING AND CLOSING
+================================= */
+
+#bag-transition {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+#leather-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 115%;
+
+    object-fit: cover;
+    object-position: center bottom;
+
+    transform: translateY(0);
+
+    filter: drop-shadow(
+        0 18px 25px rgba(0,0,0,0.65)
+    );
+
+    will-change: transform;
+}
+
+#darkness {
+    position: absolute;
+    inset: 0;
+    background: #160F12;
+    opacity: 1;
+}
+
+/* OPENING */
+
+body.opening #leather-flap {
+    animation:
+        flap-open 1.25s
+        cubic-bezier(.22,.61,.36,1)
+        forwards;
+}
+
+body.opening #darkness {
+    animation:
+        darkness-open 1.1s
+        ease-out forwards;
+}
+
+body.opening .surface {
+    animation:
+        pov-open 1.3s
+        cubic-bezier(.22,.61,.36,1)
+        both;
+}
+
+body.opening .return-area {
+    animation: link-appear 1.5s ease both;
+}
+
+@keyframes flap-open {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-125%);
+    }
+}
+
+@keyframes darkness-open {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes pov-open {
+    from {
+        transform: scale(1.22) translateY(20px);
+        filter: blur(5px) brightness(.55);
+        opacity: .45;
+    }
+
+    to {
+        transform: scale(1) translateY(0);
+        filter: blur(0) brightness(1);
+        opacity: 1;
+    }
+}
+
+@keyframes link-appear {
+    0%, 55% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+/* CLOSING */
+
+body.closing #leather-flap {
+    animation:
+        flap-close 1.15s
+        cubic-bezier(.55,.05,.68,.53)
+        both;
+}
+
+body.closing #darkness {
+    animation:
+        darkness-close 1.15s
+        ease-in both;
+}
+
+body.closing .surface {
+    animation:
+        pov-close 1.15s
+        ease-in both;
+}
+
+body.closing .return-area {
+    opacity: 0;
+    transition: opacity .25s;
+}
+
+@keyframes flap-close {
+    from {
+        transform: translateY(-125%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes darkness-close {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes pov-close {
+    from {
+        transform: scale(1);
+        filter: blur(0) brightness(1);
+        opacity: 1;
+    }
+
+    to {
+        transform: scale(1.22) translateY(20px);
+        filter: blur(5px) brightness(.4);
+        opacity: .3;
+    }
+}
+
+/* =================================
+   MAIN SURFACE
+================================= */
+
+.surface {
+    position: relative;
+    width: min(950px, 100%);
+    aspect-ratio: 950 / 1080;
+    margin: 30px auto 0;
+    transform-origin: center 35%;
+}
+
+/* =================================
+   INDIVIDUAL OBJECTS
+================================= */
+
+.object {
+    position: absolute;
+    display: block;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    transform: rotate(var(--rotation, 0deg));
+
+    transition:
+        transform .3s ease,
+        filter .3s ease;
+
+    filter: drop-shadow(
+        4px 7px 4px rgba(0,0,0,.35)
+    );
+}
+
+.object img {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.object:hover,
+.object:focus-visible {
+    transform:
+        rotate(var(--rotation, 0deg))
+        scale(1.06);
+
+    filter: drop-shadow(
+        7px 12px 7px rgba(0,0,0,.45)
+    );
+
+    z-index: 30;
+}
+
+.object:focus-visible {
+    outline: 2px dashed #D9C5CB;
+    outline-offset: 5px;
+}
+
+/* BOOKS */
+
+.book1 {
+    width: 27%;
+    left: 5%;
+    top: 4%;
+    --rotation: -13deg;
+    z-index: 2;
+}
+
+.book2 {
+    width: 27%;
+    left: 66%;
+    top: 5%;
+    --rotation: 12deg;
+    z-index: 2;
+}
+
+/* PHONE */
+
+.phone {
+    width: 15%;
+    left: 43%;
+    top: 2%;
+    --rotation: 9deg;
+    z-index: 5;
+}
+
+/* ASTROLOGY NOTE */
+
+.note {
+    width: 27%;
+    left: 35%;
+    top: 33%;
+    --rotation: -7deg;
+    z-index: 4;
+}
+
+/* PERSONAL NOTE */
+
+.note6 {
+    width: 17%;
+    left: 43%;
+    top: 73%;
+    --rotation: 8deg;
+    z-index: 3;
+}
+
+/* NOTE PILE */
+
+.note-pile {
+    width: 26%;
+    left: 4%;
+    top: 34%;
+    --rotation: -5deg;
+    z-index: 4;
+}
+
+.note-pile .paper-back {
+    position: absolute;
+    top: 8%;
+    left: 12%;
+    transform: rotate(15deg);
+}
+
+.note-pile .paper-front {
+    position: relative;
+    transform: rotate(-8deg);
+
+    filter: drop-shadow(
+        2px 4px 3px #0003
+    );
+}
+
+/* TICKETS */
+
+.ticket-pile {
+    width: 27%;
+    left: 5%;
+    top: 73%;
+    --rotation: -6deg;
+    z-index: 6;
+}
+
+.ticket-pile .ticket-back1 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: rotate(-15deg);
+}
+
+.ticket-pile .ticket-back2 {
+    position: absolute;
+    top: 12%;
+    left: 9%;
+    transform: rotate(13deg);
+}
+
+.ticket-pile .ticket-back3 {
+    position: absolute;
+    top: 25%;
+    left: -5%;
+    transform: rotate(-8deg);
+}
+
+.ticket-pile .ticket-front {
+    position: relative;
+    top: 0;
+    transform:
+        translate(8%, 40%)
+        rotate(7deg);
+
+    filter: drop-shadow(
+        2px 3px 2px #0003
+    );
+}
+
+/* MAKEUP */
+
+.lipgloss {
+    width: 9%;
+    left: 89%;
+    top: 35%;
+    --rotation: 25deg;
+    z-index: 6;
+}
+
+.lipgloss2 {
+    width: 10%;
+    left: 85%;
+    top: 57%;
+    --rotation: -23deg;
+    z-index: 6;
+}
+
+.eyeshadow {
+    width: 22%;
+    left: 71%;
+    top: 74%;
+    --rotation: -12deg;
+    z-index: 5;
+}
+
+/* GUM */
+
+.gum1 {
+    width: 13%;
+    left: 7%;
+    top: 61%;
+    --rotation: 16deg;
+    z-index: 7;
+}
+
+.gum2 {
+    width: 9%;
+    left: 23%;
+    top: 65%;
+    --rotation: -19deg;
+    z-index: 7;
+}
+
+/* =================================
+   MP3 PLAYER
+================================= */
+
+.mp3 {
+    width: 24%;
+    left: 64%;
+    top: 33%;
+    --rotation: 0deg;
+    z-index: 8;
+}
+
+.mp3-device {
+    position: relative;
+    display: block;
+    width: 100%;
+}
+
+.mp3 .mp3-base {
+    position: relative;
+    width: 100%;
+}
+
+.mp3 .mp3-display {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    opacity: 0;
+    transition: opacity .65s ease;
+
+    pointer-events: none;
+}
+
+.mp3.awake .mp3-display {
+    opacity: 1;
+    transition: opacity .18s ease;
+}
+
+.mp3 .mp3-stickers {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 5;
+    pointer-events: none;
+}
+
+/* DYNAMIC SCREEN ELEMENTS */
+
+.mp3-readout {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 4;
+    pointer-events: none;
+}
+
+.mp3-readout text {
+    font-family: Arial, sans-serif;
+    font-weight: normal;
+}
+
+/* =================================
+   COINS
+================================= */
+
+.coin {
+    perspective: 600px;
+    aspect-ratio: 1 / 1;
+    z-index: 8;
+    filter: none;
+}
+
+.coin1 {
+    width: 5%;
+    left: 65%;
+    top: 62%;
+    --rotation: -17deg;
+}
+
+.coin2 {
+    width: 5%;
+    left: 74%;
+    top: 66%;
+    --rotation: 24deg;
+}
+
+.coin3 {
+    width: 6.2%;
+    left: 58%;
+    top: 67%;
+    --rotation: -9deg;
+}
+
+.coin-inner {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    transform-style: preserve-3d;
+    transition: transform .45s ease;
+}
+
+.coin .coin-front,
+.coin .coin-back {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    filter: drop-shadow(
+        2px 3px 2px #0004
+    );
+
+    pointer-events: none;
+}
+
+.coin-back {
+    transform: rotateY(180deg);
+}
+
+.coin.flipped .coin-inner {
+    transform: rotateY(180deg);
+}
+
+.coin:hover,
+.coin:focus-visible {
+    transform:
+        rotate(var(--rotation))
+        scale(1.08);
+
+    filter: none;
+}
+
+/* =================================
+   RETURN LINK
+================================= */
+
+.return-area {
+    position: relative;
+    z-index: 40;
+
+    padding: 45px 0 25px;
+    text-align: center;
+}
+
+.return {
+    display: inline-block;
+    padding: 15px 20px;
+
+    color: #D9C5CB;
+
+    font-size: 17px;
+    font-style: italic;
+
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.return:hover {
+    color: #FFFFFF;
+}
+
+/* =================================
+   OBJECT VIEWER
+================================= */
+
+#viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(18,10,14,.92);
+    backdrop-filter: blur(5px);
+
+    padding: 50px 55px 80px;
+}
+
+#viewer.active {
+    display: flex;
+}
+
+#large-image {
+    display: block;
+
+    max-width: 100%;
+    max-height: 78vh;
+
+    object-fit: contain;
+
+    filter: drop-shadow(
+        5px 10px 15px #0006
+    );
+}
+
+#large-image.picked-up {
+    animation: pick-up .3s ease both;
+}
+
+@keyframes pick-up {
+    from {
+        opacity: 0;
+        transform: scale(.8) rotate(-5deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+.viewer-button {
+    position: absolute;
+
+    border: none;
+    background: transparent;
+
+    color: #E9DCE1;
+    padding: 12px;
+    opacity: .75;
+}
+
+.viewer-button:hover {
+    opacity: 1;
+}
+
+#close-viewer {
+    top: 10px;
+    right: 15px;
+    font-size: 36px;
+}
+
+#previous {
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 32px;
+}
+
+#next {
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 32px;
+}
+
+#counter {
+    position: absolute;
+    bottom: 65px;
+    left: 0;
+    width: 100%;
+
+    text-align: center;
+    color: #DDD0D5;
+
+    font-size: 13px;
+    letter-spacing: 3px;
+
+    pointer-events: none;
+}
+
+#put-back {
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    font-size: 15px;
+    font-style: italic;
+    white-space: nowrap;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* =================================
+   MOBILE LAYOUT
+================================= */
+
+@media (max-width: 600px) {
+
+    #contents {
+        padding: 15px 10px 30px;
+    }
+
+    .surface {
+        aspect-ratio: 400 / 960;
+        margin-top: 25px;
+    }
+
+    .book1 {
+        width: 37%;
+        left: 3%;
+        top: 3%;
+    }
+
+    .book2 {
+        width: 35%;
+        left: 60%;
+        top: 16%;
+    }
+
+    .phone {
+        width: 23%;
+        left: 40%;
+        top: 2%;
+    }
+
+    .note-pile {
+        width: 38%;
+        left: 3%;
+        top: 31%;
+    }
+
+    .note {
+        width: 42%;
+        left: 43%;
+        top: 37%;
+    }
+
+    .mp3 {
+        width: 32%;
+        left: 4%;
+        top: 51%;
+    }
+
+    .gum1 {
+        width: 17%;
+        left: 6%;
+        top: 69%;
+    }
+
+    .gum2 {
+        width: 12%;
+        left: 25%;
+        top: 72%;
+    }
+
+    .note6 {
+        width: 28%;
+        left: 39%;
+        top: 69%;
+    }
+
+    .ticket-pile {
+        width: 40%;
+        left: 4%;
+        top: 83%;
+    }
+
+    .lipgloss {
+        width: 12%;
+        left: 86%;
+        top: 54%;
+    }
+
+    .lipgloss2 {
+        width: 13%;
+        left: 82%;
+        top: 68%;
+    }
+
+    .eyeshadow {
+        width: 31%;
+        left: 65%;
+        top: 84%;
+    }
+
+    .coin1 {
+        width: 8%;
+        left: 43%;
+        top: 57%;
+    }
+
+    .coin2 {
+        width: 8%;
+        left: 58%;
+        top: 60%;
+    }
+
+    .coin3 {
+        width: 10%;
+        left: 48%;
+        top: 64%;
+    }
+
+    .return-area {
+        padding-top: 65px;
+    }
+
+    #viewer {
+        padding: 50px 35px 80px;
+    }
+
+    #previous {
+        left: 0;
+        font-size: 25px;
+    }
+
+    #next {
+        right: 0;
+        font-size: 25px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    #bag-transition {
+        display: none;
+    }
+}
+
+
+#viewer.reading #close-viewer,#viewer.reading #put-back{z-index:15}
+#viewer.reading #large-image{display:none}
+#large-image.readable{cursor:pointer}
+#daylight-reader{width:min(850px,100%);position:relative;perspective:1600px;color:#47372b;font-family:Georgia,serif;align-self:center}
+#dl-spread{position:relative;display:flex;height:min(65dvh,570px);background:#514039;border:5px solid #514039;border-radius:5px;box-shadow:0 15px 35px #0009;perspective:1500px}
+.dl-paper{width:50%;height:100%;padding:clamp(14px,3vw,35px);overflow:auto;background:linear-gradient(90deg,#e5d4b4,#f7eed9 92%,#c7b28e);font-size:clamp(13px,1.6vw,17px);line-height:1.55;scrollbar-width:thin;overscroll-behavior:contain}
+.dl-paper.right{background:linear-gradient(90deg,#c7b28e,#f7eed9 8%,#e9dbc0)}
+.dl-paper p{margin:0 0 .8em}.dl-paper h2{font-size:1.25em;text-align:center;margin:1em 0}.dl-title{text-align:center;margin-top:20%}
+#dl-leaf{position:absolute;inset:0 0 0 50%;transform-origin:left center;transform-style:preserve-3d;z-index:4;pointer-events:none;transition:transform .85s ease-in-out}
+#dl-leaf .dl-paper{position:absolute;inset:0;width:100%;backface-visibility:hidden;overflow:hidden}
+#dl-back{transform:rotateY(180deg)}
+#dl-cover{position:absolute;inset:0 0 0 50%;transform-origin:left center;transform-style:preserve-3d;z-index:6;transition:transform .95s ease-in-out;pointer-events:none}
+#dl-cover img,#dl-cover span{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;border-radius:3px;object-fit:fill;background:#514039}
+#dl-cover span{transform:rotateY(180deg);background:#c5b18e}
+#dl-controls{display:flex;justify-content:space-between;align-items:center;color:#e9dce1;margin-top:12px;font-size:13px}
+#dl-controls button{background:none;border:1px solid #a28b94;border-radius:20px;color:inherit;padding:8px 13px;font:inherit;cursor:pointer}#dl-controls button:disabled{opacity:.3}
+#dl-bookmark{position:absolute;right:10%;top:-5px;width:14px;height:35px;background:#842d49;clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%);z-index:3;pointer-events:none}
+@media(max-width:600px){#viewer.reading{padding:55px 16px 75px}#dl-spread{height:min(66dvh,620px)}#dl-left{display:none}#dl-right{width:100%;padding:20px;font-size:15px}#dl-leaf,#dl-cover{inset:0;transform-origin:left center}#dl-cover img{object-fit:contain}}
+
+</style>
+</head>
+
+<body>
+
+<!-- BAG FLAP TRANSITION -->
+
+<div id="bag-transition">
+
+    <img
+        id="leather-flap"
+        src="https://i.postimg.cc/ZYcrfmbF/bag-20261228010150.png"
+        alt="">
+
+    <div id="darkness"></div>
+
+</div>
+
+
+<main id="contents">
+
+    <div class="surface">
+
+        <!-- FIRST BOOK -->
+
+        <button class="object book1"
+                onclick="inspect('book1', this)"
+                aria-label="Examine first book">
+
+            <img
+                src="https://i.postimg.cc/43r8NPCZ/image.png"
+                alt="First book">
+
+        </button>
+
+
+        <!-- SECOND BOOK -->
+
+        <button class="object book2"
+                onclick="inspect('book2', this)"
+                aria-label="Examine second book">
+
+            <img
+                src="https://i.postimg.cc/MTV9cBx7/image.png"
+                alt="Second book">
+
+        </button>
+
+
+        <!-- ICOFFIN -->
+
+        <a class="object phone"
+           href="index.html"
+           aria-label="Open the iCoffin">
+
+            <img
+                src="https://i.postimg.cc/pXHKV7pg/image.png"
+                alt="iCoffin">
+
+        </a>
+
+
+        <!-- ASTROLOGY NOTE -->
+
+        <button class="object note"
+                onclick="inspect('note', this)"
+                aria-label="Read cosmic predictions">
+
+            <img
+                src="https://i.postimg.cc/BbCNpGjX/image.png"
+                alt="Cosmic predictions">
+
+        </button>
+
+
+        <!-- PERSONAL NOTE -->
+
+        <button class="object note6"
+                onclick="inspect('note6', this)"
+                aria-label="Read personal note">
+
+            <img
+                src="https://i.postimg.cc/hP2R4k29/image.png"
+                alt="Personal note">
+
+        </button>
+
+
+        <!-- NOTE PILE -->
+
+        <button class="object note-pile"
+                onclick="inspect('notes', this)"
+                aria-label="Look through the notes">
+
+            <img class="paper-back"
+                 src="https://i.postimg.cc/QdVGFfzP/image.png"
+                 alt="">
+
+            <img class="paper-front"
+                 src="https://i.postimg.cc/L8sRz9Jh/image.png"
+                 alt="Notes">
+
+        </button>
+
+
+        <!-- TICKET PILE -->
+
+        <button class="object ticket-pile"
+                onclick="inspect('tickets', this)"
+                aria-label="Look through the tickets">
+
+            <img class="ticket-back1"
+                 src="https://i.postimg.cc/MKddjq2Z/image.png"
+                 alt="">
+
+            <img class="ticket-back2"
+                 src="https://i.postimg.cc/85QHVCWh/Sans-titre-405-20261227165027.png"
+                 alt="">
+
+            <img class="ticket-back3"
+                 src="https://i.postimg.cc/2yCgrGvb/image.png"
+                 alt="">
+
+            <img class="ticket-front"
+                 src="https://i.postimg.cc/X7JDLpgj/image.png"
+                 alt="Concert tickets">
+
+        </button>
+
+
+        <!-- MP3 PLAYER -->
+
+        <button class="object mp3"
+                id="mp3"
+                onclick="wakeMP3()"
+                aria-label="Wake the MP3 player">
+
+            <span class="mp3-device">
+
+                <!-- BASE DEVICE -->
+
+                <img
+                    class="mp3-base"
+                    src="https://i.postimg.cc/SKyTvd08/Sans-titre-413-20261228005138.png"
+                    alt="MP3 player with earphones">
+
+
+                <!-- ILLUMINATED SCREEN -->
+
+                <span class="mp3-display">
+
+                    <img
+                        src="https://i.postimg.cc/xC8s0dTh/Sans-titre-413-20261228005146.png"
+                        alt="Now playing Oakwound">
+
+                    <!-- LIVE PLAYBACK INFORMATION -->
+
+                    <svg
+                        class="mp3-readout"
+                        viewBox="0 0 768 768"
+                        xmlns="http://www.w3.org/2000/svg">
+
+                        <!-- ROTATED PROGRESS BAR -->
+
+                        <g transform="translate(181 279) rotate(-13)">
+
+                            <rect
+                                x="0"
+                                y="-12"
+                                width="216"
+                                height="29"
+                                rx="2"
+                                fill="#FFFFFF"/>
+
+                            <!-- ELAPSED TIME -->
+
+                            <text
+                                id="mp3-time"
+                                x="0"
+                                y="7"
+                                font-size="10"
+                                fill="#505050">
+
+                                0:21
+
+                            </text>
+
+                            <!-- PROGRESS TRACK -->
+
+                            <rect
+                                x="35"
+                                y="-1"
+                                width="143"
+                                height="7"
+                                rx="2"
+                                fill="#D8DDE0"/>
+
+                            <!-- MOVING PROGRESS -->
+
+                            <rect
+                                id="mp3-progress"
+                                x="35"
+                                y="-1"
+                                width="23.46"
+                                height="7"
+                                rx="2"
+                                fill="#77A5C5"/>
+
+                            <!-- TOTAL SONG DURATION -->
+
+                            <text
+                                x="186"
+                                y="7"
+                                font-size="10"
+                                fill="#505050">
+
+                                2:08
+
+                            </text>
+
+                        </g>
+
+                        <!-- LOW BATTERY -->
+
+                        <g transform="translate(310 96) rotate(-13)">
+
+                            <rect
+                                x="0"
+                                y="0"
+                                width="20"
+                                height="9"
+                                rx="1"
+                                fill="none"
+                                stroke="#555"
+                                stroke-width="1.3"/>
+
+                            <rect
+                                x="20"
+                                y="2.5"
+                                width="3"
+                                height="4"
+                                fill="#555"/>
+
+                            <rect
+                                x="2"
+                                y="2"
+                                width="3"
+                                height="5"
+                                fill="#D83232"/>
+
+                        </g>
+
+                    </svg>
+
+                </span>
+
+
+                <!-- STICKERS ABOVE EVERYTHING -->
+
+                <img
+                    class="mp3-stickers"
+                    src="https://i.postimg.cc/fy0B9gdK/Sans-titre-413-20261228005151.png"
+                    alt="">
+
+            </span>
+
+        </button>
+
+
+        <!-- GUM 1 -->
+
+        <button class="object gum1"
+                onclick="inspect('gum1', this)"
+                aria-label="Examine chewing gum">
+
+            <img
+                src="https://i.postimg.cc/8kJS4pmc/Sans-titre-413-20261228005346.png"
+                alt="Chewing gum">
+
+        </button>
+
+
+        <!-- GUM 2 -->
+
+        <button class="object gum2"
+                onclick="inspect('gum2', this)"
+                aria-label="Examine another piece of gum">
+
+            <img
+                src="https://i.postimg.cc/vH5dR0KS/Sans-titre-413-20261228005349.png"
+                alt="Gum">
+
+        </button>
+
+
+        <!-- COIN 1 -->
+
+        <button class="object coin coin1"
+                onclick="flipCoin(this)"
+                aria-label="Turn over one-cent coin"
+                aria-pressed="false">
+
+            <span class="coin-inner">
+
+                <img class="coin-front"
+                     src="https://i.postimg.cc/PfKs4CBG/Sans-titre-406-20261227180051.png"
+                     alt="">
+
+                <img class="coin-back"
+                     src="https://i.postimg.cc/13kLtwNB/Sans-titre-406-20261227180057.png"
+                     alt="">
+
+            </span>
+
+        </button>
+
+
+        <!-- COIN 2 -->
+
+        <button class="object coin coin2 flipped"
+                onclick="flipCoin(this)"
+                aria-label="Turn over another one-cent coin"
+                aria-pressed="true">
+
+            <span class="coin-inner">
+
+                <img class="coin-front"
+                     src="https://i.postimg.cc/PfKs4CBG/Sans-titre-406-20261227180051.png"
+                     alt="">
+
+                <img class="coin-back"
+                     src="https://i.postimg.cc/13kLtwNB/Sans-titre-406-20261227180057.png"
+                     alt="">
+
+            </span>
+
+        </button>
+
+
+        <!-- COIN 3 -->
+
+        <button class="object coin coin3"
+                onclick="flipCoin(this)"
+                aria-label="Turn over five-cent coin"
+                aria-pressed="false">
+
+            <span class="coin-inner">
+
+                <img class="coin-front"
+                     src="https://i.postimg.cc/t4sj79vy/Sans-titre-406-20261227183054.png"
+                     alt="">
+
+                <img class="coin-back"
+                     src="https://i.postimg.cc/hj1FNvvp/Sans-titre-406-20261227183050.png"
+                     alt="">
+
+            </span>
+
+        </button>
+
+
+        <!-- LIP GLOSS 1 -->
+
+        <button class="object lipgloss"
+                onclick="inspect('lipgloss', this)"
+                aria-label="Examine lip gloss">
+
+            <img
+                src="https://i.postimg.cc/jSS38CQK/image.png"
+                alt="Lip gloss">
+
+        </button>
+
+
+        <!-- LIP GLOSS 2 -->
+
+        <button class="object lipgloss2"
+                onclick="inspect('lipgloss2', this)"
+                aria-label="Examine second lip gloss">
+
+            <img
+                src="https://i.postimg.cc/TP38Df3J/lipgloss-(1).png"
+                alt="Second lip gloss">
+
+        </button>
+
+
+        <!-- EYESHADOW -->
+
+        <button class="object eyeshadow"
+                onclick="inspect('eyeshadow', this)"
+                aria-label="Examine eyeshadow">
+
+            <img
+                src="https://i.postimg.cc/8zXKxDt5/image.png"
+                alt="Eyeshadow">
+
+        </button>
+
+    </div>
+
+
+    <!-- RETURN TO AO3 -->
+
+    <div class="return-area">
+
+        <a class="return"
+           id="return"
+           href="https://archiveofourown.org/works/82782691/chapters/264472331">
+
+            Put everything back &rarr;
+
+        </a>
+
+    </div>
+
+</main>
+
+
+<!-- OBJECT VIEWER -->
+
+<div id="viewer"
+     role="dialog"
+     aria-modal="true"
+     aria-label="Examine belongings"
+     onclick="closeViewer()">
+
+    <button class="viewer-button"
+            id="close-viewer"
+            aria-label="Close"
+            onclick="event.stopPropagation(); closeViewer()">
+
+        &times;
+
+    </button>
+
+    <button class="viewer-button"
+            id="previous"
+            aria-label="Previous item"
+            onclick="event.stopPropagation(); changeItem(-1)">
+
+        &#10094;
+
+    </button>
+
+    <img id="large-image"
+         alt=""
+         onclick="event.stopPropagation()">
+
+    <button class="viewer-button"
+            id="next"
+            aria-label="Next item"
+            onclick="event.stopPropagation(); changeItem(1)">
+
+        &#10095;
+
+    </button>
+
+    <section id="daylight-reader" hidden aria-label="Read Daylight" onclick="event.stopPropagation()"><div id="dl-spread"><div id="dl-left" class="dl-paper"></div><div id="dl-right" class="dl-paper right"></div><div id="dl-bookmark"></div><div id="dl-leaf" hidden><div id="dl-front" class="dl-paper right"></div><div id="dl-back" class="dl-paper"></div></div><div id="dl-cover" hidden><img alt="Daylight cover"><span></span></div></div><div id="dl-controls"><button id="dl-prev">❮ Previous</button><span id="dl-number"></span><button id="dl-next">Next ❯</button></div></section>
+<div id="counter"></div>
+
+    <button class="viewer-button"
+            id="put-back"
+            onclick="event.stopPropagation(); closeViewer()">
+
+        Put back
+
+    </button>
+
+</div>
+
+
+<script>
+
+/* =================================
+   SOUND EFFECTS
+
+   Add sound URLs here later.
+================================= */
+
+const openingSoundURL = "";
+const closingSoundURL = "";
+
+function playSound(url) {
+
+    if (!url) return;
+
+    const sound = new Audio(url);
+
+    sound.volume = .45;
+
+    sound.play().catch(function() {
+        // Browser may block automatic audio.
+    });
+
+}
+
+
+/* =================================
+   BAG OPENING
+================================= */
+
+const transition =
+    document.getElementById("bag-transition");
+
+const flap =
+    document.getElementById("leather-flap");
+
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+let bagClosing = false;
+let bagOpened = false;
+
+function openBag() {
+
+    if (bagOpened) return;
+
+    bagOpened = true;
+
+    if (reducedMotion) {
+
+        transition.hidden = true;
+        return;
+
+    }
+
+    document.body.classList.add("opening");
+
+    playSound(openingSoundURL);
+
+    setTimeout(function() {
+
+        transition.hidden = true;
+
+        document.body.classList.remove(
+            "opening"
+        );
+
+    }, 1350);
+
+}
+
+if (flap.complete) {
+
+    requestAnimationFrame(function() {
+
+        requestAnimationFrame(openBag);
+
+    });
+
+} else {
+
+    flap.addEventListener(
+        "load", openBag, { once: true }
+    );
+
+    flap.addEventListener(
+        "error", openBag, { once: true }
+    );
+
+}
+
+/* Fallback if the flap loads slowly */
+
+setTimeout(openBag, 2500);
+
+
+/* =================================
+   BAG CLOSING
+================================= */
+
+document.getElementById("return")
+    .addEventListener("click", function(event) {
+
+        event.preventDefault();
+
+        if (bagClosing) return;
+
+        bagClosing = true;
+
+        const destination = this.href;
+
+        if (reducedMotion) {
+
+            window.location.href = destination;
+            return;
+
+        }
+
+        transition.hidden = false;
+
+        document.body.classList.remove(
+            "opening"
+        );
+
+        document.body.classList.add(
+            "closing"
+        );
+
+        playSound(closingSoundURL);
+
+        setTimeout(function() {
+
+            window.location.href = destination;
+
+        }, 1200);
+
+    });
+
+
+/* =================================
+   MP3 PLAYER
+================================= */
+
+const mp3 =
+    document.getElementById("mp3");
+
+const mp3Time =
+    document.getElementById("mp3-time");
+
+const mp3Progress =
+    document.getElementById("mp3-progress");
+
+/* Song duration: 2 minutes 8 seconds */
+
+const songDuration = 128;
+
+/* Song initially playing at 0:21 */
+
+const initialSongTime = 21;
+
+let songStarted = null;
+let screenTimeout = null;
+let playbackInterval = null;
+
+
+function formatTime(seconds) {
+
+    const minutes =
+        Math.floor(seconds / 60);
+
+    const remaining =
+        Math.floor(seconds % 60);
+
+    return minutes + ":" +
+        String(remaining).padStart(2, "0");
+
+}
+
+
+function updateMP3() {
+
+    if (songStarted === null) return;
+
+    const elapsed =
+        (Date.now() - songStarted) / 1000;
+
+    const currentTime = Math.min(
+        songDuration,
+        initialSongTime + elapsed
+    );
+
+    mp3Time.textContent =
+        formatTime(currentTime);
+
+    const progressWidth =
+        (currentTime / songDuration) * 143;
+
+    mp3Progress.setAttribute(
+        "width",
+        progressWidth
+    );
+
+}
+
+
+function wakeMP3() {
+
+    if (bagClosing) return;
+
+    if (songStarted === null) {
+
+        songStarted = Date.now();
+
+    }
+
+    clearTimeout(screenTimeout);
+    clearInterval(playbackInterval);
+
+    updateMP3();
+
+    mp3.classList.add("awake");
+
+    playbackInterval = setInterval(
+        updateMP3,
+        100
+    );
+
+    /* Screen stays awake for 6 seconds */
+
+    screenTimeout = setTimeout(function() {
+
+        mp3.classList.remove("awake");
+
+        clearInterval(playbackInterval);
+
+    }, 6000);
+
+}
+
+
+/* =================================
+   IMAGE COLLECTIONS
+================================= */
+
+const collections = {
+
+    book1: [
+        {
+            src: "https://i.postimg.cc/43r8NPCZ/image.png",
+            alt: "First book"
+        }
+    ],
+
+    book2: [
+        {
+            src: "https://i.postimg.cc/MTV9cBx7/image.png",
+            alt: "Second book"
+        }
+    ],
+
+    note: [
+        {
+            src: "https://i.postimg.cc/BbCNpGjX/image.png",
+            alt: "Cosmic predictions"
+        }
+    ],
+
+    note6: [
+        {
+            src: "https://i.postimg.cc/hP2R4k29/image.png",
+            alt: "Personal note"
+        }
+    ],
+
+    notes: [
+        {
+            src: "https://i.postimg.cc/L8sRz9Jh/image.png",
+            alt: "First paper"
+        },
+        {
+            src: "https://i.postimg.cc/QdVGFfzP/image.png",
+            alt: "Second paper"
+        }
+    ],
+
+    tickets: [
+        {
+            src: "https://i.postimg.cc/X7JDLpgj/image.png",
+            alt: "Concert ticket four"
+        },
+        {
+            src: "https://i.postimg.cc/2yCgrGvb/image.png",
+            alt: "Concert ticket three"
+        },
+        {
+            src: "https://i.postimg.cc/85QHVCWh/Sans-titre-405-20261227165027.png",
+            alt: "Concert ticket two"
+        },
+        {
+            src: "https://i.postimg.cc/MKddjq2Z/image.png",
+            alt: "Concert ticket one"
+        }
+    ],
+
+    lipgloss: [
+        {
+            src: "https://i.postimg.cc/jSS38CQK/image.png",
+            alt: "Lip gloss"
+        }
+    ],
+
+    lipgloss2: [
+        {
+            src: "https://i.postimg.cc/TP38Df3J/lipgloss-(1).png",
+            alt: "Second lip gloss"
+        }
+    ],
+
+    eyeshadow: [
+        {
+            src: "https://i.postimg.cc/8zXKxDt5/image.png",
+            alt: "Eyeshadow"
+        }
+    ],
+
+    gum1: [
+        {
+            src: "https://i.postimg.cc/8kJS4pmc/Sans-titre-413-20261228005346.png",
+            alt: "Chewing gum"
+        }
+    ],
+
+    gum2: [
+        {
+            src: "https://i.postimg.cc/vH5dR0KS/Sans-titre-413-20261228005349.png",
+            alt: "Gum"
+        }
+    ]
+
+};
+
+
+/* =================================
+   FLIP COINS
+================================= */
+
+function flipCoin(coin) {
+
+    if (bagClosing) return;
+
+    const flipped =
+        coin.classList.toggle("flipped");
+
+    coin.setAttribute(
+        "aria-pressed",
+        String(flipped)
+    );
+
+}
+
+
+/* =================================
+   VIEWER STATE
+================================= */
+
+let currentCollection = [];
+let currentIndex = 0;
+let previousObject = null;
+
+const viewer =
+    document.getElementById("viewer");
+
+const largeImage =
+    document.getElementById("large-image");
+
+const contents =
+    document.getElementById("contents");
+
+const previousButton =
+    document.getElementById("previous");
+
+const nextButton =
+    document.getElementById("next");
+
+const counter =
+    document.getElementById("counter");
+
+
+/* KEEP RETURN LINK BELOW OBJECTS */
+
+function adjustSurface() {
+
+    const surface =
+        document.querySelector(".surface");
+
+    const objects =
+        surface.querySelectorAll(".object img");
+
+    const surfaceTop =
+        surface.getBoundingClientRect().top;
+
+    let lowestPoint = 0;
+
+    objects.forEach(function(image) {
+
+        const bottom =
+            image.getBoundingClientRect().bottom
+            - surfaceTop;
+
+        lowestPoint = Math.max(
+            lowestPoint,
+            bottom
+        );
+
+    });
+
+    const returnArea =
+        document.querySelector(".return-area");
+
+    const overflow = Math.max(
+        0,
+        lowestPoint - surface.offsetHeight
+    );
+
+    returnArea.style.paddingTop =
+        (overflow + 60) + "px";
+
+}
+
+window.addEventListener(
+    "load", adjustSurface
+);
+
+window.addEventListener(
+    "resize", adjustSurface
+);
+
+setTimeout(adjustSurface, 1500);
+
+document.querySelectorAll(".object img")
+    .forEach(function(image) {
+
+        image.addEventListener(
+            "load", adjustSurface
+        );
+
+    });
+
+
+/* PICK UP OBJECT */
+
+function inspect(name, object) {
+
+    if (bagClosing) return;
+
+    currentCollection = collections[name];
+    largeImage.classList.toggle("readable",name === "book2");
+    currentIndex = 0;
+    previousObject = object;
+
+    viewer.classList.add("active");
+
+    contents.inert = true;
+
+    document.body.style.overflow = "hidden";
+
+    showItem();
+
+    document.getElementById(
+        "close-viewer"
+    ).focus();
+
+}
+
+
+/* DISPLAY IMAGE */
+
+function showItem() {
+
+    const item =
+        currentCollection[currentIndex];
+
+    largeImage.classList.remove("picked-up");
+
+    largeImage.src = item.src;
+    largeImage.alt = item.alt;
+
+    void largeImage.offsetWidth;
+
+    largeImage.classList.add("picked-up");
+
+    const multiple =
+        currentCollection.length > 1;
+
+    previousButton.hidden = !multiple;
+    nextButton.hidden = !multiple;
+    counter.hidden = !multiple;
+
+    counter.textContent =
+        (currentIndex + 1) + " / " +
+        currentCollection.length;
+
+}
+
+
+/* BROWSE THROUGH PILE */
+
+function changeItem(direction) {
+
+    if (currentCollection.length < 2) return;
+
+    currentIndex = (
+        currentIndex +
+        direction +
+        currentCollection.length
+    ) % currentCollection.length;
+
+    showItem();
+
+}
+
+
+/* PUT OBJECT BACK */
+
+function closeViewer() {
+    if (dlOpen) { dlClose(); return; }
+
+    if (!viewer.classList.contains("active")) {
+        return;
+    }
+
+    viewer.classList.remove("active");
+
+    contents.inert = false;
+
+    document.body.style.overflow = "";
+
+    if (previousObject) {
+
+        previousObject.focus();
+
+    }
+
+}
+
+
+/* KEYBOARD CONTROLS */
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (!viewer.classList.contains("active")) {
+            return;
+        }
+
+        if (event.key === "Escape") {
+
+            closeViewer();
+
+        }
+
+        if (event.key === "ArrowLeft") {
+
+            if(dlOpen) dlTurn(-1); else changeItem(-1);
+
+        }
+
+        if (event.key === "ArrowRight") {
+
+            if(dlOpen) dlTurn(1); else changeItem(1);
+
+        }
+
+    }
+);
+
+
+/* MOBILE SWIPE */
+
+let touchStartX = 0;
+let touchStartY = 0;
+
+largeImage.addEventListener(
+    "touchstart",
+    function(event) {
+
+        touchStartX =
+            event.changedTouches[0].screenX;
+
+        touchStartY =
+            event.changedTouches[0].screenY;
+
+    },
+    { passive: true }
+);
+
+largeImage.addEventListener(
+    "touchend",
+    function(event) {
+
+        const endX =
+            event.changedTouches[0].screenX;
+
+        const endY =
+            event.changedTouches[0].screenY;
+
+        const differenceX =
+            touchStartX - endX;
+
+        const differenceY =
+            touchStartY - endY;
+
+        if (
+            Math.abs(differenceX) > 50 &&
+            Math.abs(differenceX) >
+            Math.abs(differenceY)
+        ) {
+
+            if (differenceX > 0) {
+
+                changeItem(1);
+
+            } else {
+
+                changeItem(-1);
+
+            }
+
+        }
+
+    },
+    { passive: true }
+);
+
+
+const dlPages = [["DAYLIGHT", "Stephanie Mourner", "His heart was beating.", "Hers never had."], ["Chapter One: An Ancient Tradition", "There were many things I disliked about being a vampire. The prohibition against sunbathing, the compulsory blood tastings at family gatherings, and the unreasonable expectations surrounding one's one hundred and seventeenth birthday were among them.", "According to a tradition established by my great-great-grandmother, Countess Hemoglobina Moon, every young vampire was required to spend a year away from their ancestral household upon reaching maturity. It was supposed to cultivate independence, sharpen one's predatory instincts and strengthen one's connection to the night.", "Being only half vampire, I had suggested that six months would suffice.", "Mother had not laughed."], ["And so, on a particularly miserable September evening, I found myself sitting in Father's hearse, watching the familiar landscape disappear behind us.", "“You'll enjoy Pitchforks,” he assured me, his claws tapping against the steering wheel. “Your aunt used to be quite popular there.”", "“In 1847.”", "“Popularity is timeless, Fangella.”", "I turned towards the window.", "Pitchforks was a small town situated somewhere between civilisation and the permanent absence of it. It rained almost every day, the nearest shopping centre was forty miles away, and its population consisted predominantly of vampires who regarded the invention of electricity with considerable suspicion."], ["I was to live with Mother's younger sister, Aunt Crimsella Moon, and attend Pitchforks Academy for the Nocturnal, an institution that had been educating vampires since before the discovery of America.", "I had never attended an exclusively vampire school before.", "Although I had inherited Mother's fangs and intolerance to sunlight, Father's blood had left me with a pair of conspicuously furry ears, an unfortunate tendency to howl during periods of emotional distress, and an appetite that could not be satisfied by blood alone.", "I was neither sufficiently vampiric for Mother's relatives nor sufficiently lupine for Father's.", "I was, in every conceivable respect, ordinary."], ["Aunt Crimsella greeted me at the entrance of her estate shortly after midnight. She was a slender woman with magnificent violet hair and the complexion of someone who had been dead for several centuries, which, technically, she had.", "“Fangella! My, how you've grown! And those ears!”", "I instinctively flattened them.", "She showed me to my bedroom, where an antique mahogany coffin stood beneath a large portrait of an unfamiliar deceased relative.", "“I hope you don't mind,” she said. “It belonged to your Uncle Veincent.”", "“Where is he sleeping?”", "“Oh, darling. He's dead.”", "I waited.", "“Permanently,” she clarified."], ["The following evening, I stood before the academy's enormous iron gates, clutching my schedule.", "I had attempted to straighten my platinum curls that morning, hoping to conceal my ears beneath them, but the damp Pitchforks air had restored their natural volume within minutes. The raspberry-pink streaks fell rebelliously across my face.", "Everyone seemed to be staring.", "A ghoul with sapphire-blue hair and impossibly pale skin approached me.", "“You must be the transfer student! I'm Jessicrypt. That's Anguella, and the guy over there is Mikhail Bloodsworth. Don't worry, everyone here is really nice.”", "Her gaze travelled upwards.", "“Are those real?”", "“Yes.”", "“Fangtastic.”"], ["I sincerely doubted that she meant it.", "By lunchtime, I had been asked whether I shed, whether I slept in a coffin or a kennel, and whether silver cutlery constituted a medical emergency.", "I was contemplating spending the remainder of the academic year inside Uncle Veincent's coffin when I noticed him.", "He sat alone at the far end of the cafeteria.", "His hair was golden, but not the artificial gold commonly achieved through enchanted dyes. His skin possessed a strange peach-coloured warmth, and there was something almost unnatural about the soft orange flush across his cheeks.", "He wore a plain green sweater."], ["No lace. No chains. Not even a decorative skull.", "I had never seen anyone dress so boldly.", "“Who's that?” I asked.", "Jessicrypt followed my gaze.", "“Oh. Christian Hunter. He's strange. Nobody really knows anything about him.”", "Christian.", "What an unusual name.", "As though sensing my attention, he lifted his head. His eyes were a peculiar mixture of blue and green, devoid of the luminous pigmentation characteristic of vampires.", "For one extraordinary moment, our eyes met.", "Then he looked away.", "Something stirred deep within my chest. Perhaps it was my werewolf instincts. Perhaps it was the blood I had consumed that morning."], ["Whatever it was, I knew immediately that Pitchforks would never be the same.", "Neither would I."], ["Chapter Two: The Boy with a Heartbeat", "My next encounter with Christian Hunter occurred in Advanced Anatomy.", "Naturally, the only unoccupied seat in the classroom was beside him.", "Professor Marrowgrave was distributing preserved organs among the students when I approached our desk. Christian glanced at me, and his expression immediately changed. His nostrils flared, his shoulders stiffened, and he moved his chair several inches away.", "I discreetly smelled my hair.", "Perhaps my strawberry-scented shampoo offended him.", "“Fangella Howlington-Moon,” I introduced myself.", "“Christian.”", "His voice was strangely warm.", "Professor Marrowgrave placed a preserved human heart before us."], ["“Today, we shall examine the cardiovascular system of the common normie.”", "Christian turned an extraordinary shade of green.", "I had never seen a vampire react so violently to the sight of an organ. Perhaps he belonged to one of those obscure vegetarian vampire families.", "“Are you all right?” I whispered.", "“Perfectly.”", "He was gripping the edge of the desk.", "I reached for the heart, accidentally brushing his fingers.", "They were warm.", "Not lukewarm, as werewolves occasionally were, but wonderfully, impossibly warm. I withdrew my hand in astonishment.", "Christian stared at me.", "“Sorry,” I murmured.", "He said nothing."], ["For the remainder of the lesson, he refused to look in my direction. When the bell rang, he disappeared so quickly that I briefly wondered whether teleportation was among his abilities.", "“Fangella?”", "I recognised the voice immediately.", "Hexavier Blackwood stood beside my locker, considerably taller than I remembered him. His jet-black hair fell neatly across his forehead, framing a pair of deep raspberry eyes. He wore the academy uniform with the effortless elegance characteristic of pureblood vampires.", "“Hex!”"], ["We had spent countless summers together at my aunt's estate, terrorising the neighbouring villagers and collecting bones from the surrounding woods. I hadn't seen him in nearly twelve years.", "“You've changed,” he said, smiling.", "“So have you.”", "His gaze settled upon my ears.", "“Still can't hide those?”", "“Unfortunately.”", "“I always liked them.”", "I felt my cheeks warm.", "Before I could respond, Christian emerged from the administrative office. He appeared to be arguing with the secretary.", "“Any other anatomy class,” he insisted. “Surely there's another available.”", "“There isn't, Mr Hunter.”", "“Even introductory anatomy?”", "“I'm afraid not.”", "He turned, noticed me, and froze.", "Then he walked away."], ["Hexavier frowned.", "“Do you know him?”", "“We're laboratory partners.”", "“Hunter,” he repeated thoughtfully. “That's an unusual surname.”", "I watched Christian disappear around the corner.", "“Isn't it beautiful?”", "Hexavier looked at me.", "“What?”", "“Nothing.”", "Christian was absent for the next six days.", "I tried not to think about him. I occupied myself with homework, conversations with Jessicrypt, and an increasingly elaborate investigation into whether certain vampire subspecies possessed unusually high body temperatures.", "My research yielded nothing.", "On the seventh evening, he returned.", "“Hello, Fangella.”", "I nearly dropped my textbook.", "He smiled, revealing two rows of perfectly even, remarkably blunt teeth.", "Not a single fang."], ["“I'm sorry about last week,” he continued. “I wasn't feeling particularly well.”", "“Are you better now?”", "“Much.”", "Professor Marrowgrave instructed us to identify the four chambers of a human heart. Before I had even opened my textbook, Christian had completed the diagram.", "“You know a lot about humans,” I observed.", "He hesitated.", "“My family takes an interest in them.”", "“How fascinating.”", "“Not really.”", "He leaned closer to examine my worksheet. Beneath the faint scent of laundry detergent, I became aware of something else.", "A sound.", "Soft, rhythmic and astonishingly persistent.", "Thump. Thump. Thump.", "I looked at his chest.", "“Christian?”", "“Yes?”", "“Is that your heart?”"], ["He became very still.", "“Rare medical condition.”", "“Oh.”", "I decided it would be impolite to ask further questions.", "But for the remainder of the lesson, I found it almost impossible to concentrate.", "His heart was beating.", "And, for reasons I could not yet comprehend, I wished desperately that mine would beat in response."], ["Chapter 3: The Accident", "It had snowed during the day, leaving the academy grounds covered in a thin layer of ice.", "Aunt Crimsella had insisted that I take her hearse to school. Unfortunately, it was manufactured in 1896 and possessed several features that I did not entirely understand, including a small compartment containing the remains of its previous owner.", "I was standing beside it, contemplating the journey home, when I heard someone calling my name.", "“Fangella!”", "I turned. Hexavier was approaching from the opposite side of the courtyard, his black coat fluttering behind him.", "I raised my hand to wave.", "Then came the screeching."], ["A delivery van carrying the academy's weekly blood supply was sliding uncontrollably across the courtyard. Its driver appeared to have abandoned all hope of operating the vehicle and was screaming something about his ancestors.", "I stood motionless.", "My werewolf reflexes, which Father had spent decades helping me develop, deserted me entirely.", "I closed my eyes.", "The impact never came.", "Instead, there was a violent mechanical noise, followed by silence.", "When I opened my eyes, Christian Hunter was standing beside the driver's door.", "The van had stopped mere inches from me.", "“Are you hurt?” he asked.", "I shook my head."], ["He reached towards me, placing his impossibly warm hand against my shoulder.", "“You should be more careful.”", "“How did you do that?”", "“Do what?”", "“The van.”", "He looked at the vehicle.", "“I pulled the handbrake.”", "I stared at him.", "“The what?”", "“The handbrake.”", "There was something extraordinarily attractive about the confidence with which he pronounced the word.", "“Where did you learn such things?”", "“Driving school.”", "I had never heard of such an institution.", "Before I could ask further questions, Hexavier appeared beside us.", "“Fangella! Are you all right?”", "“Christian saved me.”", "Hexavier examined the van.", "“He stopped a vehicle.”", "“He knew how.”"], ["“Yes, Fangella. Most people do.”", "Christian removed his hand from my shoulder.", "“I should go.”", "“Wait!”", "He paused.", "“Thank you,” I whispered.", "For a moment, his expression softened. Then he turned away, disappearing beyond the academy gates.", "That evening, I searched the internet for everything I could find about driving schools.", "Apparently, normies attended these establishments upon reaching a certain age. They were taught to operate complicated machinery, interpret road signs and perform something called parallel parking.", "I wondered whether Christian had mastered that, too.", "The thought made my stomach flutter.", "I opened another search tab.", "Vampires with warm skin.", "Nothing.", "Vampires without fangs.", "Nothing."], ["Vampires with unusually extensive knowledge of traffic regulations.", "Nothing.", "I sighed and closed my laptop.", "There was something different about Christian. Something dangerous, perhaps. Every instinct I possessed warned me that he was unlike the creatures with whom I had grown up.", "And yet, when I finally lowered myself into my coffin, I could think only of his hand against my shoulder, the warmth of his skin and the effortless movement with which he had operated that mysterious piece of machinery.", "The handbrake.", "I whispered the word into the darkness.", "I was in terrible trouble."], ["Chapter Four: Say It", "Christian had been avoiding me since the accident.", "Whenever I approached him, he found some excuse to leave. When I attempted to thank him again, he informed me that we shouldn't be friends.", "Naturally, I interpreted this as an invitation to discover everything about him.", "“You're being ridiculous,” Hexavier remarked as I examined a book entitled Humanity: An Illustrated Guide to the Lesser Species.", "“I'm doing research.”", "“You've been staring at an illustration of the human digestive system for twenty minutes.”", "I closed the book.", "“Academic curiosity.”", "He sighed."], ["“Just be careful, Fangella. There are things about the Hunters that you wouldn't understand.”", "“What things?”", "“Ask him yourself.”", "And so I did.", "I found Christian walking alone towards the woods behind the academy. I followed him beneath the enormous black pines until he finally stopped.", "“You shouldn't be here.”", "“Neither should you.”", "He turned towards me.", "For a moment, neither of us spoke. The forest was silent except for the distant cries of nocturnal creatures and the gentle, persistent beating of his heart.", "I had spent the previous evening reading about humans. Everything I had discovered seemed impossible, yet the evidence was undeniable."], ["“You never drink blood,” I began.", "Christian remained silent.", "“Your skin is warm. Your teeth are blunt. You have rounded ears, and you breathe even when you're asleep.”", "His expression changed.", "“How do you know that last part?”", "“That's irrelevant.”", "I took a step closer.", "“You know how to operate modern vehicles. You understand electricity. And when Professor Marrowgrave asked whether humans laid eggs, you laughed.”", "“Fangella—”", "“I know what you are.”", "He looked away.", "“Then say it.”", "I swallowed.", "“A normie.”", "The word hung between us.", "Christian closed his eyes.", "“Are you afraid?”", "I considered the question."], ["Throughout my childhood, Mother had warned me about humans. Father had told me stories of hunters who wandered into the woods carrying silver and torches. Our history textbooks contained entire chapters dedicated to their cruelty.", "And yet, standing before me, Christian seemed nothing like the creatures depicted in those illustrations.", "He was wearing a knitted sweater.", "“No.”", "“You should be.”", "“Why?”", "“Because you don't understand what I am.”", "“A mammal?”", "He stared at me.", "“Fangella, my people have been killing yours for centuries.”", "“But you saved me.”", "“That doesn't change anything.”", "“It changes everything.”", "He turned away, running a hand through his golden hair."], ["“You have no idea how dangerous I could be.”", "I watched him struggle to open a particularly stubborn packet of chewing gum.", "Somehow, his vulnerability only made him more irresistible.", "“There's something I want to show you,” he said eventually.", "“What?”", "“Meet me here tomorrow morning. Before sunrise.”", "My ears immediately flattened.", "“Sunrise?”", "“Trust me.”", "I knew that I shouldn't.", "Every lesson I had ever received, every warning from my parents, and several thousand years of monster history suggested that trusting a human was a spectacularly irresponsible decision.", "But Christian Hunter had asked me to trust him."], ["And I had already begun to mistake the absence of good judgment for love."], ["Chapter Five: Daylight", "I had never willingly remained outdoors after sunrise.", "Nevertheless, I arrived at the forest wearing three layers of protective clothing, a wide- brimmed hat and enough sunscreen to preserve a small cemetery.", "Christian was already waiting.", "“You came.”", "“You asked me to.”", "He smiled, and I felt the familiar weakness in my knees.", "We walked until the trees opened into a meadow. Beyond the mountains, the sky was gradually turning a delicate shade of orange.", "Christian stopped.", "“There's something you need to see.”", "He removed his jacket.", "I gasped.", "“Christian, the sun!”", "He continued walking towards the centre of the meadow.", "“Don't!”"], ["I reached for him, but it was too late.", "The first rays of sunlight fell across his face.", "I waited for the screaming, the smoke, the terrible smell of burning flesh.", "Nothing happened.", "He simply stood there.", "Golden.", "His hair seemed to absorb the sunlight, each individual strand illuminated with a warmth that no enchanted pigment could replicate. His skin glowed with a delicate peach complexion.", "And then I noticed them.", "Tiny brown markings scattered across his cheeks and the bridge of his nose.", "I approached him cautiously, remaining beneath the shadow of my enormous hat.", "“Christian,” I whispered. “Your face.”", "“What about it?”"], ["“Those markings.”", "“Freckles?”", "I stared.", "“Is that what they're called?”", "“Yes.”", "“Are they permanent?”", "“Mostly. They get darker in summer.”", "I reached towards his cheek.", "He allowed me to touch it.", "They were perfectly smooth.", "“Beautiful,” I breathed.", "“My dermatologist says they're normal.”", "I wondered what a dermatologist was. Perhaps some ancient human scholar specialising in the preservation of beauty.", "Christian laughed softly.", "“You really don't know much about humans, do you?”", "“Teach me.”", "His smile disappeared.", "“There's more you should know.”", "We sat beneath an old willow tree, where Christian explained the history of his family."], ["The Hunters were descended from an ancient order of monster hunters. Among his ancestors were priests, knights, religious scholars and three canonised saints.", "His great-grandfather, Saint Bartholomew Hunter, was particularly celebrated for his involvement in the destruction of several vampire settlements.", "“Bartholomew the Bloodless?” I asked.", "Christian nodded.", "We had studied him in history.", "There was an entire memorial dedicated to his victims in the capital.", "“My family sent me to Pitchforks to study monsters,” he confessed. “To understand your weaknesses.”", "“And did you?”", "“Yes.”", "He looked directly into my eyes.", "“Then I met you.”"], ["My heart would have stopped, had it been particularly active to begin with.", "“I'm supposed to hate you, Fangella.”", "“But you don't.”", "“No.”", "“Why?”", "He brushed a pink curl away from my face.", "“I don't know.”", "It was the most romantic thing anyone had ever said to me.", "Before we returned, Christian took something from beneath his sweater.", "A small golden cross.", "I recoiled instinctively.", "“Sorry,” he murmured, tucking it away.", "“Does your family know about me?”", "“No.”", "“Will you tell them?”", "“Eventually.”", "I imagined meeting his parents, learning their strange human customs and perhaps even sitting together beneath the afternoon sun."], ["Surely they would understand.", "After all, what were centuries of systematic monster persecution compared to what Christian and I felt for one another?", "He took my hand.", "“I'm not good for you.”", "“I don't care.”", "“You should.”", "I rested my head against his shoulder.", "Above us, the sun continued its ascent, illuminating a world I had spent my entire existence avoiding.", "Christian's freckles had become even more visible.", "I decided that whatever dangers daylight concealed, they were worth enduring for him."], ["Chapter Six: Meeting the Hunters", "Christian informed me that his parents wished to meet me.", "I spent three hours deciding what to wear before eventually settling on a crimson dress, black lace gloves and my mother's favourite bat-wing earrings.", "“You look lovely,” Aunt Crimsella remarked. “Where are you going?”", "“To meet Christian's family.”", "“The Hunters?”", "“Yes.”", "She dropped her teacup.", "The Hunter residence was unlike any house I had ever seen.", "There were windows everywhere. No protective curtains, no gargoyles, not even a modest family crypt. A neatly maintained lawn surrounded the property, and a wooden sign beside the entrance read God Bless Our Home."], ["“How charming,” I whispered.", "Christian looked considerably less enthusiastic.", "His mother, Elizabeth Hunter, greeted us at the door. She wore a cream cardigan and a small golden crucifix.", "Her smile disappeared momentarily upon noticing my ears.", "“So you're Fangella.”", "“Yes, Mrs Hunter.”", "“How… unusual.”", "Christian's father, Joseph, was standing beside the fireplace. Above him hung an enormous portrait of Saint Bartholomew, holding a silver sword and standing triumphantly upon the remains of a vampire.", "I recognised the vampire.", "He was on Mother's side of the family.", "“Lovely portrait,” I said.", "“Thank you,” Mr Hunter replied. “An original.”", "Christian closed his eyes."], ["Dinner was an extraordinary experience.", "The Hunters consumed vegetables, potatoes and something they referred to as casserole. There was no blood whatsoever.", "Before eating, they bowed their heads and began praying.", "I assumed this was the human equivalent of a ceremonial feeding ritual and politely joined them.", "“So, Fangella,” Mrs Hunter began afterwards. “Are both your parents vampires?”", "“Only Mother. Father's a werewolf.”", "Mr Hunter stopped chewing.", "“Both?”", "“Yes.”", "“How unfortunate.”", "“Joseph,” Christian muttered.", "I smiled reassuringly. It was perfectly natural for parents to be concerned about their son's romantic interests.", "Especially when those interests belonged to two species their family had historically exterminated."], ["“Have you ever considered salvation?” Mrs Hunter asked.", "“Mother says I'm beyond it.”", "Nobody laughed.", "After dinner, Christian showed me the family chapel.", "Candles illuminated the walls, casting golden shadows across centuries of religious paintings. At its centre stood a small stone baptismal font.", "“What's that?” I asked.", "“It's used for baptisms.”", "He explained that humans underwent the ceremony as a symbol of spiritual rebirth.", "Rebirth.", "The word lingered in my thoughts.", "“Could a monster be baptised?”", "Christian looked at me.", "“I suppose.”", "“Would it make them human?”", "“No, Fangella.”", "I stared into the water."], ["For the first time, I wondered what it might be like to belong to his world.", "We were leaving the house when a man emerged from the neighbouring chapel.", "Christian immediately stiffened.", "“Uncle Ezekiel.”", "The man's gaze travelled from Christian to my ears, then to my fangs.", "“You brought one here?”", "“She's my girlfriend.”", "I nearly stopped breathing.", "His girlfriend.", "Ezekiel began reciting something in Latin.", "Christian stepped between us.", "“She's under my protection.”", "“You would betray your own blood?”", "“If necessary.”", "Ezekiel stared at him before disappearing into the chapel, muttering about the deterioration of modern Christian values."], ["Christian took my hand and hurried me towards his car.", "“I'm sorry,” he said.", "“For what?”", "“My family.”", "I leaned against his shoulder.", "“They'll understand eventually.”", "He looked at me with an expression I couldn't decipher.", "“Fangella, my uncle belongs to an organisation dedicated to eliminating monsters.”", "“But your mother made me casserole.”", "He sighed.", "That night, Christian kissed me for the first time.", "His lips were warm, his heartbeat accelerated, and his entirely ordinary teeth pressed gently against my fangs.", "“I love you,” I whispered.", "“You shouldn't.”", "“But I do.”", "He rested his forehead against mine."], ["Somewhere in the distance, the chapel bells began to ring.", "I thought of the baptismal font, of his golden hair beneath the sunlight, and of the painfully brief existence that awaited him.", "For the first time in one hundred and seventeen years, immortality seemed terribly inconvenient."]];
+const dl = id => document.getElementById(id);
+let dlIndex=0, dlBusy=false, dlTimer=0, dlOpen=false, dlClosing=false;
+const dlMobile=()=>matchMedia('(max-width:600px)').matches;
+const dlStep=()=>dlMobile()?1:2;
+const dlMotion=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?0:900;
+function dlFill(el,i){el.replaceChildren();el.scrollTop=0;if(i>=dlPages.length)return;dlPages[i].forEach((s,j)=>{const node=document.createElement(s.startsWith('Chapter ')?'h2':'p');node.textContent=s;if(i===0)node.className='dl-title';el.append(node)});}
+function dlSave(){try{localStorage.setItem('daylight-page',String(dlIndex))}catch(e){}}
+function dlShow(){dlFill(dl('dl-left'),dlIndex);dlFill(dl('dl-right'),dlIndex+(dlMobile()?0:1));dl('dl-number').textContent=(dlIndex+1)+(dlMobile()?'':'–'+Math.min(dlIndex+2,dlPages.length))+' / '+dlPages.length;dl('dl-prev').disabled=dlIndex===0;dl('dl-next').disabled=dlIndex+dlStep()>=dlPages.length;dlSave()}
+function dlStart(){if(dlOpen||previousObject?.classList.contains('book2')!==true)return;dlOpen=true;dlClosing=false;dlBusy=true;try{dlIndex=Math.max(0,Math.min(dlPages.length-1,Number(localStorage.getItem('daylight-page'))||0))}catch(e){dlIndex=0}if(!dlMobile())dlIndex-=dlIndex%2;viewer.classList.add('reading');dl('daylight-reader').hidden=false;dlShow();const c=dl('dl-cover');c.querySelector('img').src=largeImage.src;c.hidden=false;c.style.transition='none';c.style.transform='rotateY(0deg)';void c.offsetWidth;c.style.transition='';c.style.transform='rotateY(-180deg)';dlTimer=setTimeout(()=>{c.hidden=true;dlBusy=false},dlMotion()+100)}
+function dlTurn(d){if(!dlOpen||dlBusy||dlClosing)return;const step=dlStep(),target=dlIndex+d*step;if(target<0||target>=dlPages.length)return;dlBusy=true;const f=dl('dl-leaf'),mobile=dlMobile();f.hidden=false;f.style.transition='none';if(d>0){dlFill(dl('dl-front'),dlIndex+(mobile?0:1));dlFill(dl('dl-back'),target);dlFill(dl('dl-right'),target+(mobile?0:1));f.style.transform='rotateY(0deg)'}else{dlFill(dl('dl-front'),target+(mobile?0:1));dlFill(dl('dl-back'),dlIndex);dlFill(dl(mobile?'dl-right':'dl-left'),target);f.style.transform='rotateY(-180deg)'}void f.offsetWidth;f.style.transition='';f.style.transform=d>0?'rotateY(-180deg)':'rotateY(0deg)';dlTimer=setTimeout(()=>{dlIndex=target;f.hidden=true;dlBusy=false;dlShow()},dlMotion())}
+function dlClose(){if(dlClosing)return;dlClosing=true;clearTimeout(dlTimer);dlSave();dl('dl-leaf').hidden=true;const c=dl('dl-cover');c.hidden=false;c.style.transition='none';c.style.transform='rotateY(-180deg)';void c.offsetWidth;c.style.transition='';c.style.transform='rotateY(0deg)';dlTimer=setTimeout(()=>{dlOpen=false;dlBusy=false;dlClosing=false;c.hidden=true;dl('daylight-reader').hidden=true;viewer.classList.remove('reading');closeViewer()},dlMotion()+100)}
+largeImage.addEventListener('click',dlStart);dl('dl-prev').onclick=()=>dlTurn(-1);dl('dl-next').onclick=()=>dlTurn(1);
+let dlTouch=null;dl('dl-spread').addEventListener('touchstart',e=>{dlTouch=[e.changedTouches[0].clientX,e.changedTouches[0].clientY]},{passive:true});dl('dl-spread').addEventListener('touchend',e=>{if(!dlTouch)return;let x=e.changedTouches[0].clientX-dlTouch[0],y=e.changedTouches[0].clientY-dlTouch[1];if(Math.abs(x)>50&&Math.abs(x)>Math.abs(y))dlTurn(x<0?1:-1);dlTouch=null},{passive:true});
+window.addEventListener('resize',()=>{if(dlOpen&&!dlBusy){if(!dlMobile())dlIndex-=dlIndex%2;dlShow()}});
+
+</script>
+
+</body>
+</html>
