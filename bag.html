@@ -1551,7 +1551,7 @@ const initialSongTime = 21;
 let songStarted = null;
 const music = new Audio("oakwound.mp3");
 music.volume = 0.12;
-music.preload = "metadata";
+music.preload = "auto";
 let screenTimeout = null;
 let playbackInterval = null;
 
@@ -1612,12 +1612,16 @@ function wakeMP3() {
     updateMP3();
 
     mp3.classList.add("awake");
+    if (music.readyState >= 1) {
     music.currentTime = Math.min(
-    songDuration,
-    initialSongTime + (Date.now() - songStarted) / 1000
-);
+        songDuration - 0.1,
+        initialSongTime + (Date.now() - songStarted) / 1000
+    );
+}
 
-music.play().catch(() => {});
+music.play().catch(error => {
+    console.error("Music error:", error);
+});
 
     playbackInterval = setInterval(
         updateMP3,
