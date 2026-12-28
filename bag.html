@@ -1549,6 +1549,9 @@ const songDuration = 128;
 const initialSongTime = 21;
 
 let songStarted = null;
+const music = new Audio("oakwound.mp3");
+music.volume = 0.12;
+music.preload = "metadata";
 let screenTimeout = null;
 let playbackInterval = null;
 
@@ -1609,6 +1612,12 @@ function wakeMP3() {
     updateMP3();
 
     mp3.classList.add("awake");
+    music.currentTime = Math.min(
+    songDuration,
+    initialSongTime + (Date.now() - songStarted) / 1000
+);
+
+music.play().catch(() => {});
 
     playbackInterval = setInterval(
         updateMP3,
@@ -1620,6 +1629,7 @@ function wakeMP3() {
     screenTimeout = setTimeout(function() {
 
         mp3.classList.remove("awake");
+        music.pause();
 
         clearInterval(playbackInterval);
 
