@@ -1,0 +1,1402 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>iCoffin</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #d5d9c3;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    padding: 20px 0;
+}
+
+/* PHONE */
+
+.coffin-phone {
+    position: relative;
+    width: 320px;
+    height: 640px;
+    flex: none;
+}
+
+.coffin-phone-outer,
+.coffin-phone-inner,
+.coffin-phone-ui {
+    position: absolute;
+    inset: 0;
+    width: 320px;
+    height: 640px;
+}
+
+.coffin-phone-outer {
+    background: url('https://i.postimg.cc/3Jv6726S/Sans-titre-133-20260413101923.png')
+        no-repeat center top;
+    background-size: 320px 640px;
+    z-index: 1;
+}
+
+.coffin-phone-inner {
+    background: url('https://i.postimg.cc/JhPYKxDF/Sans-titre-133-20260413101956.png')
+        no-repeat center top;
+    background-size: 320px 640px;
+    z-index: 2;
+}
+
+.coffin-phone-ui {
+    z-index: 3;
+}
+
+/* STATUS BAR */
+
+.phone-statusbar {
+    position: absolute;
+    top: 45px;
+    left: 90px;
+    width: 144px;
+    height: 12px;
+    color: #f3f3f3;
+    font: bold 9px/12px Arial;
+    text-shadow: 0 0 2px black;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.battery {
+    position: relative;
+    width: 16px;
+    height: 7px;
+    border: 1px solid #f3f3f3;
+}
+
+.battery:after {
+    content: '';
+    position: absolute;
+    right: -3px;
+    top: 2px;
+    width: 2px;
+    height: 2px;
+    background: white;
+}
+
+.battery-fill {
+    display: block;
+    width: 10px;
+    height: 3px;
+    margin: 1px;
+    background: white;
+}
+
+/* PHONE SCREEN */
+
+.phone-screen {
+    position: absolute;
+    top: 132px;
+    left: 64px;
+    width: 216px;
+    height: 390px;
+    overflow: hidden;
+}
+
+.icon-grid {
+    position: relative;
+    width: 216px;
+    height: 320px;
+}
+
+.app-icon,
+.home-button {
+    position: absolute;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.app-icon,
+.app-icon img {
+    width: 62px;
+    height: 62px;
+    display: block;
+}
+
+.app-icon:nth-child(odd) {
+    left: 20px;
+}
+
+.app-icon:nth-child(even) {
+    left: 118px;
+}
+
+.app-icon:nth-child(-n+2) {
+    top: 8px;
+}
+
+.app-icon:nth-child(n+3):nth-child(-n+4) {
+    top: 88px;
+}
+
+.app-icon:nth-child(n+5):nth-child(-n+6) {
+    top: 168px;
+}
+
+.app-icon:nth-child(n+7) {
+    top: 248px;
+}
+
+.home-button {
+    left: 53%;
+    margin-left: -30px;
+    bottom: 35px;
+    width: 60px;
+    height: 60px;
+}
+
+.home-button img {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* APP CONTENT */
+
+/* Fixed coffin-shaped app mask, relative to the entire phone */
+.app-viewport {
+    position: absolute;
+    inset: 0;
+    clip-path: polygon(16% 21%, 85% 21%, 94% 32%, 75% 83%, 27% 83%, 10% 32%);
+    background: #f7f9fa;
+    color: #0f1419;
+    z-index: 2;
+}
+/* Keep text inside the narrowest part of the screen. */
+.app-scroll {
+    position: absolute;
+    top: 135px;
+    bottom: 110px;
+    left: 90px;
+    width: 148px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #c5c9ba transparent;
+    font-size: 12px;
+}
+.home-button { z-index: 3; }
+.phone-statusbar { z-index: 3; }
+#placeholder { padding: 8px; text-align: center; }
+.critter-app { width: 100%; margin: 0; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #000; }
+.critter-app p { margin: 0; padding: 0; }
+.critter-shell { width: 100%; background: #f7f9fa; }
+.critter-header { position: sticky; top: 0; z-index: 5; background: white; border-bottom: 1px solid #e6e6e6; padding: 6px 2px; text-align: center; }
+.critter-header br { display: none; }
+.critter-logo { width: 24px; height: 24px; vertical-align: middle; margin-right: 3px; border-radius: 7px; }
+.critter-title { vertical-align: middle; font-size: 16px; font-weight: bold; color: #ff4fa3; }
+.critter-feed { padding: 4px; background: #f7f9fa; }
+.critt { background: white; border: 1px solid #e1e8ed; border-radius: 8px; padding: 5px; margin-bottom: 6px; }
+.critt-head { display: flex; gap: 4px; align-items: flex-start; }
+.critt-pfp { flex: 0 0 24px; }
+.critt-pfp img { width: 24px; height: 24px; object-fit: cover; border-radius: 50%; }
+.critt-meta { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.critt-name { font-weight: bold; font-size: 11px; line-height: 1.2; }
+.critt-handle { color: #536471; font-size: 10px; line-height: 1.2; }
+.critt-text { margin-top: 6px; font-size: 12px; line-height: 1.4; color: #0f1419; overflow-wrap: anywhere; }
+.critt-text p + p { margin-top: 8px; }
+.critt-text .linkish { color: #1d9bf0; }
+.critt-time { margin-top: 6px; font-size: 9px; color: #536471; overflow-wrap: anywhere; }
+.critt-reply { margin-top: 8px; margin-left: 3px; padding-left: 5px; border-left: 2px solid #d8dee4; }
+.critt-reply-label { font-size: 9px; color: #536471; margin-bottom: 4px; overflow-wrap: anywhere; }
+.critt-reply .critt-pfp { flex-basis: 20px; }
+.critt-reply .critt-pfp img { width: 20px; height: 20px; }
+.critt-media { margin: 6px 0; border-radius: 7px; overflow: hidden; border: 1px solid #e1e8ed; }
+.critt-media img { display: block; width: 100%; height: auto; }
+.critt-expand { margin-top: 6px; }
+.critt-expand summary { color: #1d9bf0; font-size: 12px; cursor: pointer; list-style: none; padding: 3px 0; }
+.critt-expand summary::-webkit-details-marker { display: none; }
+.critt-expand summary:hover { text-decoration: underline; }
+.critt-showless, .critt-expand[open] .critt-showmore { display: none; }
+.critt-expand[open] .critt-showless { display: inline; }
+.critt-expanded-text { margin-top: 8px; }
+
+/* SPECTRA'S PAPER */
+
+.notebook {
+    width: min(380px, calc(100vw - 32px));
+    padding: 0;
+    background: transparent;
+    color: #333;
+}
+
+/* Fixed space prevents the page from jumping */
+
+.paper-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.scrap-note {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: rotate(-4deg);
+    filter: drop-shadow(
+        3px 6px 5px rgba(0,0,0,0.15)
+    );
+}
+
+/* RETURN LINK */
+
+.return {
+    display: block;
+    margin-top: 20px;
+    padding: 10px;
+    background: transparent;
+    color: #50583e;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 16px;
+    text-decoration: underline;
+    animation: return-appear 1s ease both;
+}
+
+.return:hover {
+    color: #252b1a;
+}
+
+.return.closing {
+    opacity: 0;
+    pointer-events: none;
+    animation: none;
+    transition: opacity 0.2s;
+}
+
+@keyframes return-appear {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .return {
+        animation: none;
+    }
+}
+
+
+/* Critter's landscape theme and adaptive coffin feed */
+.app-viewport.critter-open { background: linear-gradient(rgba(255,255,255,.32),rgba(255,255,255,.32)), url('https://i.postimg.cc/tTN3NhTF/image.png') center / cover no-repeat; }
+.critter-open .app-scroll { left: 0; width: 100%; top: 135px; bottom: 110px; scrollbar-width: none; overflow-anchor: none; }
+.critter-open .app-scroll::-webkit-scrollbar { display:none; }
+.critter-open .critter-shell, .critter-open .critter-feed { background: transparent; }
+.critter-open .critter-feed { padding: 6px 0 12px; }
+.critter-open .critter-header { background: rgba(255,255,255,.92); padding: 7px 0; min-height: 38px; }
+.critter-open .critt { width: var(--card-width, 144px); margin: 0 auto 8px; background: rgba(255,255,255,.94); padding: 7px; }
+.critter-open .critt-reply { margin-left: 1px; padding-left: 4px; }
+.critter-tools { display:flex; align-items:center; justify-content:space-between; width: 218px; margin:auto; }
+.critter-tools button { border:0; background:transparent; color:#b33d79; width:30px; height:26px; cursor:pointer; padding:4px; }
+.critter-tools svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; }
+.critter-search { width:174px; margin:5px auto 0; display:block; border:1px solid #d8b9ca; border-radius:8px; padding:5px; font-size:12px; }
+
+
+.messages-open .app-scroll{overflow:hidden}.messages-open{background:#f4f4f4}#messenger{height:100%;display:flex;flex-direction:column;color:#222;font:11px Arial,sans-serif;background:#f4f4f4}#messenger button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}#messenger .mh{flex:none;background:#e8e8e8;border-bottom:1px solid #ccc;min-height:31px;display:flex;align-items:center;justify-content:center;position:relative;font-weight:bold;text-align:center;padding:5px 19px}#messenger .back{position:absolute;left:3px;color:#007aff;font-size:18px}#messenger .mb{flex:1;min-height:0;overflow:auto;scrollbar-width:thin}#messenger .mr{display:flex;align-items:center;gap:5px;width:100%;text-align:left;padding:9px 3px;border-bottom:1px solid #ddd;min-height:45px}#messenger .mr img{width:25px;height:25px;object-fit:cover;border-radius:50%;flex:none}#messenger .mr span{min-width:0;overflow-wrap:anywhere}#messenger small{display:block;color:#777;font-size:9px;margin-top:3px}#messenger .mn{display:flex;flex:none;background:#e8e8e8;border-top:1px solid #ccc}#messenger .mn button{flex:1;padding:5px 0;font-size:9px;color:#777}#messenger .mn button.active{color:#007aff}#messenger .mn svg{display:block;width:17px;height:17px;margin:0 auto 2px;fill:none;stroke:currentColor;stroke-width:1.7}#messenger .profile{text-align:center;padding:15px 3px}#messenger .profile img{width:76px;height:76px;object-fit:cover;border-radius:50%}#messenger .profile h3{font-size:14px;margin:10px 0}#messenger .profile p{margin:10px 0;overflow-wrap:anywhere}#messenger .bubble{padding:6px 7px;border-radius:9px;background:#e0e0e0;max-width:94%;width:fit-content;margin:4px 3px;overflow-wrap:anywhere;line-height:1.3}#messenger .bubble.me{margin-left:auto;background:#c6e8a9}#messenger .date{text-align:center;color:#777;font-size:9px;margin:10px 0}#messenger .sender{font-size:9px;color:#666;margin:5px 4px 0}#messenger .attachment{display:block;margin:5px 3px 5px auto;max-width:90%}#messenger .attachment img{width:100%;border-radius:6px}#message-lightbox{position:fixed;inset:0;background:#000d;z-index:9999;display:flex;align-items:center;justify-content:center;padding:25px}#message-lightbox img{max-width:100%;max-height:90vh;object-fit:contain}#message-lightbox button{position:absolute;right:12px;top:12px;background:none;color:white;border:0;font-size:30px;cursor:pointer}
+
+.messages-open .app-scroll{left:0;width:100%}.app-viewport.messages-open{background:#e8ece4}#messenger{background:transparent}#messenger .mh{width:68%;margin:auto;min-height:31px}#messenger .mb{scrollbar-width:none;overflow-anchor:none;overflow-x:hidden}#messenger .mb::-webkit-scrollbar{display:none}#messenger .mn{width:46%;margin:auto}#messenger .mr,#messenger .message-row{width:var(--msg-width,140px);margin:0 auto;box-sizing:border-box}#messenger .mr{background:#f8f9f6;border-radius:5px;padding:7px 5px;height:49px}#messenger .mr small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#messenger .message-row{display:flex;gap:4px;align-items:flex-end;padding:2px 0}#messenger .message-row.out{justify-content:flex-end}#messenger .message-row .payload{min-width:0;max-width:100%}#messenger .message-row .bubble{max-width:100%;margin:0}#messenger .message-row .attachment{margin:0;max-width:100%}#messenger .message-row .avatar img{width:19px;height:19px;object-fit:cover;border-radius:50%}#messenger .avatar{flex:none;width:19px}#messenger .sender{margin:0 0 2px}#messenger .profile{width:140px;margin:auto}#messenger .profile .member{display:flex;align-items:center;gap:6px;text-align:left;width:100%;padding:6px 0}#messenger .profile .member img{width:25px;height:25px}#messenger .mh .chat-title{display:flex;align-items:center;gap:4px;font-weight:bold}#messenger .chat-title img{width:20px;height:20px;border-radius:50%;object-fit:cover}#messenger .date{width:140px;margin:8px auto}
+</style>
+</head>
+
+<body>
+
+<main>
+
+    <!-- ICOFFIN -->
+
+    <div class="coffin-phone">
+
+        <div class="coffin-phone-outer"></div>
+
+        <div class="coffin-phone-inner"></div>
+
+        <div class="coffin-phone-ui">
+
+            <div class="phone-statusbar">
+
+                <span>3G</span>
+
+                <span>13:58</span>
+
+                <span class="battery">
+                    <span class="battery-fill"></span>
+                </span>
+
+            </div>
+
+
+            <div class="phone-screen">
+
+                <div class="icon-grid" id="icons"></div>
+
+
+            </div>
+
+
+            <div class="app-viewport" id="viewport" hidden>
+                <div class="app-scroll" id="app-scroll">
+                    <div id="messenger" hidden></div><div id="placeholder"><h2 id="app-title"></h2><p>App content coming soon.</p></div>
+                    <div id="critter-content" hidden><div class="critter-app"><div class="critter-shell"><div class="critter-header">
+
+<div class="critter-tools"><button id="critter-search-button" aria-label="Search posts" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg></button><span><img class="critter-logo" src="https://i.postimg.cc/wBkXmwRf/Sans-titre-143-20260411131811.png" alt=""><span class="critter-title">Critter</span></span><button id="critter-replies-button" aria-label="Jump to next conversation with replies" title="Next replies"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 1-8 8H4l2-4a8 8 0 1 1 14-4Z"/></svg></button></div><input id="critter-search" class="critter-search" type="search" placeholder="Search Critter" hidden></div><div class="critter-feed"><div class="critt"><div class="critt-head"><div class="critt-pfp">
+
+<p><img src="https://i.postimg.cc/SRh517k2/image.png" alt="Sirena Von Boo"></p></div><div class="critt-meta"><div class="critt-name">
+
+<p>sirena 𓇼 ⋆｡˚</p></div><div class="critt-handle">
+
+<p>@sirenasbelow</p></div></div></div><div class="critt-text">
+
+<p>OMG GUYS!!! my little ghostie soul has been longing for a normie x ghoul romance for AGES ૮꒰ ྀི &gt;⸝⸝⸝&lt; ྀི꒱ა still reading daylight and i'm already cryinggg!! they're so precious together i might actually evaporate (˶&gt;⩊&lt;˶) ♡</p>
+
+<p>got the soundtrack to listen to while reading!! ⸜(｡˃ ᵕ ˂ )⸝♡</p><div class="critt-media">
+
+<p><img src="https://i.postimg.cc/j5pKx7Kt/image.png" alt="Daylight"></p></div></div><div class="critt-time">
+
+<p>12:58 via iCoffin</p></div><div class="critt-reply"><div class="critt-reply-label">
+
+<p>|— reply from @bonitafemurr</p></div><div class="critt-head"><div class="critt-pfp">
+
+<p><img src="https://i.postimg.cc/br4GjJVN/image.png" alt="Bonita Femur"></p></div><div class="critt-meta"><div class="critt-name">
+
+<p>bonita ୨ৎ</p></div><div class="critt-handle">
+
+<p>@bonitafemurr</p></div></div></div><div class="critt-text">
+
+<p>ME READING IT RN GIRL LOL 😭😭</p><div class="critt-media">
+
+<p><img src="https://i.postimg.cc/kXkS0jLp/image.png" alt="Bonita's reaction"></p></div></div><div class="critt-time">
+
+<p>12:59 via iCoffin</p></div></div><div class="critt-reply"><div class="critt-reply-label">
+
+<p>|— reply from @av3at</p></div><div class="critt-head"><div class="critt-pfp">
+
+<p><img src="https://i.postimg.cc/QMSHdSnF/image.png" alt="Avea Trotter"></p></div><div class="critt-meta"><div class="critt-name">
+
+<p>avaa</p></div><div class="critt-handle">
+
+<p>@av3at</p></div></div></div><div class="critt-text">
+
+<p>wait guys did we read the same book...</p><div class="critt-media">
+
+<p><img src="https://i.postimg.cc/rphxP8TF/image.png" alt="Avea's reaction"></p></div></div><div class="critt-time">
+
+<p>13:00 via iCoffin</p></div></div></div><div class="critt"><div class="critt-head"><div class="critt-pfp">
+
+<p><img src="https://i.postimg.cc/KjrTdDB7/photo-5969795570266213675-y.jpg" alt="Holt Hyde"></p></div><div class="critt-meta"><div class="critt-name">
+
+<p>Holt Hyde</p></div><div class="critt-handle">
+
+<p>@holtsagainstnormies</p></div></div></div><div class="critt-text">
+
+<p>yeah i'm fine guys. all this "execution" talk is totally nonsense like whatevs... anyway everyone stop reading ghostly gossip. it's total bat-spit. spectra doesn't know what she's talking about🤦‍♂️</p></div><div class="critt-time">
+
+<p>13:01 via iCoffin Web</p></div></div><div class="critt"><div class="critt-head"><div class="critt-pfp">
+
+<p><img src="https://i.postimg.cc/KjrTdDB7/photo-5969795570266213675-y.jpg" alt="Holt Hyde"></p></div><div class="critt-meta"><div class="critt-name">
+
+<p>Holt Hyde</p></div><div class="critt-handle">
+
+<p>@holtsagainstnormies</p></div></div></div><div class="critt-text">
+
+<p>btw huge shout-out to the beautiful and cool cleo de nile. idk what i'd do without her like for realz. she's totally advocating for me and is basically the only ghoul with a brain in this school. everyone go follow her page pls <span class="linkish">@cleotheonlynile</span></p></div><div class="critt-time">
+
+<p>13:02 via iCoffin Web</p></div></div><div class="critt"><div class="critt-head"><div class="critt-pfp">
+
+<p><img src="https://i.postimg.cc/L8SCYxxH/photo-5969795570266213679-y.jpg" alt="Moony Barks"></p></div><div class="critt-meta"><div class="critt-name">
+
+<p>Moony Barks - Gory Gazette</p></div><div class="critt-handle">
+
+<p>@moonybarksggzt</p></div></div></div><div class="critt-text">
+
+<p><span class="linkish">@holtsagainstnormies</span> Strange. Our sources say prisoners don’t have iCoffin access. Why hasn't Holt made these claims on camera? Also, how do you feel about the "Execution Crossword" in today's Gazette? 🗞️🤔</p></div><div class="critt-time">
+
+<p>13:02</p></div><div class="critt-reply"><div class="critt-reply-label">
+
+<p>|— reply from @holtsagainstnormies</p></div><div class="critt-head"><div class="critt-pfp">
+
+<p><img src="https://i.postimg.cc/KjrTdDB7/photo-5969795570266213675-y.jpg" alt="Holt Hyde"></p></div><div class="critt-meta"><div class="critt-name">
+
+<p>Holt Hyde</p></div><div class="critt-handle">
+
+<p>@holtsagainstnormies</p></div></div></div><div class="critt-text">
+
+<p>lady, i'm on a death trial and you really wanna question my critter account? also making a crossword about my execution is crazy work. shame on gory gazette 🙄</p></div><div class="critt-time">
+
+<p>13:03</p></div></div></div><div class="critt"><div class="critt-head"><div class="critt-pfp">
+
+<p><img src="https://i.postimg.cc/JhGbGJCt/photo-5969795570266213676-y.jpg" alt="Clawd Wolf"></p></div><div class="critt-meta"><div class="critt-name">
+
+<p>Clawd Wolf</p></div><div class="critt-handle">
+
+<p>@clw__d11</p></div></div></div><div class="critt-text">
+
+<p><span class="linkish">@holtsagainstnormies</span> stay strong my dude. i got your back for real. if i was there i'd be right there with you bro. no monster left behind. <span class="linkish">#FreeHolt</span></p></div><div class="critt-time">
+
+<p>13:04 via iCoffin for Android</p></div></div><div class="critt"><div class="critt-head"><div class="critt-pfp">
+
+<p><img src="https://i.postimg.cc/TYJjSfJN/photo-5969795570266213677-x.jpg" alt="Rochelle Goyle"></p></div><div class="critt-meta"><div class="critt-name">
+
+<p>Rochelle Goyle</p></div><div class="critt-handle">
+
+<p>@r.chlle</p></div></div></div><div class="critt-text">
+
+<p><span class="linkish">@holtsagainstnormies</span> This tone is... curious. Holt, you usually type in all capitals and use far more "fire" emojis. And your sudden devotion to the Egyptian princess is... how you say... suspicious.</p></div><div class="critt-time">
+
+<p>13:04 via iCoffin</p></div></div><div class="critt"><div class="critt-head"><div class="critt-pfp">
+
+<p><img src="https://i.postimg.cc/gJLqBhMd/photo-5969795570266213678-y.jpg" alt="Venus McFlytrap"></p></div><div class="critt-meta"><div class="critt-name">
+
+<p>Venus McFlytrap</p></div><div class="critt-handle">
+
+<p>@v_mcflytrap</p></div></div></div><div class="critt-text">
+
+<p><span class="linkish">@holtsagainstnormies</span> as much as i want you to be free holt i am literally never stopping reading ghostly gossip. it's just too good. did anyone else read about cleo's breakup with deuce?? it is totes drama omg. <span class="linkish">#FreeHolt</span></p></div><div class="critt-time">
+
+<p>13:05 via iCoffin • edit</p></div></div><div class="critt"><div class="critt-head"><div class="critt-pfp">
+
+<p><img src="https://i.postimg.cc/J4rvb0G3/image.png" alt="Frozzetta Liliyet"></p></div><div class="critt-meta"><div class="critt-name">
+
+<p>Frozzetta Liliyet ❅.⁺₊</p></div><div class="critt-handle">
+
+<p>@Froziequin</p></div></div></div><div class="critt-text critt-longpost">
+
+<p>every day i wake up and pray on the downfall of the daylight franchise bc how the FUCK did we let this become a staple of monster literature 😭😭 mind you his name is CHRISTIAN HUNTER. like we're not even trying to beat the normie stereotyping allegations anymore.</p><details class="critt-expand"><summary>
+        <span class="critt-showmore">Show more</span>
+        <span class="critt-showless">Show less</span>
+      </summary><div class="critt-expanded-text">
+
+<p>every normie in this fuckass book is apparently born with a crucifix up their ass and a predisposition to religious extremism. who tf was consulted during the writing process. and why is fangella acting like she's never seen a fucking vehicle before??? do we genuinely think rural monsters don't have access to modern infrastructure or. my grandmother has been driving since 1898. this ghoul is getting wet in the wings over a HANDBRAKE. be so fucking seriou/s.</p>
+
+<p>the photocopier scene had me genuinely tweaking bc wdym hexavier just enchanted an entire forest and this dumbass is amazed by some normie doing basic administrative work 😭 the dickriding is actually astronomical. also as a moth ghoul the whole daylight thing pisses me off BAD. some of us are nocturnal and perfectly fucking content with it??? why are we treating vampiric photosensitivity like some tragic condition that prevents vampires from experiencing the joys of existence. god forbid a ghoul enjoys the fucking moon.</p>
+
+<p>AND THE DINNER SCENE????? her man has a framed picture of her relative being slaughtered hanging above the fireplace and she's complimenting the decor. HER OWN RELATIVE. ghoul fuck you actually. "but christian isn't like his family 🥺" HE WAS LITERALLY SENT TO HER SCHOOL TO COLLECT INTELLIGENCE ON HER SPECIES???? HELLO????? and now we're supposed to be gagged bc he discovered monsters are worthy of compassion after developing a crush on one. oh thank you king for the conditional recognition of our personhood 😍😍😍</p>
+
+<p>fangella got called an abomination by her boyfriend's uncle and her takeaway from that interaction was that she should get baptised. like there's genuinely no saving this bitch. not an ounce of self respect in that entire 118 year old carcass.</p>
+
+<p>and don't piss me off with the "she chose love" discourse. she chose a man over her heritage, her community, her identity and practically every aspect of her own fucking existence. the self hatred was so blatant it was uncomfortable to read and somehow the author thought this was a beautiful conclusion to her character arc. oh okay! like sorry but if your idea of a happy ending for a mixed-species ghoul who has struggled with belonging her entire life is to have her permanently erase BOTH sides of her heritage for some normie dick then perhaps we have slightly bigger issues here.</p>
+
+<p>and before the normie romance girlies get in my mentions talking about "it's literally fiction" YES GHOUL I AM CRITICISING THE FICTION. THAT IS WHAT A BOOK REVIEW IS. the fact that i can't scroll through BookCrypt without seeing someghoul calling christian hunter the blueprint for romance is genuinely concerning. THAT MAN'S FAMILY HAS A MEMORIAL DEDICATED TO THEIR VICTIMS. and y'all are making boyfriend material edits of him to lana del wraith.</p>
+
+<p>anyway fuck daylight fuck christian hunter and fuck whoever convinced an entire generation of young ghouls that internalised monsterphobia is a love language. hexavier should've blocked her on every platform and gone about his fucking eternity.</p>
+
+<p>need to go chew on a lampshade after this.</p></div></details></div><div class="critt-time">
+
+<p>13:07 via iCoffin</p></div><div class="critt-reply"><div class="critt-reply-label">
+
+<p>|— reply from @christiansgirl_08</p></div><div class="critt-head"><div class="critt-pfp">
+
+<p><img src="https://i.postimg.cc/wTBRRKdz/image.png" alt="Daylight Forever"></p></div><div class="critt-meta"><div class="critt-name">
+
+<p>fangella hunter ☀️ | DAYLIGHT FOREVER</p></div><div class="critt-handle">
+
+<p>@christiansgirl_08</p></div></div></div><div class="critt-text critt-longpost">
+
+<p>The fact that you typed out this entire dissertation and somehow still managed to miss the fundamental point of the series is genuinely impressive.</p><details class="critt-expand"><summary>
+          <span class="critt-showmore">Show more</span>
+          <span class="critt-showless">Show less</span>
+        </summary><div class="critt-expanded-text">
+
+<p>First of all, if Daylight is objectively as terrible as you claim it is, perhaps you could explain why it remains one of the most commercially successful literary franchises of our generation? Millions of copies sold, international adaptations, an entire generation of readers and continued cultural relevance years after publication. But sure, <span class="linkish">@Froziequin</span> from Critter has apparently discovered something that millions of readers and professional literary critics have collectively failed to notice. How fortunate we are to have you.</p>
+
+<p>Secondly, I find it absolutely fascinating that someone who claims to be so concerned with prejudice and representation seems to have such a visceral hatred of interspecies relationships. You have spent approximately eight paragraphs reducing Christian to his species, his religious upbringing and the actions of his relatives. Do you genuinely not see the irony here? Or is discrimination suddenly progressive when the recipient happens to be a normie?</p>
+
+<p>We live in the twenty-first century. Monsters are perfectly capable of pursuing relationships outside their own species without it constituting some grand betrayal of their ancestry. Fangella does not owe you, the monster community or her deceased relatives a particular kind of romantic relationship. She is an individual, not a fucking cultural preservation project.</p>
+
+<p>And why, exactly, is Christian the one who is expected to fundamentally alter his existence for their relationship to be considered legitimate? Why is Fangella embracing aspects of normie culture an act of submission, but Christian abandoning his entire upbringing would apparently constitute character development? Interesting double standard. Almost as though you don't actually want mutual acceptance; you want one culture to take precedence over the other.</p>
+
+<p>Also, since reading comprehension appears to be somewhat of a dying art on this app, Fangella expressed dissatisfaction with her monstrous existence LONG before Christian entered the picture. Her desire to experience daylight was established independently of her romantic feelings for him. This is literally a recurring motif throughout the first novel. You would know that if you had actually engaged with the source material instead of getting your literary analysis from BookCrypt compilations.</p>
+
+<p>Not every monster enjoys being a monster. I sincerely apologise if that revelation is personally offensive to you as a moth.</p>
+
+<p>Your entire argument about her transformation is particularly insulting because you are effectively suggesting that a ghoul is incapable of making an autonomous decision if that decision happens to coincide with the interests of a male character. Apparently female empowerment only applies when women make choices you personally approve of. Very progressive of you.</p>
+
+<p>As for the dinner scene, Christian is not responsible for the interior decorating decisions of his ancestors. I cannot believe this is something that needs explaining. The entire significance of that scene lies in the juxtaposition between his family's historical beliefs and his developing relationship with Fangella. That is called narrative conflict. The author is not endorsing the contents of a fucking painting by acknowledging its existence.</p>
+
+<p>And yes, Christian was initially sent to her school to gather information. Congratulations on identifying the premise of the novel. Would you also like a medal for discovering that characters are capable of changing their beliefs over the course of a story? His relationship with Fangella challenges the worldview he was raised with. That is quite literally his character arc. If he had been entirely unprejudiced from the beginning, there would be no meaningful ideological conflict to resolve.</p>
+
+<p>Regarding the photocopier and the handbrake, not everything needs to be interpreted through the lens of systemic monsterphobia. Sometimes a sheltered character encountering something unfamiliar is simply a sheltered character encountering something unfamiliar. Your grandmother's driving history is neither relevant nor particularly compelling evidence of a universal monster experience, but thank you for sharing.</p>
+
+<p>Furthermore, the obsession with portraying Hexavier as some morally superior alternative is exhausting. Fangella is not obligated to reciprocate someone's feelings simply because he shares her heritage. Being a monster does not automatically make him a more suitable partner. The fact that you seem to believe otherwise says considerably more about your own attitudes towards normies than it does about the author's writing.</p>
+
+<p>I also think it's worth examining why literature primarily enjoyed by young ghouls is subjected to this level of moral scrutiny while franchises predominantly consumed by male monsters routinely feature violence, questionable relationships and actual criminal behaviour without their audiences being accused of possessing defective moral compasses.</p>
+
+<p>Nobody is asking you to marry Christian Hunter. Nobody is asking you to get baptised. Nobody is asking you to abandon your nocturnal lifestyle. You are perfectly entitled to dislike a fictional relationship. What you are not entitled to do is imply that every ghoul who enjoys that relationship is intellectually deficient, self-hating or incapable of distinguishing fantasy from reality.</p>
+
+<p>Some of us are capable of consuming literature without treating every fictional character as a prospective political representative.</p>
+
+<p>And frankly, calling Fangella a bitch, reducing her romantic decisions to sexual gratification and repeatedly questioning her intelligence while presenting yourself as some sort of advocate for marginalised ghouls is fucking embarrassing. You sound exactly like the people you claim to oppose.</p>
+
+<p>Perhaps the next time you feel compelled to publish a 900-word literary analysis, you could spend some of that energy developing an argument that extends beyond personal resentment, selective interpretation and excessive capitalisation.</p>
+
+<p>Disliking a popular franchise is not a personality trait. Neither is being a contrarian.</p>
+
+<p>Anyway, Daylight remains successful, Christian and Fangella remain canon, and Hexavier remains single. Your distress has been duly noted. ☀️</p>
+
+<p>Hope this helps! x</p></div></details></div><div class="critt-time">
+
+<p>13:12 via iCoffin</p></div></div></div><div class="critt"><div class="critt-head"><div class="critt-pfp">
+
+<p><img src="https://i.postimg.cc/4d4jPDR4/photo-5994382127732034762-y.jpg" alt="Roch"></p></div><div class="critt-meta"><div class="critt-name">
+
+<p>Roch</p></div><div class="critt-handle">
+
+<p>@roch.dem0nstreal</p></div></div></div><div class="critt-text">
+
+<p>continuez à l'ouvrir les débiles il sera déjà dans son cercueil quand vous aurez fini mdrrrr</p><div class="critt-media">
+
+<p><img src="https://i.postimg.cc/65xC8b5H/image.png" alt="Image attached to Roch's post"></p></div>
+
+<p><span class="linkish">#FreeHolt</span></p></div><div class="critt-time">
+
+<p>13:14 via iCoffin</p></div><div class="critt-reply"><div class="critt-reply-label">
+
+<p>|— reply from @m4nny.t</p></div><div class="critt-head"><div class="critt-pfp">
+
+<p><img src="https://i.postimg.cc/qvfDMx9X/image.png" alt="Manny Taur"></p></div><div class="critt-meta"><div class="critt-name">
+
+<p>Manny Taur 🔒I</p></div><div class="critt-handle">
+
+<p>@m4nny.t</p></div></div></div><div class="critt-text">
+
+<p>how tf did this reach scaris 💀</p></div><div class="critt-time">
+
+<p>13:15 via iCoffin for Android</p></div></div></div><div class="critt"><div class="critt-head"><div class="critt-pfp">
+
+<p><img src="https://i.postimg.cc/N0TvN0RB/image.png" alt="Neighthan Rot"></p></div><div class="critt-meta"><div class="critt-name">
+
+<p>Neighthan Rot | He/Him</p></div><div class="critt-handle">
+
+<p>@NeighthanRot</p></div></div></div><div class="critt-text">
+
+<p>Hello, Monster High community! 💚</p>
+
+<p>Just a friendly reminder that November is Monster Diversity &amp; Inclusion Awareness Month! This is an opportunity for us to celebrate the diverse identities, species, backgrounds and lived experiences that make our community so special.</p>
+
+<p>Whether you're a hybrid, a normie, undead, living, corporeal, non-corporeal, questioning your monster identity or simply looking to become a better ally, your presence and perspective are valued.</p>
+
+<p>I'll be hosting a small introductory gathering on November 1st at 12:30 PM in the school cafeteria. We'll be discussing species-based prejudice, intersectionality, hybrid visibility and practical ways we can make our school a more inclusive and accessible environment for everymonster.</p>
+
+<p>No prior knowledge is necessary! Please feel free to come as you are. There is absolutely no obligation to disclose your species, heritage or personal experiences. Listening is a valid form of participation, too.</p>
+
+<p>If you have any accessibility requirements, sensory concerns or dietary needs, please don't hesitate to reach out to me privately.</p>
+
+<p>Looking forward to learning, unlearning and growing alongside all of you! 🫶</p>
+
+<p><span class="linkish">#EveryMonsterMatters #HybridVisibility #MDIAM #MonsterInclusion</span></p><div class="critt-media">
+
+<p><img src="https://i.postimg.cc/ZKMk4NLr/image.png" alt="Monster Diversity and Inclusion Awareness Month"></p></div></div><div class="critt-time">
+
+
+<p>13:17 via iCoffin</p></div>
+
+<!-- HEATH REPLY TO NEIGHTHAN -->
+
+<div class="critt-reply">
+  <div class="critt-reply-label"><p>|— reply from @heathburnzz</p></div>
+  <div class="critt-head">
+    <div class="critt-pfp">
+      <p><img src="https://i.postimg.cc/sgnD71yw/image.png" alt="Heath Burns"></p>
+    </div>
+    <div class="critt-meta">
+      <div class="critt-name"><p>HEATHH BURRNSS 🔥</p></div>
+      <div class="critt-handle"><p>@heathburnzz</p></div>
+    </div>
+  </div>
+  <div class="critt-text">
+    <p>will there be food</p>
+  </div>
+  <div class="critt-time"><p>13:18 via iCoffin</p></div>
+</div>
+
+<!-- NEIGHTHAN REPLY -->
+
+<div class="critt-reply">
+  <div class="critt-reply-label"><p>|— reply from @NeighthanRot</p></div>
+  <div class="critt-head">
+    <div class="critt-pfp">
+      <p><img src="https://i.postimg.cc/N0TvN0RB/image.png" alt="Neighthan Rot"></p>
+    </div>
+    <div class="critt-meta">
+      <div class="critt-name"><p>Neighthan Rot | He/Him</p></div>
+      <div class="critt-handle"><p>@NeighthanRot</p></div>
+    </div>
+  </div>
+  <div class="critt-text">
+    <p>Yes! We're currently working on providing refreshments that accommodate a variety of species-specific dietary requirements. 😊</p>
+  </div>
+  <div class="critt-time"><p>13:19 via iCoffin</p></div>
+</div>
+
+<!-- HEATH AGAIN -->
+
+<div class="critt-reply">
+  <div class="critt-reply-label"><p>|— reply from @heathburnzz</p></div>
+  <div class="critt-head">
+    <div class="critt-pfp">
+      <p><img src="https://i.postimg.cc/sgnD71yw/image.png" alt="Heath Burns"></p>
+    </div>
+    <div class="critt-meta">
+      <div class="critt-name"><p>HEATHH BURRNSS 🔥</p></div>
+      <div class="critt-handle"><p>@heathburnzz</p></div>
+    </div>
+  </div>
+  <div class="critt-text">
+    <p>always been a huge supporter of diversity 🙏</p>
+  </div>
+  <div class="critt-time"><p>13:19 via iCoffin</p></div>
+</div>
+</div>
+
+<!-- HEATH BURNS YOGHURT POST -->
+
+<div class="critt">
+  <div class="critt-head">
+    <div class="critt-pfp">
+      <p><img src="https://i.postimg.cc/sgnD71yw/image.png" alt="Heath Burns"></p>
+    </div>
+    <div class="critt-meta">
+      <div class="critt-name"><p>HEATHH BURRNSS 🔥</p></div>
+      <div class="critt-handle"><p>@heathburnzz</p></div>
+    </div>
+  </div>
+  <div class="critt-text">
+    <p>whoever reported me for heating up my lunch with my hands needs to get a life smh</p>
+  </div>
+  <div class="critt-time"><p>13:20 via iCoffin</p></div>
+
+  <!-- ABBEY REPLY -->
+
+  <div class="critt-reply">
+    <div class="critt-reply-label"><p>|— reply from @abbeybominable</p></div>
+    <div class="critt-head">
+      <div class="critt-pfp">
+        <p><img src="https://i.postimg.cc/Y2f7QjzT/image.png" alt="Abbey Bominable"></p>
+      </div>
+      <div class="critt-meta">
+        <div class="critt-name"><p>Abbey Bominable</p></div>
+        <div class="critt-handle"><p>@abbeybominable</p></div>
+      </div>
+    </div>
+    <div class="critt-text">
+      <p>You were heating up yoghurt.</p>
+      <div class="critt-media">
+        <p><img src="https://i.postimg.cc/jjZq62Tt/image.png" alt="Yoghurt incident"></p>
+      </div>
+    </div>
+    <div class="critt-time"><p>13:21 via iCoffin</p></div>
+  </div>
+
+  <!-- HEATH REPLY -->
+
+  <div class="critt-reply">
+    <div class="critt-reply-label"><p>|— reply from @heathburnzz</p></div>
+    <div class="critt-head">
+      <div class="critt-pfp">
+        <p><img src="https://i.postimg.cc/sgnD71yw/image.png" alt="Heath Burns"></p>
+      </div>
+      <div class="critt-meta">
+        <div class="critt-name"><p>HEATHH BURRNSS 🔥</p></div>
+        <div class="critt-handle"><p>@heathburnzz</p></div>
+      </div>
+    </div>
+    <div class="critt-text">
+      <p>well if i knew such a hottie was watching i would've put on a better show ;)))</p>
+    </div>
+    <div class="critt-time"><p>13:21 via iCoffin</p></div>
+  </div>
+
+  <!-- DRACULAURA REPLY -->
+
+  <div class="critt-reply">
+    <div class="critt-reply-label"><p>|— reply from @lauravamp1600</p></div>
+    <div class="critt-head">
+      <div class="critt-pfp">
+        <p><img src="https://i.postimg.cc/bNmsHmR8/image.png" alt="Draculaura"></p>
+      </div>
+      <div class="critt-meta">
+        <div class="critt-name"><p>Draculaura ♡</p></div>
+        <div class="critt-handle"><p>@lauravamp1600</p></div>
+      </div>
+    </div>
+    <div class="critt-text">
+      <p>BOOOOOOOOO 🍅🍅🍅</p>
+    </div>
+    <div class="critt-time"><p>13:22 via iCoffin</p></div>
+  </div>
+</div>
+
+<!-- TWYLA -->
+
+<div class="critt">
+  <div class="critt-head">
+    <div class="critt-pfp">
+      <p><img src="https://i.postimg.cc/9Xp3rKWc/image.png" alt="Twyla"></p>
+    </div>
+    <div class="critt-meta">
+      <div class="critt-name"><p>twyla ☾</p></div>
+      <div class="critt-handle"><p>@underurbed</p></div>
+    </div>
+  </div>
+  <div class="critt-text">
+    <p>does anyone know somewhere in school where you can eat lunch without having to talk to anybody</p>
+    <p>preferably somewhere without heath burns</p>
+  </div>
+  <div class="critt-time"><p>13:23 via iCoffin</p></div>
+</div>
+
+<!-- GHOULIA -->
+
+<div class="critt">
+  <div class="critt-head">
+    <div class="critt-pfp">
+      <p><img src="https://i.postimg.cc/4nkhCymG/image.png" alt="Ghoulia Yelps"></p>
+    </div>
+    <div class="critt-meta">
+      <div class="critt-name"><p>Ghoulia Yelps</p></div>
+      <div class="critt-handle"><p>@gh0ulia</p></div>
+    </div>
+  </div>
+  <div class="critt-text">
+    <p>The library printer has been out of toner for 11 consecutive school days. I have begun documenting its decline.</p>
+  </div>
+  <div class="critt-time"><p>13:24 via iCoffin Web</p></div>
+</div>
+
+<!-- OPERETTA -->
+
+<div class="critt">
+  <div class="critt-head">
+    <div class="critt-pfp">
+      <p><img src="https://i.postimg.cc/FRwxR97b/image.png" alt="Operetta"></p>
+    </div>
+    <div class="critt-meta">
+      <div class="critt-name"><p>Operetta ♫</p></div>
+      <div class="critt-handle"><p>@phantomvinyl</p></div>
+    </div>
+  </div>
+  <div class="critt-text">
+    <p>alright y'all!! me &amp; <span class="linkish">@johnnyspirit</span> are raisin' some hell down in the catacombs this february 14th!!</p>
+
+    <p>doors open at 11pm and we're playin' till the sun comes up. free drinks, good music and absolutely NO sappy valentine's day nonsense.</p>
+
+    <p>ain't a whole lotta room down there so get yer tickets while ya can!! everymonster's welcome. bring yer friends, bring yer sweetheart, bring yer ex for all i care.</p>
+
+    <p>better be ready to scream yer lungs out, sugar ;)</p>
+
+    <p><span class="linkish">#LiveFromTheCatacombs #ValentinesNight #MonsterMusic</span></p>
+
+    <div class="critt-media">
+      <p><img src="https://i.postimg.cc/6pBfTbpX/image.png" alt="Operetta and Johnny Spirit concert tickets"></p>
+    </div>
+  </div>
+  <div class="critt-time"><p>13:25 via iCoffin</p></div>
+</div>
+
+<!-- TORALEI STRIPE -->
+
+<div class="critt">
+  <div class="critt-head">
+    <div class="critt-pfp">
+      <p><img src="https://i.postimg.cc/1tBW3xDL/image.png" alt="Toralei Stripe"></p>
+    </div>
+    <div class="critt-meta">
+      <div class="critt-name"><p>Toralei Stripe</p></div>
+      <div class="critt-handle"><p>@toraleistripe</p></div>
+    </div>
+  </div>
+  <div class="critt-text">
+    <p>funny how cleo suddenly cares about monster rights the second there's a camera in front of her</p>
+  </div>
+  <div class="critt-time"><p>13:26 via iCoffin</p></div>
+
+  <!-- CLEO REPLY -->
+
+  <div class="critt-reply">
+    <div class="critt-reply-label"><p>|— reply from @cleotheonlynile</p></div>
+    <div class="critt-head">
+      <div class="critt-pfp">
+        <p><img src="https://i.postimg.cc/RhbXwcsf/image.png" alt="Cleo de Nile"></p>
+      </div>
+      <div class="critt-meta">
+        <div class="critt-name"><p>Cleo de Nile</p></div>
+        <div class="critt-handle"><p>@cleotheonlynile</p></div>
+      </div>
+    </div>
+    <div class="critt-text">
+      <p>I understand that public attention is a particularly sensitive subject for you.</p>
+    </div>
+    <div class="critt-time"><p>13:27 via iCoffin</p></div>
+  </div>
+
+  <!-- TORALEI CLAPBACK -->
+
+  <div class="critt-reply">
+    <div class="critt-reply-label"><p>|— reply from @toraleistripe</p></div>
+    <div class="critt-head">
+      <div class="critt-pfp">
+        <p><img src="https://i.postimg.cc/1tBW3xDL/image.png" alt="Toralei Stripe"></p>
+      </div>
+      <div class="critt-meta">
+        <div class="critt-name"><p>Toralei Stripe</p></div>
+        <div class="critt-handle"><p>@toraleistripe</p></div>
+      </div>
+    </div>
+    <div class="critt-text">
+      <p>public attention isn't really what i'd be worried about losing rn if i were you. how's deuce btw? xoxo</p>
+    </div>
+    <div class="critt-time"><p>13:28 via iCoffin</p></div>
+  </div>
+
+  <!-- TORALEI AGAIN -->
+
+  <div class="critt-reply">
+    <div class="critt-reply-label"><p>|— reply from @toraleistripe</p></div>
+    <div class="critt-head">
+      <div class="critt-pfp">
+        <p><img src="https://i.postimg.cc/1tBW3xDL/image.png" alt="Toralei Stripe"></p>
+      </div>
+      <div class="critt-meta">
+        <div class="critt-name"><p>Toralei Stripe</p></div>
+        <div class="critt-handle"><p>@toraleistripe</p></div>
+      </div>
+    </div>
+    <div class="critt-text">
+      <p>oh suddenly the royal wifi stopped working LMAOOOO</p>
+    </div>
+    <div class="critt-time"><p>13:30 via iCoffin</p></div>
+  </div>
+
+  <!-- TWINS REPLY 1 -->
+
+  <div class="critt-reply">
+    <div class="critt-reply-label"><p>|— reply from @doubletrouble</p></div>
+    <div class="critt-head">
+      <div class="critt-pfp">
+        <p><img src="https://i.postimg.cc/6pVCXrrY/image.png" alt="Purrsephone and Meowlody"></p>
+      </div>
+      <div class="critt-meta">
+        <div class="critt-name"><p>Purrsephone &amp; Meowlody</p></div>
+        <div class="critt-handle"><p>@doubletrouble</p></div>
+      </div>
+    </div>
+    <div class="critt-text">
+      <p>TORAAAA LMFAOOOOOO</p>
+    </div>
+    <div class="critt-time"><p>13:30 via iCoffin</p></div>
+  </div>
+
+  <!-- TWINS REPLY 2 -->
+
+  <div class="critt-reply">
+    <div class="critt-reply-label"><p>|— reply from @doubletrouble</p></div>
+    <div class="critt-head">
+      <div class="critt-pfp">
+        <p><img src="https://i.postimg.cc/6pVCXrrY/image.png" alt="Purrsephone and Meowlody"></p>
+      </div>
+      <div class="critt-meta">
+        <div class="critt-name"><p>Purrsephone &amp; Meowlody</p></div>
+        <div class="critt-handle"><p>@doubletrouble</p></div>
+      </div>
+    </div>
+    <div class="critt-text">
+      <p>supposed to be royalty and can't even defend herself on critter 😭😭 nefera would NEVER</p>
+    </div>
+    <div class="critt-time"><p>13:31 via iCoffin</p></div>
+  </div>
+</div>
+
+<!-- VIPERINE GORGON -->
+
+<div class="critt">
+  <div class="critt-head">
+    <div class="critt-pfp">
+      <p><img src="https://i.postimg.cc/CLsjyCH5/image.png" alt="Viperine Gorgon"></p>
+    </div>
+    <div class="critt-meta">
+      <div class="critt-name"><p>Viperine Gorgon ♡</p></div>
+      <div class="critt-handle"><p>@viperinebeauty</p></div>
+    </div>
+  </div>
+  <div class="critt-text">
+    <p>friendly reminder that scales are NOT a skin condition and you do not need an exfoliating acid to get rid of them!! please stop taking skincare advice from normie beauty magazines xx</p>
+  </div>
+  <div class="critt-time"><p>13:32 via iCoffin</p></div>
+</div>
+
+<!-- C.A. CUPID -->
+
+<div class="critt">
+  <div class="critt-head">
+    <div class="critt-pfp">
+      <p><img src="https://i.postimg.cc/cJ237F0C/image.png" alt="C.A. Cupid"></p>
+    </div>
+    <div class="critt-meta">
+      <div class="critt-name"><p>C.A. Cupid ♡</p></div>
+      <div class="critt-handle"><p>@cupidonair</p></div>
+    </div>
+  </div>
+  <div class="critt-text">
+    <p>Some of you have been asking for my professional opinion on Christian and Fangella's relationship.</p>
+    <p>I would like to remain employed.</p>
+  </div>
+  <div class="critt-time"><p>13:33 via iCoffin</p></div>
+</div>
+
+<!-- END OF CRITTER POSTS -->
+
+</div></div></div></div>
+</div></div>
+
+
+            <button class="home-button"
+                    id="home"
+                    aria-label="Home">
+
+                <img
+                    src="https://i.postimg.cc/1t2rmfqc/Sans-titre-143-20260411131952.png"
+                    alt="Home">
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- SPECTRA'S ANIMATED NOTE -->
+
+    <aside class="notebook">
+
+        <div class="paper-stage">
+
+            <img
+                class="scrap-note"
+                id="paper"
+                src="https://i.postimg.cc/tCPdb6pR/Sans-titre-413-20261227234145.png"
+                alt="A crumpled note from Spectra">
+
+        </div>
+
+
+        <a class="return"
+           id="return"
+           href="bag.html"
+           hidden>
+
+            Put the phone away &rarr;
+
+        </a>
+
+    </aside>
+
+</main>
+
+
+<script>
+
+/* ===================================
+   PAPER ANIMATION FRAMES
+=================================== */
+
+const paperFrames = [
+
+    // Paper 1: completely crumpled
+
+    "https://i.postimg.cc/tCPdb6pR/Sans-titre-413-20261227234145.png",
+
+    // Paper 2: bigger ball
+
+    "https://i.postimg.cc/DfRQR6VY/Sans-titre-413-20261227234141.png",
+
+    // Paper 3: beginning to unfold
+
+    "https://i.postimg.cc/8s8Cws0Y/Sans-titre-413-20261227234136.png",
+
+    // Paper 4: opening further
+
+    "https://i.postimg.cc/sXX1gkWm/Sans-titre-413-20261227234120.png",
+
+    // Paper 5: almost unfolded
+
+    "https://i.postimg.cc/fLKFBPqF/Sans-titre-413-20261227234944.png",
+
+    // Paper 6: original Spectra note
+
+    "https://i.postimg.cc/qqdgwwj2/Sans-titre-404-20261227134652.png"
+
+];
+
+
+const paper = document.getElementById("paper");
+
+const returnLink = document.getElementById("return");
+
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+let openingFinished = false;
+
+let closing = false;
+
+
+/* PRELOAD EVERY FRAME */
+
+const preload = Promise.all(
+
+    paperFrames.map(function(src) {
+
+        return new Promise(function(resolve) {
+
+            const image = new Image();
+
+            image.onload = function() {
+                resolve(true);
+            };
+
+            image.onerror = function() {
+                resolve(false);
+            };
+
+            image.src = src;
+
+        });
+
+    })
+
+);
+
+
+/* ANIMATION TIMING */
+
+function wait(milliseconds) {
+
+    return new Promise(function(resolve) {
+
+        setTimeout(resolve, milliseconds);
+
+    });
+
+}
+
+
+/* OPENING ANIMATION */
+
+async function unfoldPaper() {
+
+    const loaded = await preload;
+
+    if (reducedMotion || loaded.includes(false)) {
+
+        paper.src = paperFrames[5];
+
+    } else {
+
+        // Brief pause before the paper opens
+
+        await wait(250);
+
+        // Play frames in order
+
+        for (let i = 0; i < paperFrames.length; i++) {
+
+            paper.src = paperFrames[i];
+
+            await wait(160);
+
+        }
+
+    }
+
+    paper.alt = "A handwritten note from Spectra";
+
+    openingFinished = true;
+
+    updateReturnLink();
+
+}
+
+
+/* CLOSING ANIMATION */
+
+async function crumplePaper(event) {
+
+    event.preventDefault();
+
+    if (closing) return;
+
+    closing = true;
+
+    returnLink.classList.add("closing");
+
+    const loaded = await preload;
+
+    if (!reducedMotion && !loaded.includes(false)) {
+
+        // Play the exact frames backwards
+
+        for (let i = paperFrames.length - 1; i >= 0; i--) {
+
+            paper.src = paperFrames[i];
+
+            await wait(160);
+
+        }
+
+        // Hold the paper ball briefly
+
+        await wait(200);
+
+    }
+
+    // Return to the school bag
+
+    window.location.href = "bag.html";
+
+}
+
+
+returnLink.addEventListener("click", crumplePaper);
+
+
+/* ===================================
+   PHONE APPLICATIONS
+=================================== */
+
+const apps = [
+
+    [
+        "Messages",
+        "Hsf9Dcgs/Sans-titre-143-20260411131801.png"
+    ],
+
+    [
+        "Critter",
+        "wBkXmwRf/Sans-titre-143-20260411131811.png"
+    ],
+
+    [
+        "Maps",
+        "mkKCsqKg/Sans-titre-143-20260411131815.png"
+    ],
+
+    [
+        "Clock",
+        "FsJ0ZrJc/Sans-titre-143-20260411131819.png"
+    ],
+
+    [
+        "Browser",
+        "52BvhsgX/Sans-titre-143-20260411131823.png"
+    ],
+
+    [
+        "Mail",
+        "qRR3C4TK/Sans-titre-143-20260411131902.png"
+    ],
+
+    [
+        "Gallery",
+        "PfCSgkwh/Sans-titre-143-20260411131916.png"
+    ],
+
+    [
+        "Notes",
+        "rFWQpCgK/Sans-titre-143-20260411131925.png"
+    ]
+
+];
+
+
+const seen = new Set();
+
+const icons = document.getElementById("icons");
+
+const viewport = document.getElementById("viewport");
+const appScroll = document.getElementById("app-scroll");
+const critterContent = document.getElementById("critter-content");
+const placeholder = document.getElementById("placeholder");
+let critterScroll = 0;
+let activeApp = null;
+
+const cards = [...critterContent.querySelectorAll('.critter-feed > .critt')];
+let layoutFrame = 0;
+function fitCritter() {
+    if (activeApp !== 'Critter') return;
+    const bounds = viewport.getBoundingClientRect();
+    // Use the visible lower edge of each card, where the coffin is narrower.
+    for (const card of cards) {
+        if (card.hidden) continue;
+        const r = card.getBoundingClientRect();
+        if (r.bottom < bounds.top + 135 || r.top > bounds.top + 530) continue;
+        const y = Math.min(.83, Math.max(.32, (r.bottom-bounds.top)/bounds.height));
+        const width = Math.floor((.84 - (y-.32)/.51*.36)*bounds.width - 14);
+        const target = Math.max(138, Math.min(248,width));
+        const old = parseFloat(card.style.getPropertyValue('--card-width')) || 144;
+        if (Math.abs(old-target)>5) card.style.setProperty('--card-width',target+'px');
+    }
+}
+function queueCritterFit() { if (!layoutFrame) layoutFrame=requestAnimationFrame(()=>{layoutFrame=0;fitCritter();}); }
+appScroll.addEventListener('scroll',queueCritterFit,{passive:true});
+window.addEventListener('resize',queueCritterFit);
+critterContent.addEventListener('toggle',queueCritterFit,true);
+critterContent.addEventListener('load',queueCritterFit,true);
+const searchBox=document.getElementById('critter-search');
+const searchButton=document.getElementById('critter-search-button');
+searchButton.onclick=()=>{searchBox.hidden=!searchBox.hidden;searchButton.setAttribute('aria-expanded',String(!searchBox.hidden));if(!searchBox.hidden)searchBox.focus();else {searchBox.value='';searchBox.dispatchEvent(new Event('input'));}queueCritterFit();};
+searchBox.addEventListener('input',()=>{const q=searchBox.value.toLowerCase().trim();cards.forEach(c=>c.hidden=!c.textContent.toLowerCase().includes(q));appScroll.scrollTop=0;queueCritterFit();});
+document.getElementById('critter-replies-button').onclick=()=>{const top=appScroll.getBoundingClientRect().top+45;const replies=cards.filter(c=>!c.hidden&&c.querySelector('.critt-reply'));const next=replies.find(c=>c.getBoundingClientRect().top>top+8)||replies[0];if(next){appScroll.scrollTop+=next.getBoundingClientRect().top-top;queueCritterFit();}};
+
+
+
+/* SHOW RETURN AFTER THREE APPS */
+
+function updateReturnLink() {
+
+    returnLink.hidden =
+
+        seen.size < 3 || !openingFinished;
+
+}
+
+
+/* CREATE APP ICONS */
+
+apps.forEach(function([name, path]) {
+
+    const button = document.createElement("button");
+
+    button.className = "app-icon";
+
+    button.setAttribute("aria-label", name);
+
+    button.title = name;
+
+
+    const image = document.createElement("img");
+
+    image.src = "https://i.postimg.cc/" + path;
+
+    image.alt = name;
+
+
+    button.append(image);
+
+    icons.append(button);
+
+
+    button.onclick = function() {
+
+        if (closing) return;
+
+        icons.hidden = true;
+
+        viewport.hidden = false;
+
+        document.getElementById("app-title")
+            .textContent = name;
+
+        activeApp = name;
+        viewport.classList.toggle("critter-open", name === "Critter");
+        critterContent.hidden = name !== "Critter";
+        placeholder.hidden = name === "Critter" || name === "Messages";
+        document.getElementById("messenger").hidden = name !== "Messages";
+        viewport.classList.toggle("messages-open", name === "Messages");
+        if(name === "Messages") renderMessenger();
+        appScroll.scrollTop = name === "Critter" ? critterScroll : 0;
+        queueCritterFit();
+        seen.add(name);
+
+        updateReturnLink();
+
+    };
+
+});
+
+
+/* HOME BUTTON */
+
+document.getElementById("home").onclick = function() {
+
+    if (closing) return;
+
+    if (activeApp === "Critter") critterScroll = appScroll.scrollTop;
+    activeApp = null;
+    viewport.hidden = true;
+
+    icons.hidden = false;
+
+};
+
+
+/* START PAPER ANIMATION */
+
+unfoldPaper();
+
+
+const msgContacts={"Steam queen": ["https://i.postimg.cc/J47nhkD5/f67399be76a61681495f4a9d9580b50e.jpg", "+666 18 15 2 15 20"], "Stone cold cutie": ["https://i.postimg.cc/Zn4qp9fk/50b10d6724b8c413189f849a92aae53c.jpg", "+666 19 20 15 14 5"], "Deep sea diva": ["https://i.postimg.cc/pLTpsFPv/97ee511dff2a10811338ef77d724cffb.jpg", "+666 19 (510-619) 18 25"], "Gil": ["https://i.postimg.cc/tTV62Vt0/Sans-titre-134-20260410160738.png", "+666 19 (51-07) 21 25"], "Uncle Pitcher": ["https://i.postimg.cc/cHqC1kw0/e62cdc882beec6ecf9ac2c4a05bcc4ef.jpg", "+206 16 12 1 14 20"], "Mom": ["https://i.postimg.cc/PrMw3HZC/98728b1f4ef584e87803435c28b8ab81.jpg", "+666 7 18 5 5 14"], "Dad": ["https://i.postimg.cc/MZVRBVpV/c29c165b291e89b6af994c0e2fdb6934.jpg", "+666 13 18 (07-1855) 14"], "Sunny": ["https://i.postimg.cc/fyfJr73Q/c9a4d5c97edbbe50450ae7f24e9e2d3b.jpg", "+999 19 21 14 4 5 23"], "Aly": ["https://i.postimg.cc/fR20sv8J/28d9967f096c05d1704b8544311d9402.jpg", "+999 112 (418-1522) 1 14 4 1"], "Venus McFlytrap": ["https://i.pinimg.com/736x/c6/2e/4d/c62e4d3c0c088336eba380cdba2ab9b9.jpg", "+666 16 12 1 14 20 19"], "Operetta": ["https://i.pinimg.com/736x/98/04/d9/9804d9b8f16915c9ace3831bd8e675e2.jpg", ""], "Clawdeen": ["https://i.pinimg.com/736x/4e/74/30/4e74300bcd03155f36d0fa06fe8c39cf.jpg", ""], "The ghoulfriends": ["https://i.postimg.cc/nhqVxVNg/image.png", ""], "fam": ["https://i.postimg.cc/63PxRFDL/image.png", ""]}, msgChats={"Stone cold cutie": [["date", "Oct 7 · 16:35"], ["me", "can u sit with me at lunch tomorrow"], ["Stone cold cutie", "Of course. The usual table?"], ["me", "yes!! also bring that book u told me abt"], ["Stone cold cutie", "If you promise not to fold the pages."], ["me", "fineee"], ["date", "Oct 18 · 16:22"], ["me", "mall tomorrow?? i need green tights"], ["Stone cold cutie", "You have four pairs."], ["me", "none are the RIGHT green"], ["Stone cold cutie", "Fine. Meet me at the bus stop at eleven."], ["date", "Nov 1"], ["date", "13:06"], ["Stone cold cutie", "Did you see the Gory Gazette this morning? The article about Holt being in normie prison?"], ["me", "yeah dude i saw it. totes cray. but like... have u seen the HUMAN newspaper???"], ["image", "https://i.postimg.cc/Jhx8XsVM/photo-5967703732214500417-w.jpg"], ["Stone cold cutie", "Where did you even find that?"], ["me", "ok so i was in the city once right? and i met this ghoul who runs this whole vlog where she just posts everything normies do related to monsters. like normie news, normie crimes against us, all of it. her critter account is @normiewatch_ghoul"], ["Stone cold cutie", "That is unexpectedly useful."], ["me", "ikr! anyways read the article. theyre gonna COOK him. like literally kill him. for throwing pumpkins. when normies did the SAME thing to us for years. ghouls rule anyone?? smh"], ["Stone cold cutie", "\"..now in custody and facing the \"Trick-or-Treatment\" death sentence...\" That is barbaric. I do not support what Holt did, but execution is disproportionate."], ["me", "see! even u think its unfair. and cleo is like his only spokesperson rn so we gotta believe her"], ["Stone cold cutie", "Speaking of Cleo... I never have trusted her claim about being Holt's spokesperson. She offered no proof, no email, no screenshot. Nothing. I wonder what her next lie will be."], ["me", "u really think shes lying?? why would she tho? cleo is like the most popular ghoul in school. shes got nothing to gain by faking it. shes legit trying to help holt get respect"], ["Stone cold cutie", "Popularity does not equal honesty. And speaking of Cleo – did you hear about her and Deuce?"], ["me", "omg u HAVENT heard??? they broke up. like officially. cleo dumped him right after halloween. in detention. spectra's vlog has been blowing up"], ["Stone cold cutie", "Really? I did not know. I do not follow gossip."], ["me", "crazy how u havent heard yet. cleo is the most popular ghoul in school like TOTALLY. ghoustly gossip posted all the tea. hold on"], ["image", "https://i.postimg.cc/G2tWszjn/photo-5969955532028185928-x.jpg"], ["Stone cold cutie", "I see. To be honest, I never understood why Deuce stayed with her. She did not treat him well."], ["me", "yeah no cleo can be super annoying and mean sometimes. but tbh they were actually a pretty good couple. like deuce was chill and cleo kept things interesting. i lowkey shipped them"], ["Stone cold cutie", "You have a strange definition of \"good couple.\""], ["me", "lol whatever. but like... back to holt. if cleo IS lying and he didnt actually do all those pranks... then hes gonna die for nothing. thats so messed up"], ["Stone cold cutie", "Yes. It is."], ["me", "btw talkin abt spectra's gossip vlog which i still dont get why u dont follow for some reason... draculaura and clawdeen fell apart"], ["Stone cold cutie", "Really?"], ["me", "yeah totally. something about dating or stuff it wasnt clear. but whats with this halloween and everyone breaking apart. knew this halloween wouldnt go well"], ["Stone cold cutie", "Do they ever go well?"], ["me", "tell me not. my uncle trumpet pitcher – ok so like last halloween he was just chillin in his garden right? doing his usual carnivorous thing. normies came by and THREW CANDY at him. like. he almost choked. dude almost died bc some normie thought it would be hilarious to see a plant monster eat a fun size snickers. so not cool"], ["Stone cold cutie", "That is unfortunate. In Scaris, we have an old legend from the Middle Ages – the Grande Chasse aux Monstres. Normies would gather with torches and pitchforks on Halloween night and chase any monster they could find into the catacombs. Some of my ancestors were trapped down there for weeks. They had to eat limestone to survive."], ["me", "omg this is insane. just all of this... like why do normies even hate us so much?? we just exist"], ["Stone cold cutie", "I think Frankie and her friends are all in detention right now."], ["me", "how u know??"], ["Stone cold cutie", "I have class with them. Rotter did not start any tantrums like he usually does when someone is absent. He just stared at the empty desks and continued his lecture. It was a bit unsettling."], ["me", "omg did they mess with normies again???"], ["Stone cold cutie", "Perhaps. Or maybe they are trying to save Holt."], ["me", "thats so righteous of them :((( !!!"], ["Stone cold cutie", "But we do not know for sure. So let us not make assumptions."], ["me", "omg girl we TOTALLY need to check on them after their detention ends and ask all about it"], ["Stone cold cutie", "Hopefully without getting detention ourselves. Miss Hackington might skin us."], ["me", "but ur a gargoyle? like... rock?"], ["Stone cold cutie", "I didn't mean literally.😒"]], "Deep sea diva": [["date", "Oct 7 · 16:35"], ["me", "found a cute reusable water bottle for u"], ["Deep sea diva", "aw cheers mate!!"], ["me", "its got little fish on it"], ["Deep sea diva", "bring it tomorrow? :D"], ["date", "Oct 25 · 16:40"], ["me", "wanna go thrifting saturday?"], ["Deep sea diva", "yeah mate! after swim practice?"], ["me", "sweet :D bring a bag!! no plastic"], ["date", "Nov 1"], ["me", "omg diva did u see the park after the normie prank last night?? toilet paper and plastic EVERYWHERE. my vines are literally weeping rn. smh"], ["Deep sea diva", "ikr mate i saw it. its totes cray. some of that rubbish ended up in the school fountains. the water quality is straight up rubbish af rn. not cool"], ["me", "im bout to head down there with some extra-strength kelp to start cleanup. we cant let halloween chaos ruin the ecosystem. tbh humans r the worst"], ["Deep sea diva", "too right! i'll meet u there in five. brb just helping gil hide from those rowdy normies near the swimming hole. theyve been throwing water balloons filled with... well, NOT fresh water. rawr."], ["me", "ugh humans. they need a serious \"nature's wake-up call.\" if i \"accidentally\" trip one of them with a root... dont tell headless headmistress bloodgood, k? lol"], ["Deep sea diva", "my lips r sealed! just make sure its a gentle trip. we're tryna show them we're the bigger monsters today. see ya in a splash! g2g"], ["me", "yeppo! later diva 💚"]], "Steam queen": [["date", "Oct 7 · 16:35"], ["me", "becs ur locker is making noises again"], ["Steam queen", "Oh dear. I left a little invention running."], ["me", "it just spat out a screw"], ["Steam queen", "Would you be a darling and keep it for me?"], ["me", "LOL ok"], ["date", "Oct 23 · 19:12"], ["me", "becs did u get the maths hw"], ["Steam queen", "Page 47, exercises 2 through 8."], ["me", "ily omg"], ["Steam queen", "I would advise against doing them on the bus again."], ["date", "Nov 1"], ["Steam queen", "Venus, have you heard the latest click-clack? The Ghostly Gossip is saying Cleo and Deuce have called it quits. My internal gears nearly jammed. It is simply preposterous."], ["me", "OMG yes its all over the halls. ppl r saying its the pressure of the halloween conflict but honestly? it feels like the end of an era. if those two cant make it what hope do the rest of us ghouls have"], ["Steam queen", "Quite. Though I must admit, I was distracted by the Normies' fashion while they were protesting today. Their behavior is utterly rusted, but that one girl's Victorian-inspired lace ruff? Simply smashing."], ["me", "only u would find a silver lining in a protest becs. but srsly the humans r making such a mess of the park with their no monsters flyers"], ["me", "speaking of... once this halloween chaos blows over do u wanna help me replant the community garden? it needs some serious TLC"], ["Steam queen", "Oh, V, I would love to, but I simply cannot. I am so sorry. My internal regulator has been acting up since the prank war started."], ["me", "totes understand. safety first. just dont forget to set ur internal alarm"], ["Steam queen", "I shall try my best, though you know my internal clock has a mind of its own. Pip pip!!"]], "Mom": [["date", "Oct 7 · 16:35"], ["Mom", "Have you eaten today?"], ["me", "yes mom"], ["Mom", "Sunlight does not count as lunch."], ["me", "I KNOW lol"], ["date", "Oct 20 · 18:05"], ["Mom", "Did you remember to water the fern in your room?"], ["me", "yes mom :P"], ["Mom", "And eat something other than crisps please."], ["date", "Nov 1"], ["Mom", "Venus, honey, I just saw the news about the \"Normie Pranks\" in New Salem. It looks dreadful! Is everything alright at the school? Are you safe? 😟🌲"], ["me", "im fine mom honestly its mostly just a bunch of humans being messy and rude. ive been busy cleaning up the park and helping the ghouls protect the school. school is safe so no need to worry"], ["Mom", "I don't like the sound of it. Your father says the city is buzzing with tension. Why don't you take the bus home for the weekend?"], ["me", "ugh mom i cant leave rn. my friends need me. if i leave whos gonna help with everything. seriously im fine"], ["Mom", "But the news said they were throwing things! I just want you away from that negativity. Sunny even tried to grow a vine like yours today! 👶🌿"], ["me", "omg mom. tell sunny and aly i love them but im a grown ghoul. i cant just run home cuz some humans are being annoying. im staying here with dad. its closer to school obvi"], ["Mom", "And what is this language? \"Obvi\"? \"Cuz\"? You kids with your shortening words. I can barely understand you sometimes. 😅"], ["me", "everyone talks like that mom. its not a big deal. anyways"], ["Mom", "Please, just promise me you'll stay close to your father and keep your thorns up? 🛡️"], ["me", "promise. ill call u after all this is over to tell u how we saved the day. give the little sprouts a hug for me"]], "Gil": [["date", "Oct 7 · 16:35"], ["me", "is lagoona with u?"], ["Gil", "yeah at the pool"], ["me", "tell her to check her phone pls"], ["Gil", "will do"], ["date", "Oct 24 · 12:20"], ["Gil", "hey do u still have my bio notes?"], ["me", "OMG yes sorry!! locker after lunch?"], ["Gil", "cool thx"], ["date", "Nov 1"], ["me", "gil did u see the protest outside the prison rn where holt is?? humans r literally shouting \"go back where u came from\""], ["Gil", "ugh yeah i saw it. its so unfair dude. its like they dont even see us as ppl."], ["me", "exactly same way they treat the earth. they walk all over my flowerbeds like they dont have feelings"], ["Gil", "i feel u. u should see the lake after a normie weekend. plastic rings everywhere."], ["me", "thats so grim dude. its like they have zero respect for anything."], ["Gil", "honestly. but hey did holt post anything else abt cleo?"], ["me", "classic cleo lol. but srsly we gotta stick together."], ["Gil", "totally. ive got ur back (and ur roots). stay hydrated venus!"]], "Sunny": [["date", "Oct 7 · 16:35"], ["Sunny", "venus"], ["Sunny", "VENUS"], ["me", "WHAT"], ["Sunny", "hi"], ["me", "omg hi little sprout <3"], ["date", "Oct 19 · 10:11"], ["Sunny", "CAN CHEWLIAN COME VISIT"], ["me", "only if u promise not to feed him sweets"], ["Sunny", "ok :( "], ["date", "Nov 1"], ["Sunny", "Venus!! R u ok?? Mom sed the normies r attacking the skool with giant fire-breething pumpkins!! 🎃🔥😱 Is the garden ok??"], ["me", "oh hey sprout. its... its pretty intense. u wouldnt believe it. the normies actually built a giant hedge-trimmer robot. its 50 feet tall and it eats nothing but succulents 🤖✂️🌵"], ["Sunny", "WAT?!?! NOOO!! Not the succulents!! 😭😭😭 R u hiding in the catacombs?? Tell dad to use his big vines!!"], ["me", "its too late sunny. im currently being chased by a mob of humans armed with... industrial-strength weed killer. theyve trapped me in a shed. if i dont text back tell mom i love her 🥀"], ["Sunny", "VENUS!!! STOP!!! Im telling mom rite now!! 😤😤😤"], ["me", "lol chill out sprout. im literally just sitting in the student lounge eating organic kale chips 😂 theres no robot. the \"mob\" is just two teenagers with a roll of toilet paper"], ["Sunny", "THATS NOT FUNNY!! 😭😭😭 I actually got my watering can redy to help!!"], ["me", "aw come on sunny. i was just kidding. ill bring u back some \"cool city\" mulch ok?"], ["me", "sunny?"], ["me", "helloooo"]], "Operetta": [["date", "Oct 7 · 16:35"], ["me", "do u take requests at gigs??"], ["Operetta", "Depends on the song, sugar."], ["me", "anything by oak wound!!!"], ["Operetta", "Bring me a record sometime and we’ll see."], ["date", "Oct 21 · 18:14"], ["me", "that record shop near the mall has a whole box of old singles!!"], ["Operetta", "Now THAT is worth gettin outta bed for, sugar."], ["date", "Oct 30 · 18:20"], ["me", "operetta i was just listening to that new zomby gaga track and it totally reminded me of u. also i found an old guns n' rot-ses vinyl at a thrift shop today."], ["Operetta", "Oh, sugar, you have taste! Zomby Gaga is a legend, but I've been spinning some classic Abba-ra-cadabra lately."], ["me", "yes. the \"black parade (to the cemetery)\" vibe is exactly what i need rn with all this normie drama"], ["me", "btwwww... when r u and johnny spirit hosting that new concert in the catacombs? i need to scream-sing some lyrics and let off some steam"], ["Operetta", "Bad news, honey. I had to cancel the upcomin' shows. 😔 With the tension in New Salem bein' so high, I didn't want a crowd of ghouls trapped underground."], ["Operetta", "Plus, my Nana was dead scared for me. I actually left the city for a bit to visit her down in Tex-Argh-Kana."], ["me", "dang it. i was really looking forward to that. im super sad now i needed that concert to recharge my petals."], ["Operetta", "She's fine, just a bit rattled. I'll make it up to you with a double-set once I'm back in the city."], ["me", "u better. ill bring the organic glow sticks. stay safe in the south diva"], ["date", "Oct 31 · 10:42"], ["Operetta", "Miss me, sugars?? After all this mess in New Salem, me & @johnnyspirit are finally bringin’ the music back to the catacombs this February 14th!!"], ["me", "WAIT WHAT OMG"], ["me", "no concert tonight but feb 14th??? even better!!!"], ["Operetta", "You bet, honey. Ain’t doin’ any sappy Valentine’s stuff though."], ["me", "taking the ghouls with me :D"]], "Dad": [["date", "Oct 7 · 16:35"], ["Dad", "Your bus card is on the kitchen counter."], ["me", "omg lifesaver"], ["Dad", "And your lunch."], ["me", "...coming back"], ["date", "Oct 28 · 17:05"], ["Dad", "Do you need a lift from the mall?"], ["me", "nah got the bus!!"], ["Dad", "Text when you get home."], ["date", "Nov 1"], ["Dad", "Venus, I'm leaving the office in a couple hours. Be ready at the front gates of Monster High. I'm picking you up today."], ["me", "what? why?? i have a meeting with the environmental club after school. were organizing a green-in protest"], ["Dad", "Not today, you aren't. I just got off the shell with your mother. She's worried sick after hearing the news. We've decided it's best if you come back home to the countryside for a few days until this \"Normie\" situation blows over. 😟"], ["me", "dad nooo. let me decide for myself. im not a little sprout like aly anymore. i can handle a few angry humans. srsly"], ["Dad", "Venus, it's not up for debate. I heard about your classmate, that Holt boy. He's been taken to a Normie prison. It's not safe in New Salem right now. 😠"], ["me", "exactly. thats why i have to stay. my friends r tryna save him."], ["Dad", "Listen to me. You are coming home. Don't make me tell your mother about the \"Holt\" situation in detail. You know how she gets. She'll lose her leaves and fly up here herself to drag you home by your vines. 😤"], ["me", "ugh. that is literally emotional blackmail. ur totally suffocating me."], ["Dad", "Two hours, Venus. Have your bag packed. 😡"], ["me", "leave me alone."]], "Aly": [["date", "Oct 7 · 16:35"], ["Aly", "can i borrow ur pink nail polish"], ["me", "ask mom first"], ["Aly", "she said ask you"], ["me", "LOL fine just dont spill it"], ["date", "Oct 22 · 17:30"], ["Aly", "can u help me with my leaf project"], ["me", "course!! dont pick the living ones tho"], ["date", "Nov 1"], ["Aly", "Venus!! Look what I found in the woods today! A rock that looks exactly like a gargoyle's ear. Do you think Rochelle would want it? 🪨👂"], ["me", "haha maybe. shes a bit picky about her stone aly but its a cool find. how r things back home? is mom still hovering"], ["Aly", "She's making us eat \"Safe-Sustain\" Salad for every meal because she's stressed. Sunny is still mad at you for the robot story."], ["Aly", "Also!! I finished my art project! It's a portrait of you being a \"Nature Hero.\" Check it out! 🖼️✨"], ["image", "https://i.postimg.cc/cHFTY3mn/Sans-titre-134-20260410170914.png"], ["Aly", "Do you like it?? 🌸🖍️"], ["me", "aly... oh my ghoul i LOVE it. u actually got my resting plant face perfectly. and the tiny lawnmower? absolute genius."], ["Aly", "Yay!! I'm gonna hang it on the fridge until you come home. Are you coming back today?"], ["me", "yeah... dad won the argument. im packing my bag soon"], ["Aly", "EPIC! Can we play Monster-Monopoly when you get here?"], ["me", "we'll see sprout. we'll see."]], "Clawdeen": [["date", "Oct 7 · 16:35"], ["me", "how do u keep tights from ripping"], ["Clawdeen", "Ghoul, I have claws. Wrong monster to ask."], ["me", "LMAO fair"], ["date", "Oct 26 · 15:18"], ["me", "ghoul where did u get those boots??"], ["Clawdeen", "Made em myself ;)"], ["me", "SHUT UP theyre killer"], ["date", "Nov 1"], ["me", "yo clawdeen im puttin together a list of ghouls for a peaceful sit-in at the park. the normies r trashing the greenery"], ["Clawdeen", "look venus im just not in the mood for more conflict. i got enough drama goin on right here fr"], ["me", "i get that but the trees dont really have a choice. plus we need to show support for holt"], ["Clawdeen", "its just so frustrating. can u imagine bein friends with someone for basically ur whole life n they still dont get u?"], ["me", "thats rough. but about the park tho...?"], ["Clawdeen", "ive been so loyal to this certain ghoul since we were pups. but lately its just double date this n romantic outing that."], ["me", "yeah. i guess."], ["Clawdeen", "its just disappointing. u think u know someone n then they spend the whole time tryna set u up with random dudes."], ["me", "ok. my mom is callin me so i cant do much rn"], ["Clawdeen", "whatever. see ya"]], "The ghoulfriends": [["date", "Oct 8 · 17:20"], ["me", "me trying to do homework after school: *photosynthesizes instead*"], ["Steam queen", "I fell asleep halfway through winding my alarm."], ["Stone cold cutie", "I am surrounded by professionals."], ["me", "ROFL"], ["me", "u love us tho"], ["Stone cold cutie", "Unfortunately. <3"], ["date", "Oct 10 · 20:14"], ["me", "heya reading ghouls!! started the right to grow AND daylight"], ["me", "kinda iffy abt daylight tho. everyghoul is reading it and i barely read romance lol"], ["Stone cold cutie", "I read Daylight and bought Full Moon. I have not opened it yet. The cover is lovely, though."], ["Stone cold cutie", "I do not think the normie and ghoul romance is my cup of tea. I am settling for Romeow and Ghouliet."], ["me", "yah that ones good!! reading anything else?? thinking of getting more books"], ["photo:Stone cold cutie", "https://i.postimg.cc/Y9nz8hmC/image.png"], ["me", "OMG SO PRETTY my shelf could NEVER"], ["me", "mine is literally books and pots and a dead pen"], ["Steam queen", "Oh, Rochelle! Is that Ghoul in Pieces beside The Secret Hiss-tory?"], ["Stone cold cutie", "Yes. You can borrow it if you like."], ["me", "wait can we have a book night"], ["Steam queen", "With tea and biscuits? Splendid!"], ["me", "and NO spoilers >:("], ["Stone cold cutie", "You are the one who reads the last page first."], ["me", "........"], ["Steam queen", "That is rather like opening a clock to see what time it will be tomorrow."], ["me", "becs pls xD"], ["date", "Oct 12 · 11:03"], ["Stone cold cutie", "Where are you two?"], ["me", "outside the mall!!"], ["Steam queen", "I am at the other entrance. Oh dear."], ["me", "BECS XD stay there"], ["date", "Oct 19 · 21:48"], ["me", "sleepover next friday?? daylight marathon"], ["Stone cold cutie", "Only if you stop talking over the film."], ["Steam queen", "I shall bring my projector!"], ["me", "omg yes and popcorn"], ["date", "Oct 29 · 16:12"], ["me", "matching halloween outfits y/n"], ["Stone cold cutie", "You said we were not going near the normie neighbourhood."], ["me", "we can dress up WITHOUT going there lol"], ["Steam queen", "I have a rather smashing hat in mind."], ["date", "Oct 31 · 17:20"], ["Stone cold cutie", "Please avoid the town centre tonight."], ["me", "yeah dad is being super strict anyway"], ["Steam queen", "Do let us know when you are home, V."], ["date", "Nov 1 · 13:12"], ["me", "lunch together?? need to talk abt holt"], ["Stone cold cutie", "By the usual table."], ["Steam queen", "On my way, dears."]], "fam": [["date", "Oct 6 · 18:22"], ["Mom", "Such a lovely family trip! Thank you for coming, everyone."], ["photo:Mom", "https://i.postimg.cc/HLffkb5q/image.png"], ["Aly", "us🥰"], ["photo:Aly", "https://i.postimg.cc/NFWyNJrb/image.png"], ["Sunny", "US"], ["photo:Sunny", "https://i.postimg.cc/FK9YnJ75/image.png"], ["me", "HAHAHA sunny"], ["photo:me", "https://i.postimg.cc/9F6T1Md2/image.png"], ["Dad", "Who has my camera charger?"], ["date", "Oct 13 · 11:04"], ["Mom", "Look at your cousins! They are getting so big."], ["photo:Mom", "https://i.postimg.cc/WbwjYYrh/image.png"], ["me", "awww tell them hi from me!!"], ["Mom", "Aly, Sunny, have you finished your homework?"], ["photo:Aly", "https://i.postimg.cc/wBKVt2fV/image.png"], ["Mom", "That is not an answer."], ["photo:Sunny", "https://i.postimg.cc/HnP0T98n/image.png"], ["Dad", "Children."], ["photo:Aly", "https://i.postimg.cc/jdm69vbT/image.png"], ["me", "IM CRYING"], ["date", "Oct 20 · 09:15"], ["Mom", "Found this for your garden, Venus:"], ["link:Mom", "https://www.rhs.org.uk/composting"], ["me", "omg ty mom!!"], ["Dad", "Please do not start another compost bin in the kitchen."], ["me", "it was ONE TIME"], ["date", "Oct 30 · 19:05"], ["Mom", "Everyone please let us know when you get home tomorrow."], ["Sunny", "ok"], ["Aly", "can we have pancakes"], ["Dad", "We have pancake mix."], ["me", "save me some pls :("], ["date", "Nov 1 · 12:10"], ["Mom", "Venus, please check your messages when you can."], ["me", "im at school mom im fine!!"], ["Dad", "I will pick you up if you need me."], ["Aly", "come home soon"], ["Sunny", "love u"]], "Uncle Pitcher": [["date", "Oct 7 · 16:35"], ["Uncle Pitcher", "Found some seeds for you. Remind me next time you visit."], ["me", "OMG what kind"], ["Uncle Pitcher", "Surprise."], ["me", "uncle pls thats how we got the giant vine last time"]]}, msgOrder=["Stone cold cutie", "The ghoulfriends", "fam", "Deep sea diva", "Steam queen", "Mom", "Gil", "Sunny", "Operetta", "Dad", "Aly", "Clawdeen", "Uncle Pitcher"];
+let msgTab='Chats', msgDetail=null;
+const msgRoot=document.getElementById('messenger');
+const msgEsc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const msgIcons=['<path d="M20 11a8 8 0 0 1-8 8H4l2-4a8 8 0 1 1 14-4Z"/>','<circle cx="9" cy="7" r="3"/><circle cx="17" cy="8" r="2"/><path d="M3 20v-3a6 6 0 0 1 12 0v3m2-7a4 4 0 0 1 4 4v3"/>','<circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="3"/><path d="M6 19a6 6 0 0 1 12 0"/>'];
+const groups={'fam':['Mom','Dad','Aly','Sunny','Venus McFlytrap'],'The ghoulfriends':['Stone cold cutie','Steam queen','Venus McFlytrap']};
+const bios={'Stone cold cutie':'A little piece of Scaris ♡','Steam queen':'Running like clockwork!','Deep sea diva':'Gone swimming :D','Mom':'Family first ♡','Dad':'Out in the garden','Sunny':'sunshine!!','Aly':'xoxo','Operetta':'Music from the catacombs ♫','Clawdeen':'Fashion is my passion','Gil':'Just keep swimming','Uncle Pitcher':'In the greenhouse','Venus McFlytrap':'Go green or go home!','fam':'Family group chat','The ghoulfriends':'Three ghouls, one group chat'};
+let profilePerson=null, savedChatScroll=null, msgFrame=0;
+function fitMessages(){if(activeApp!=='Messages')return;const v=viewport.getBoundingClientRect(), scale=v.width/320; for(const el of msgRoot.querySelectorAll('.mr,.message-row')){const r=el.getBoundingClientRect();const y=Math.min(.83,Math.max(.32,(r.bottom-v.top)/v.height));const w=Math.floor((.84-(y-.32)/.51*.36)*320-14);el.style.setProperty('--msg-width',Math.max(138,Math.min(248,w))+'px');}}
+function queueMessages(){if(!msgFrame)msgFrame=requestAnimationFrame(()=>{msgFrame=0;fitMessages()})}
+window.addEventListener('resize',queueMessages);
+function renderMessenger(){
+ const e=msgEsc,n=msgDetail,chat=msgTab==='Chats', person=profilePerson||(!chat&&n?n:msgTab==='My info'?'Venus McFlytrap':null), inChat=!!(n&&chat&&!profilePerson), title=profilePerson?(groups[profilePerson]?'Group info':'Contact info'):n||(msgTab==='Contacts'?'All contacts':msgTab);
+ let content='';
+ if(inChat){let prev='';content=msgChats[n].map(([who,m])=>{if(who==='date'){prev='';return `<div class="date">${e(m)}</div>`}const photo=who==='image'||who.startsWith('photo:'),link=who.startsWith('link:'),sender=who==='image'?'me':photo||link?who.split(':')[1]:who,me=sender==='me',group=!!groups[n],show=group&&!me&&sender!==prev;prev=sender;const pic=msgContacts[sender]?.[0];return `<div class="message-row ${me?'out':''}">${group&&!me?`<button class="avatar" ${show&&pic?`data-profile="${e(sender)}" aria-label="${e(sender)}"><img src="${e(pic)}" alt="">`:'disabled>'}</button>`:''}<div class="payload">${show?`<div class="sender">${e(sender)}</div>`:''}${photo?`<button class="attachment" data-image="${e(m)}"><img src="${e(m)}" alt="Open attachment"></button>`:`<div class="bubble ${me?'me':''}">${link?`<a href="${e(m)}" target="_blank" rel="noopener noreferrer">${e(m)}</a>`:e(m)}</div>`}</div></div>`}).join('');}
+ else if(person){const [pic,num]=msgContacts[person];content=`<div class="profile"><button data-image="${e(pic)}"><img src="${e(pic)}" alt="Enlarge profile picture"></button><h3>${e(person)}</h3>${person==='Venus McFlytrap'?'<p>(you)</p>':''}<small>ABOUT</small><p>${e(bios[person]||'Available')}</p>${groups[person]?`<small>${groups[person].length} PARTICIPANTS</small>${groups[person].map(p=>`<button class="member" data-profile="${e(p)}"><img src="${e(msgContacts[p][0])}" alt="">${e(p)}${p==='Venus McFlytrap'?' (you)':''}</button>`).join('')}`:`<small>PHONE NUMBER</small><p>${e(num||'Not saved')}</p>`}${!chat&&msgChats[person]?'<button data-chat="1" style="color:#007aff">Send message</button>':''}</div>`;}
+ else {const names=chat?msgOrder:Object.keys(msgContacts).filter(x=>x!=='Venus McFlytrap'&&!groups[x]);content=names.map(p=>{const last=msgChats[p]?.filter(x=>x[0]!=='date').at(-1);return `<button class="mr" data-person="${e(p)}"><img src="${e(msgContacts[p][0])}" alt=""><span>${e(p)}${chat&&last?`<small>${e(last[0]==='image'||last[0].startsWith('photo:')?'Photo':last[1])}</small>`:''}</span></button>`}).join('');}
+ msgRoot.innerHTML=`<div class="mh">${n||profilePerson?'<button class="back" aria-label="Back">‹</button>':''}${inChat?`<button class="chat-title" data-profile="${e(n)}"><img src="${e(msgContacts[n][0])}" alt="">${e(n)}</button>`:e(title)}</div><div class="mb">${content}</div><div class="mn">${['Chats','Contacts','My info'].map((t,i)=>`<button data-tab="${t}" class="${t===msgTab?'active':''}"><svg viewBox="0 0 24 24">${msgIcons[i]}</svg>${t}</button>`).join('')}</div>`;
+ const body=msgRoot.querySelector('.mb');body.addEventListener('scroll',queueMessages,{passive:true});body.addEventListener('load',queueMessages,true);
+ msgRoot.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{msgTab=b.dataset.tab;msgDetail=null;profilePerson=null;savedChatScroll=null;renderMessenger()});msgRoot.querySelectorAll('[data-person]').forEach(b=>b.onclick=()=>{msgDetail=b.dataset.person;profilePerson=null;savedChatScroll=null;renderMessenger()});msgRoot.querySelectorAll('[data-profile]').forEach(b=>b.onclick=()=>{if(inChat)savedChatScroll=body.scrollTop;profilePerson=b.dataset.profile;renderMessenger()});const back=msgRoot.querySelector('.back');if(back)back.onclick=()=>{if(profilePerson)profilePerson=null;else msgDetail=null;renderMessenger()};const send=msgRoot.querySelector('[data-chat]');if(send)send.onclick=()=>{msgDetail=person;profilePerson=null;msgTab='Chats';renderMessenger()};msgRoot.querySelectorAll('[data-image]').forEach(b=>b.onclick=()=>{const l=document.getElementById('message-lightbox');l.querySelector('img').src=b.dataset.image;l.hidden=false});if(inChat){body.scrollTop=savedChatScroll??body.scrollHeight;savedChatScroll=null;}queueMessages();
+}
+const msgLight=document.createElement('div');msgLight.id='message-lightbox';msgLight.hidden=true;msgLight.innerHTML='<button aria-label="Close photo">×</button><img alt="Message attachment">';document.body.append(msgLight);msgLight.onclick=e=>{if(e.target.tagName!=='IMG')msgLight.hidden=true};document.addEventListener('keydown',e=>{if(e.key==='Escape')msgLight.hidden=true});
+</script>
+
+</body>
+</html>
